@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Source of truth for colour, type and radius.
+ * Documented in docs/DESIGN_SYSTEM.md. Change values here, not in components.
+ */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-navy-950: #0b1628;
+  --color-navy-900: #111f36;
+  --color-navy-800: #1a2d4a;
+  --color-navy-700: #26405f;
+  --color-navy-300: #8fa3bf;
+  --color-navy-100: #dfe6ef;
+
+  --color-gold-500: #c6a15b;
+  --color-gold-700: #8a6a2f;
+  --color-gold-100: #f3ebda;
+
+  --color-ivory-50: #fbfaf7;
+  --color-ivory-100: #f5f3ee;
+  --color-ivory-200: #e8e4da;
+  --color-ivory-300: #d6d0c1;
+
+  --color-slate-700: #334155;
+  --color-slate-500: #5b6779;
+
+  --color-positive: #166534;
+  --color-positive-bg: #e8f3ec;
+  --color-negative: #9f1d1d;
+  --color-negative-bg: #fbeaea;
+  --color-caution: #8a5a00;
+  --color-caution-bg: #fbf1dc;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    font-feature-settings: "ss01", "cv11";
+  }
+  body {
+    @apply bg-ivory-100 text-navy-950 font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply text-balance;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-700;
+  }
+  ::selection {
+    background: var(--color-gold-100);
+  }
+}
+
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .prose-editorial {
+    @apply font-serif text-[1.125rem] leading-[1.75] text-slate-700;
+  }
+}
