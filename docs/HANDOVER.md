@@ -1,7 +1,9 @@
 # Handover
 
 ## Current phase
-P1 complete pending founder review. Stop point before P2.
+P1 review refinements complete. **Stop point: awaiting founder approval of the visual foundation before P2.**
+
+Founder review package: `review-package/` in the project root, and `tradefromzeroacademy-review-package.zip` in the same folder.
 
 ## How to run
 ```bash

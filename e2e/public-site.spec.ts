@@ -76,29 +76,39 @@ test("homepage has the four product pathways and an honest newsletter state", as
   await expect(page.getByRole("button", { name: "Subscribe" })).toBeDisabled();
 });
 
-test("quick log derives outcome and R-multiple without saving", async ({ page }) => {
-  await page.goto("/journal");
-  const pnl = page.getByLabel("Net P&L (USD)");
-  const risk = page.getByLabel("Initial risk (optional)");
-  const quickLog = page.locator("#preview");
+test("journal workspace derives outcome and R-multiple live, without saving", async ({ page }) => {
+  await page.goto("/journal#workspace");
+  const form = page.locator("form").first();
+  await form.getByLabel("Net P&L (USD)").fill("240");
+  await form.getByLabel(/Risk/).fill("100");
+  await expect(form.getByText("+2.40R")).toBeVisible();
+  await expect(form.getByText("Win", { exact: true })).toBeVisible();
 
-  await pnl.fill("240");
-  await risk.fill("100");
-  await expect(quickLog.getByText("+2.40R")).toBeVisible();
-  await expect(quickLog.getByText("Win", { exact: true })).toBeVisible();
-
-  await pnl.fill("-95");
-  await risk.fill("");
-  await expect(quickLog.getByText("Loss", { exact: true })).toBeVisible();
+  await form.getByLabel("Net P&L (USD)").fill("-95");
+  await form.getByLabel(/Risk/).fill("");
+  await expect(form.getByText("Loss", { exact: true })).toBeVisible();
   // Unknown risk must not be treated as zero.
-  await expect(quickLog.getByText("—").first()).toBeVisible();
+  await expect(form.getByText("—").first()).toBeVisible();
 });
 
-test("quick log save only confirms a demonstration", async ({ page }) => {
-  await page.goto("/journal");
+test("adding a trade updates the analytics and is labelled as not saved", async ({ page }) => {
+  await page.goto("/journal#workspace");
+  await expect(page.getByText("Sample account + 0 yours")).toBeVisible();
   await page.getByLabel("Net P&L (USD)").fill("50");
-  await page.getByRole("button", { name: "Save trade" }).click();
-  await expect(page.getByRole("status").filter({ hasText: "was not saved" })).toBeVisible();
+  await page.getByRole("button", { name: "Add to demonstration" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "It is not saved." })).toBeVisible();
+  await expect(page.getByText("Sample account + 1 yours")).toBeVisible();
+  await expect(page.getByRole("button", { name: /Remove/ }).first()).toBeVisible();
+
+  await page.getByRole("button", { name: "Reset to sample" }).click();
+  await expect(page.getByText("Sample account + 0 yours")).toBeVisible();
+});
+
+test("an empty net P&L is refused with a clear message, not silently accepted", async ({ page }) => {
+  await page.goto("/journal#workspace");
+  await page.getByRole("button", { name: "Add to demonstration" }).click();
+  await expect(page.locator('p[role="alert"]')).toContainText("Enter the net P&L");
+  await expect(page.getByText("Sample account + 0 yours")).toBeVisible();
 });
 
 test("primary navigation reaches each core product", async ({ page }) => {

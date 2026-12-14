@@ -15,7 +15,8 @@ Easy to record. Powerful to analyse. Free to use.
 - Remembered values stay visible and editable. Actual P&L, prices and screenshots are never reused silently.
 
 ## Current status (P1)
-- **Implemented:** quick-log preview with derived outcome and R-multiple. Analytics preview from demonstration data. Trading calendar preview.
+- **Implemented (demonstration only):** interactive quick log on /journal, live analytics (realized balance, KPIs, drawdown, risk, discipline by plan adherence, strategy, instrument, calendar, trade log). Nothing is stored; reloading resets.
+- **Demonstration limits:** the sample account is fictional. Visitor entries are labelled "not saved".
 - **Not implemented:** accounts, persistence, editing, screenshots, CSV import and export, strategies, reviews, deletion, data export, mobile usability testing.
 
 ## Privacy requirements (for P3+)

@@ -30,3 +30,13 @@ Expected: win rate 0.4, profit factor 2, expectancy 30, average R 0.5 over 4 tra
 
 ## Not yet covered
 Multi-currency conversion, partial exits, open-trade valuation, equity curves with floating P&L, and statistical significance. These belong to later phases and must be documented before they are built.
+
+## Journal analytics (P1 additions)
+Implemented in `src/lib/journal/analytics.ts`. Tested in `analytics.test.ts`.
+
+- **Risk percentage:** initial risk ÷ **starting balance** × 100. Against the starting balance, not the balance at each trade. Per-trade balance is a P4 refinement and must be documented when built.
+- **Average risk per trade:** mean of known risk percentages. Trades with unknown risk are excluded and counted separately.
+- **Plan adherence rate:** followed ÷ assessed trades. Not-assessed trades are excluded from the denominator.
+- **Adherence, strategy and instrument groups:** each group uses the same summary definitions as the whole journal (win rate, average R over trades with known risk, net P&L).
+- **Calendar:** daily net P&L keyed by UTC date. Shows the month of the latest trade.
+- **Ordering:** trades are sorted by close time, then id, so the curve and drawdown are deterministic.

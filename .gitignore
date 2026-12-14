@@ -48,3 +48,7 @@ next-env.d.ts
 
 # Commit the template only
 !.env.example
+
+# Review package (generated, not committed)
+/review-package/
+/*-review-package.zip

@@ -17,3 +17,15 @@
 | 13 | 2026-12-14 | AI SDK not installed | Not required by approved scope |
 
 Decisions requiring founder approval: course price, e-book title and manuscript, payment provider, email domain verification, legal drafts, final curriculum, founder profile content.
+| 14 | 2026-12-14 | Interactive journal workspace replaces the static preview on /journal | Blueprint asks for a demonstration a visitor can try without registration |
+| 15 | 2026-12-14 | Workspace state is client-side only and resets on reload | Blueprint says demonstration records must not be stored |
+| 16 | 2026-12-14 | Analytics live in a pure module (`src/lib/journal/analytics.ts`) | One calculation path for the demonstration and the future live journal |
+| 17 | 2026-12-14 | Homepage shows a compact journal snapshot; full workspace is on /journal | Homepage height was 16,175 px at 390 px; full dashboard repeated on the homepage |
+| 18 | 2026-12-14 | Gold accent token darkened to `#7A5C26` | Previous value measured 4.45:1 on the gold tint; AA requires 4.5:1 |
+| 19 | 2026-12-14 | Calendar rebuilt as a native table | Previous div-based grid had invalid ARIA roles and overflowed mobile widths |
+| 20 | 2026-12-14 | Scrollable data tables are focusable, named regions | axe requires scrollable regions to be keyboard-reachable |
+| 21 | 2026-12-14 | Mobile grids are explicit single columns (`grid-cols-1`) | Implicit auto tracks let content widen the layout |
+| 22 | 2026-12-14 | Stale-server risk documented: restart the server after every build | A stale `next-server` process served an old build and produced false Lighthouse failures |
+| 23 | 2026-12-14 | Breadcrumb band uses the hero surface colour | Removes the visible seam between breadcrumb and hero |
+| 24 | 2026-12-14 | Headline set as two deliberate lines at every breakpoint | Fixes the orphaned word "market." at desktop width |
+| 25 | 2026-12-14 | Typographic apostrophes (’) in visible copy | Consistency with the editorial typeface |

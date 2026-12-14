@@ -30,6 +30,7 @@ npm run lint         # ESLint
 npm test             # unit tests (Vitest)
 npm run build        # production build
 npm run build && npm run test:e2e   # end-to-end (Playwright, desktop + mobile; starts the server itself)
+REVIEW=1 npx playwright test e2e/review-screenshots.spec.ts   # founder review screenshots
 npm run check        # typecheck, lint, unit, build and end-to-end in sequence
 SCREENSHOTS=1 npx playwright test e2e/screenshots.spec.ts   # refresh docs/screenshots
 ```
