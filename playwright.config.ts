@@ -10,6 +10,8 @@ const CHROME_PATH =
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
+  // Two workers: with four, headless Chrome launches intermittently time out on this machine.
+  workers: 2,
   reporter: [["list"]],
   use: {
     baseURL: "http://localhost:3100",
@@ -22,6 +24,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run start -- -p 3100",
+    env: { APP_ENV: "test", PGLITE_DIR: ".local/pglite-e2e" },
     url: "http://localhost:3100",
     reuseExistingServer: true,
     timeout: 120_000,

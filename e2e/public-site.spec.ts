@@ -12,7 +12,7 @@ const LIVE_PAGES = [
   { path: "/risk-disclosure", heading: /Risk disclosure/ },
 ];
 
-const PLANNED_PAGES = ["/start-here", "/research", "/journey", "/glossary", "/sign-in", "/sign-up", "/privacy", "/terms"];
+const PLANNED_PAGES = ["/start-here", "/research", "/journey", "/glossary", "/privacy", "/terms"];
 
 for (const page of LIVE_PAGES) {
   test(`renders ${page.path} with a single h1 and no console errors`, async ({ page: p }) => {

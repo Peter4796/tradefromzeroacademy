@@ -1,6 +1,46 @@
+import type { Metadata } from "next";
+import Link from "next/link";
 import { buildMetadata } from "@/lib/seo";
-import { StatusPage } from "@/components/site/status-page";
-export const metadata = buildMetadata({ title: "Create a free account", description: "Create a free account for the Trading Journal.", path: "/sign-up", noIndex: true });
-export default function Page() {
-  return <StatusPage title="Create a free account" description="Free accounts will give you access to the Trading Journal, with no purchase required." path="/sign-up" breadcrumb="Create account" status="Not yet available" details={["Registration is not yet live. It will require email verification before the journal opens.", "The journal will remain free regardless of whether you buy the course or the e-book."]} />;
+import { Container } from "@/components/layout/container";
+import { StateForm } from "@/components/auth/state-form";
+import { signUpAction } from "@/app/actions/auth";
+import { INPUT, LABEL, HINT } from "@/components/auth/styles";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Create an account",
+  description: "Create a Trading From Zero Academy account to keep your journal, accounts and learning progress.",
+  path: "/sign-up",
+  noIndex: true,
+});
+
+export default function SignUpPage() {
+  return (
+    <Container className="max-w-xl py-12 sm:py-16">
+      <h1 className="font-serif text-3xl text-navy-950 sm:text-4xl">Create an account</h1>
+      <p className="mt-4 text-base leading-relaxed text-slate-700">
+        The journal, your accounts and your progress are kept in your account. Accounts are free. You confirm your email
+        address before you use the workspace. Nothing you record is shared with other users.
+      </p>
+      <div className="mt-8 rounded-lg border border-ivory-300 bg-white p-6 sm:p-8">
+        <StateForm action={signUpAction} label="Create account" submitLabel="Create account" pendingLabel="Creating account">
+          <div>
+            <label htmlFor="email" className={LABEL}>Email address</label>
+            <input id="email" name="email" type="email" autoComplete="email" required maxLength={254} className={INPUT} aria-describedby="email-hint" />
+            <p id="email-hint" className={HINT}>We will send a link to confirm this address.</p>
+          </div>
+          <div>
+            <label htmlFor="password" className={LABEL}>Password</label>
+            <input id="password" name="password" type="password" autoComplete="new-password" required minLength={12} maxLength={256} className={INPUT} aria-describedby="password-hint" />
+            <p id="password-hint" className={HINT}>At least 12 characters. A long passphrase works well.</p>
+          </div>
+        </StateForm>
+        <p className="mt-6 text-sm text-slate-600">
+          Already registered? <Link href="/sign-in" className="font-medium text-navy-950 underline underline-offset-4">Sign in</Link>.
+        </p>
+      </div>
+      <p className="mt-6 text-sm text-slate-600">
+        This is an educational service. It is not personal financial advice. Read the <Link href="/risk-disclosure" className="underline underline-offset-4">risk disclosure</Link>.
+      </p>
+    </Container>
+  );
 }

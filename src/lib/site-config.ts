@@ -60,7 +60,8 @@ export const SECONDARY_NAV: NavItem[] = [
   { label: "About", href: "/about" },
 ];
 
-export type RouteStatus = "live" | "planned";
+/** "private": a working page that is intentionally excluded from search and the sitemap (sign-in, sign-up). */
+export type RouteStatus = "live" | "planned" | "private";
 
 export interface RouteEntry {
   path: string;
@@ -83,8 +84,8 @@ export const PUBLIC_ROUTES: RouteEntry[] = [
   { path: "/glossary", title: "Glossary", status: "planned" },
   { path: "/about", title: "About", status: "live" },
   { path: "/contact", title: "Contact", status: "live" },
-  { path: "/sign-in", title: "Sign in", status: "planned" },
-  { path: "/sign-up", title: "Create account", status: "planned" },
+  { path: "/sign-in", title: "Sign in", status: "private" },
+  { path: "/sign-up", title: "Create account", status: "private" },
   { path: "/privacy", title: "Privacy policy", status: "planned" },
   { path: "/terms", title: "Terms of service", status: "planned" },
   { path: "/risk-disclosure", title: "Risk disclosure", status: "live" },
