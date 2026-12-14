@@ -5,7 +5,7 @@ const badgeVariants = cva("inline-flex items-center gap-1.5 rounded-sm px-2 py-0
   variants: {
     tone: {
       neutral: "bg-ivory-200 text-navy-900",
-      gold: "bg-gold-100 text-gold-700",
+      gold: "bg-gold-100 text-navy-900",
       dark: "bg-navy-800 text-navy-100",
       positive: "bg-positive-bg text-positive",
       negative: "bg-negative-bg text-negative",
