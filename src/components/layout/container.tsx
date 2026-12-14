@@ -12,7 +12,7 @@ export function Section({
   return (
     <section
       className={cn(
-        "py-16 sm:py-20 lg:py-24",
+        "py-12 sm:py-20 lg:py-24",
         tone === "dark" && "bg-navy-950 text-ivory-50",
         tone === "paper" && "bg-ivory-50",
         className,

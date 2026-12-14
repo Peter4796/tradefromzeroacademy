@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { PRIMARY_NAV, SECONDARY_NAV, SITE } from "@/lib/site-config";
+import { PRIMARY_NAV, SECONDARY_NAV } from "@/lib/site-config";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/layout/container";
 import { Logo } from "./logo";
@@ -12,7 +12,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-ivory-300 bg-ivory-100/90 backdrop-blur supports-[backdrop-filter]:bg-ivory-100/80">
       <Container className="flex h-16 items-center justify-between gap-6">
-        <Link href="/" className="shrink-0 rounded-sm" aria-label={`${SITE.name}, home`}>
+        <Link href="/" className="shrink-0 rounded-sm">
           <Logo />
         </Link>
 
@@ -47,7 +47,7 @@ export function SiteHeader() {
               <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
             </svg>
           </summary>
-          <div className="fixed inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ivory-300 bg-ivory-50 shadow-lg">
+          <div className="fixed inset-x-0 top-16 hidden max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ivory-300 bg-ivory-50 shadow-lg group-open:block">
             <Container className="flex flex-col gap-1 py-6">
               {PRIMARY_NAV.map((item) => (
                 <Link key={item.href} href={item.href} className="rounded-md px-3 py-3 text-base font-medium text-navy-950 hover:bg-ivory-200/70">

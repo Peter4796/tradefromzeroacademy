@@ -54,7 +54,7 @@ export function SiteFooter() {
               </li>
             ))}
             <li>
-              <a className="hover:text-gold-500" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+              <a className="break-all hover:text-gold-500" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
             </li>
           </ul>
         </div>

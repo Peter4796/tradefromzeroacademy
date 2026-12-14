@@ -21,6 +21,6 @@ export const HOME_FAQ: { q: string; a: string }[] = [
   },
   {
     q: "When will the course and e-book be available?",
-    a: "Course pricing and the e-book's final manuscript are still being finalised. Their pages state their current status, and purchasing opens only once the content and payment setup are ready.",
+    a: "Course pricing and the e-book’s final manuscript are still being finalised. Their pages state their current status, and purchasing opens only once the content and payment setup are ready.",
   },
 ];

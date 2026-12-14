@@ -5,7 +5,8 @@ import { breadcrumbSchema } from "@/lib/seo";
 
 export function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
   return (
-    <Container className="pt-6">
+    <div className="bg-ivory-50 pt-6">
+    <Container>
       <JsonLd data={breadcrumbSchema(items)} />
       <nav aria-label="Breadcrumb">
         <ol className="flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
@@ -27,5 +28,6 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
         </ol>
       </nav>
     </Container>
+    </div>
   );
 }

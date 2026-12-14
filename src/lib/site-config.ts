@@ -36,7 +36,7 @@ export const SECONDARY_NAV: NavItem[] = [
   { label: "Tools", href: "/tools" },
   { label: "Research", href: "/research" },
   { label: "Glossary", href: "/glossary" },
-  { label: "Founder's journey", href: "/journey" },
+  { label: "Founder’s journey", href: "/journey" },
   { label: "About", href: "/about" },
 ];
 
@@ -58,7 +58,7 @@ export const PUBLIC_ROUTES: RouteEntry[] = [
   { path: "/start-here", title: "Start here", status: "planned" },
   { path: "/tools", title: "Trading tools", status: "live" },
   { path: "/research", title: "Research", status: "planned" },
-  { path: "/journey", title: "Founder's journey", status: "planned" },
+  { path: "/journey", title: "Founder’s journey", status: "planned" },
   { path: "/glossary", title: "Glossary", status: "planned" },
   { path: "/about", title: "About", status: "live" },
   { path: "/contact", title: "Contact", status: "live" },

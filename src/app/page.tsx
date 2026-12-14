@@ -3,8 +3,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Container, Section, SectionHeading } from "@/components/layout/container";
-import { DashboardPreview } from "@/components/journal/dashboard-preview";
-import { QuickLogDemo } from "@/components/journal/quick-log-demo";
+import { JournalSnapshot } from "@/components/journal/journal-snapshot";
 import { CATEGORIES } from "@/content/categories";
 import { HOME_FAQ } from "@/content/faq";
 import { TOOLS } from "@/content/tools";
@@ -23,12 +22,12 @@ export default function HomePage() {
     <>
       {/* Hero */}
       <section className="border-b border-ivory-300 bg-ivory-100">
-        <Container className="grid gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:py-28">
+        <Container className="grid grid-cols-1 gap-12 py-16 sm:py-24 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-700">Trading education, held to evidence</p>
-            <h1 className="mt-5 font-serif text-5xl leading-[1.04] text-navy-950 sm:text-6xl lg:text-7xl">
-              Understand the market.<br />
-              <span className="text-gold-700">Question the hype.</span>
+            <h1 className="mt-5 font-serif text-[2.6rem] leading-[1.08] text-navy-950 sm:text-6xl lg:text-[4rem] xl:text-[4.25rem]">
+              <span className="block">Understand the market.</span>
+              <span className="block text-gold-700">Question the hype.</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-slate-700 sm:text-xl">
               Learn how financial markets actually work, build your own trading knowledge, manage risk and improve through
@@ -104,7 +103,7 @@ export default function HomePage() {
 
       {/* Free Academy */}
       <Section tone="paper">
-        <Container className="grid gap-12 lg:grid-cols-12">
+        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading
               eyebrow="Free Academy"
@@ -116,15 +115,15 @@ export default function HomePage() {
             </div>
           </div>
           <div className="lg:col-span-7">
-            <ul className="grid gap-px overflow-hidden rounded-lg border border-ivory-300 bg-ivory-300 sm:grid-cols-2">
-              {CATEGORIES.slice(0, 8).map((c) => (
-                <li key={c.slug} className="bg-ivory-50">
-                  <Link href={`/learn/category/${c.slug}`} className="group flex h-full flex-col gap-2 p-5 hover:bg-ivory-100">
-                    <span className="flex items-center justify-between gap-3">
-                      <span className="font-serif text-lg leading-snug text-navy-950 group-hover:underline underline-offset-4">{c.title}</span>
+            <ul className="divide-y divide-ivory-300 overflow-hidden rounded-lg border border-ivory-300 bg-ivory-50 sm:grid sm:grid-cols-2 sm:divide-y-0 sm:gap-px sm:bg-ivory-300">
+              {CATEGORIES.slice(0, 6).map((c) => (
+                <li key={c.slug} className="sm:bg-ivory-50">
+                  <Link href={`/learn/category/${c.slug}`} className="group flex h-full items-center justify-between gap-4 px-5 py-4 hover:bg-ivory-100 sm:flex-col sm:items-stretch sm:gap-2 sm:p-5">
+                    <span className="min-w-0">
+                      <span className="block font-serif text-lg leading-snug text-navy-950 group-hover:underline underline-offset-4">{c.title}</span>
+                      <span className="mt-1 hidden text-sm leading-relaxed text-slate-500 sm:block">{c.summary}</span>
                     </span>
-                    <span className="text-sm leading-relaxed text-slate-500">{c.summary}</span>
-                    <span className="mt-auto pt-2 text-xs font-medium uppercase tracking-wider text-gold-700">{c.level}</span>
+                    <span className="shrink-0 text-xs font-medium uppercase tracking-wider text-gold-700 sm:mt-auto sm:pt-2">{c.level}</span>
                   </Link>
                 </li>
               ))}
@@ -156,7 +155,7 @@ export default function HomePage() {
 
       {/* Course */}
       <Section tone="dark">
-        <Container className="grid gap-12 lg:grid-cols-12">
+        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <SectionHeading
               tone="dark"
@@ -181,7 +180,7 @@ export default function HomePage() {
 
       {/* E-book */}
       <Section>
-        <Container className="grid items-center gap-12 lg:grid-cols-12">
+        <Container className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <SectionHeading
               eyebrow="Trading E-book"
@@ -198,7 +197,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <div className="flex aspect-[3/4] max-w-xs flex-col justify-between rounded-sm border border-navy-950/10 bg-navy-950 p-8 text-ivory-50 shadow-[0_18px_40px_-18px_rgb(11_22_40/0.5)]">
+            <div className="flex aspect-[3/4] max-w-[220px] flex-col justify-between rounded-sm border border-navy-950/10 bg-navy-950 p-6 text-ivory-50 sm:max-w-xs sm:p-8 shadow-[0_18px_40px_-18px_rgb(11_22_40/0.5)]">
               <span className="text-xs uppercase tracking-[0.2em] text-gold-500">Cover pending</span>
               <div>
                 <p className="font-serif text-2xl leading-tight">Title to be announced</p>
@@ -232,11 +231,8 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lg:col-span-7">
-              <QuickLogDemo />
+              <JournalSnapshot />
             </div>
-          </div>
-          <div className="mt-16">
-            <DashboardPreview />
           </div>
         </Container>
       </Section>
@@ -249,13 +245,12 @@ export default function HomePage() {
             title="Calculators that show their assumptions"
             description="Position sizing, risk-to-reward, expectancy and drawdown tools are being built and tested. Each will state its formula, inputs and limits."
           />
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 divide-y divide-ivory-300 rounded-lg border border-ivory-300 bg-ivory-50 sm:grid sm:grid-cols-2 sm:divide-y-0 sm:gap-px sm:bg-ivory-300 sm:p-0 lg:grid-cols-3">
             {TOOLS.slice(0, 6).map((t) => (
-              <li key={t.slug}>
-                <Link href={`/tools/${t.slug}`} className="group block h-full rounded-lg border border-ivory-300 bg-ivory-50 p-6 hover:border-navy-950/40">
-                  <p className="font-serif text-lg text-navy-950 group-hover:underline underline-offset-4">{t.title}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-500">{t.summary}</p>
-                  <p className="mt-4 text-xs font-medium uppercase tracking-wider text-gold-700">In development</p>
+              <li key={t.slug} className="sm:bg-ivory-50">
+                <Link href={`/tools/${t.slug}`} className="group flex items-center justify-between gap-4 px-5 py-4 hover:bg-ivory-100 sm:h-full sm:flex-col sm:items-start sm:gap-1.5 sm:p-6">
+                  <span className="font-serif text-lg leading-snug text-navy-950 group-hover:underline underline-offset-4">{t.title}</span>
+                  <span className="shrink-0 text-xs font-medium uppercase tracking-wider text-gold-700 sm:mt-auto sm:pt-2">In development</span>
                 </Link>
               </li>
             ))}
@@ -265,7 +260,7 @@ export default function HomePage() {
 
       {/* Philosophy */}
       <Section tone="paper">
-        <Container className="grid gap-12 lg:grid-cols-12">
+        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <SectionHeading eyebrow="Our approach" title="Evidence first. Claims last." />
           </div>
@@ -285,9 +280,9 @@ export default function HomePage() {
 
       {/* Founder */}
       <Section>
-        <Container className="grid gap-10 lg:grid-cols-12">
+        <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeading eyebrow="Founder's journey" title="Why this platform exists" />
+            <SectionHeading eyebrow="Founder’s journey" title="Why this platform exists" />
           </div>
           <div className="lg:col-span-7">
             <p className="text-base leading-relaxed text-slate-700">
@@ -303,7 +298,7 @@ export default function HomePage() {
 
       {/* Newsletter */}
       <Section tone="dark">
-        <Container className="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <Container className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
             <SectionHeading tone="dark" title="A monthly note on market education" description="New articles, corrections and product updates. No trade ideas." />
           </div>
@@ -332,7 +327,7 @@ export default function HomePage() {
 
       {/* FAQ */}
       <Section>
-        <Container className="grid gap-12 lg:grid-cols-12">
+        <Container className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <SectionHeading eyebrow="Questions" title="Frequently asked" />
           </div>
@@ -386,7 +381,7 @@ function PathwayCard({
   return (
     <Link
       href={href}
-      className={`group flex h-full flex-col rounded-lg border p-7 transition-colors sm:p-8 ${
+      className={`group flex h-full flex-col rounded-lg border p-5 transition-colors sm:p-8 ${
         highlight ? "border-navy-950 bg-navy-950 text-ivory-50 hover:bg-navy-800" : "border-ivory-300 bg-ivory-50 hover:border-navy-950/40"
       }`}
     >
@@ -394,9 +389,9 @@ function PathwayCard({
         <span className={`text-xs font-semibold uppercase tracking-[0.16em] ${highlight ? "text-gold-500" : "text-gold-700"}`}>{tag}</span>
         <span aria-hidden="true" className={highlight ? "text-gold-500" : "text-navy-950"}>→</span>
       </div>
-      <h3 className={`mt-4 font-serif text-2xl leading-snug ${highlight ? "text-ivory-50" : "text-navy-950"} group-hover:underline underline-offset-4`}>{title}</h3>
+      <h3 className={`mt-3 font-serif text-xl leading-snug sm:mt-4 sm:text-2xl ${highlight ? "text-ivory-50" : "text-navy-950"} group-hover:underline underline-offset-4`}>{title}</h3>
       <p className={`mt-3 leading-relaxed ${highlight ? "text-navy-100" : "text-slate-700"}`}>{body}</p>
-      <p className={`mt-auto pt-6 text-sm ${highlight ? "text-navy-300" : "text-slate-500"}`}>{status}</p>
+      <p className={`mt-auto pt-4 text-sm sm:pt-6 ${highlight ? "text-navy-300" : "text-slate-500"}`}>{status}</p>
     </Link>
   );
 }
