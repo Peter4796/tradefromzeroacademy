@@ -32,6 +32,7 @@ npm run build        # production build
 npm run build && npm run test:e2e   # end-to-end (Playwright, desktop + mobile; starts the server itself)
 REVIEW=1 npx playwright test e2e/review-screenshots.spec.ts   # founder review screenshots
 npm run check        # typecheck, lint, unit, build and end-to-end in sequence
+npm run preview:drafts  # founder review only: serves draft articles at /review/articles on http://localhost:3200 (never deploy this)
 SCREENSHOTS=1 npx playwright test e2e/screenshots.spec.ts   # refresh docs/screenshots
 ```
 

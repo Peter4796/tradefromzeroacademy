@@ -32,3 +32,21 @@ Decisions requiring founder approval: course price, e-book title and manuscript,
 | 26 | 2026-12-14 | Founder decisions recorded in `docs/FOUNDER_DECISIONS.md` | Single source for confirmed and open decisions |
 | 27 | 2026-12-14 | Journal status stated strictly in `docs/JOURNAL_IMPLEMENTATION_STATUS.md` | Prevents demonstration behaviour being read as production functionality |
 | 28 | 2026-12-14 | Free and premium split proposed in `docs/FREE_VS_PREMIUM_PROPOSAL.md` | Requires founder decision; not implemented |
+| 29 | 2026-12-14 | Articles are MDX with metadata in typed TypeScript modules | MDX cannot hold TypeScript types; metadata must be type-checked and unit-tested |
+| 30 | 2026-12-14 | Article status gates visibility: draft, review, approved, published | Only published articles that pass validation reach pages, search or the sitemap |
+| 31 | 2026-12-14 | Founder preview is a separate server (`npm run preview:drafts`, port 3200) guarded by `REVIEW_PREVIEW=1` | Drafts are viewable for review without changing the public build |
+| 32 | 2026-12-14 | Seven draft articles, one more than requested (costs) | Later lessons depend on costs; all are drafts and none is public |
+| 33 | 2026-12-14 | No citation invented; sources show "Address not yet confirmed" | Prevents fabricated references; the founder confirms addresses and editions |
+| 34 | 2026-12-14 | Drawdown amount and percentage computed independently | The largest loss and the largest percentage loss can occur at different points |
+| 35 | 2026-12-14 | Cash flows excluded from drawdown; included in the real balance | A deposit must not hide or create a trading loss |
+| 36 | 2026-12-14 | Calendar days use IANA timezones via `Intl`; UTC default; invalid zone falls back to UTC | Trades near midnight must fall on the correct local day |
+| 37 | 2026-12-14 | Risk is normalised to starting balance and labelled "not historical risk" | The balance at entry is not stored, so historical risk cannot be computed |
+| 38 | 2026-12-14 | Balance charts use stepped lines | Smoothing implies values between recorded points |
+| 39 | 2026-12-14 | Calculators round position size down and refuse when the minimum lot exceeds the plan | Rounding up would exceed the intended risk |
+| 40 | 2026-12-14 | Broker specifications are inputs; none is built in | Specifications vary by broker and change over time |
+| 41 | 2026-12-14 | Losing-streak model assumes independent trades at a fixed win rate | A simple model with its limits stated; dependence is not modelled |
+| 42 | 2026-12-14 | Order book simulator uses price-time priority and is labelled as a teaching model | Not the market, not connected to any broker, places no real orders |
+| 43 | 2026-12-14 | Journal timezone choice is session-only, default UTC | Storing a preference needs accounts (P3); UTC keeps server and client output identical |
+| 44 | 2026-12-14 | Calculators and order book enabled on the public site | Within the P2 scope the founder authorised; each states its formula, limits and simulation status |
+| 45 | 2026-12-14 | Lesson outlines are proposals; no lesson content written | Founder requires review before lesson content is built |
+| 46 | 2026-12-14 | Persistent-account items deferred to P3/P4 and tracked in the roadmap | Founder instruction: keep P2 within the calculation layer |

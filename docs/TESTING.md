@@ -40,3 +40,30 @@
 
 ## Lighthouse
 Run against the local production server with `CHROME_PATH` set to Google Chrome. Restart the server after every build: a stale process can serve old chunks and produce false results.
+
+
+## P2 results (2026-12-14, Node 22, commit 40279a1)
+
+Command: `npm run check` (typecheck, lint, unit, production build, end-to-end). Exit status 0.
+
+| Stage | Result |
+|---|---|
+| Typecheck (`tsc --noEmit`) | Passed |
+| Lint (`eslint`) | Passed, no warnings |
+| Unit (`vitest run`) | 7 files, 162 tests passed, 0 failed |
+| Production build | Compiled; all routes generated; article routes ● SSG with zero published articles; review routes dynamic |
+| End-to-end (`playwright test`) | 150 passed, 0 failed, 50 skipped |
+
+The 50 skipped tests are intentional. Some tests run on one project only (the width matrix and the link check run on desktop). The founder screenshot capture (`e2e/review-screenshots.spec.ts`) runs only when `REVIEW=1` is set.
+
+**Unit coverage added in P2.** Financial: drawdown (amount and percentage independently, zero percentage with no drawdown, null for a non-positive start), timezone-aware days (IANA zones, invalid zone fallback), account timeline (cash flows excluded from drawdown, invalid dates and missing amounts excluded with reasons), journal analytics (risk basis, exclusions, null start). Calculators: position size (rounding down, minimum-lot refusal, zero stop distance, stress estimate), risk-to-reward, expectancy, drawdown recovery, losing-streak probability (run-length recurrence). Order book: price-time priority, partial fills, cancellation, replenishment, spread, depth. Content: metadata validation rules (publication requirements, date validity, cross-references, self-reference), pathway prerequisite order, curriculum structure (unique IDs, prerequisites come earlier, objectives and exercises present, journaling starts in Module 1, sizing precedes chart work, ICT examined critically), reading-time helper.
+
+**End-to-end coverage added in P2.** Draft visibility on the production build (article routes 404; review routes 404 without the preview flag; no draft title, link or review path on public pages or the sitemap). Each calculator's reference values and refusals. The order book's spread, fills, resting orders, cancellation and disclaimer. The journal timezone default. The accessibility (axe, WCAG 2.1 AA), width matrix (320, 375, 390, 430, 768, 1024, 1440 px) and internal link checks now include the P2 pages.
+
+**Known test environment issue.** During three runs, a browser context failed to start within 30 seconds (Chrome launch timed out during context setup). Each affected test passed on rerun, and none failed in a test body. Repeated launch timeouts should be investigated before relying on a single run.
+
+**Browsers.** Only Google Chrome (the system installation, via `PLAYWRIGHT_CHROME_PATH`) has been run. Firefox and WebKit have **not** been run. Playwright's bundled browsers are not installed. The earlier Chromium download from Playwright's CDN failed. No browser was installed system-wide.
+
+**Lighthouse.** Not run for the P2 pages in this session. The P1 Lighthouse results (≥99) predate P2 and must not be taken as current for the new pages.
+
+**Screenshots.** The founder screenshot capture covers the P1 pages and is not yet regenerated for P2 (see HANDOVER for status).

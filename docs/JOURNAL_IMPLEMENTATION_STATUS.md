@@ -1,4 +1,4 @@
-# Trading journal: implementation status (as of commit 923d371)
+# Trading journal: implementation status (updated for P2, 2026-12-14)
 
 This document states exactly what exists. It is deliberately strict: anything not listed under "Fully functional" is not production-ready.
 
@@ -72,3 +72,20 @@ These are implemented and verified by automated tests. They are not yet connecte
 
 ## Important limitation of the current design
 The analytics recalculate on every change, which is fine for 16 trades. Performance with thousands of trades has not been tested. That is a P5 concern.
+
+
+## P2 changes (2026-12-14)
+
+**Implemented and unit-tested.**
+- Drawdown: the largest monetary drawdown and the largest percentage drawdown are reported separately. A percentage of 0% means no drawdown. An unknown percentage is shown as unknown.
+- Cash flows (deposits and withdrawals) change the real account balance and are excluded from trade performance and drawdown. The calculation exists; users cannot yet enter cash flows (P3).
+- Calendar days are grouped in a chosen IANA timezone. The default is UTC. The choice applies to the current session only.
+- Risk percentages are labelled as normalised to the starting balance, not historical risk. Trades with unknown risk never produce an R-multiple.
+- Records with invalid dates or missing amounts are excluded, and the workspace reports the number excluded.
+- Balance charts use a stepped line.
+
+**Still demonstration only.** The workspace uses the fictional sample account. Nothing is saved to a server, and the page resets on reload. The sample data is labelled as fictional.
+
+**Deferred to P3 and P4.** Persistent accounts and trades; editing and deletion; multiple accounts; cash-flow entry; a stored timezone preference; private screenshots; strategies; reviews; CSV import and export; the dedicated workspace and mobile quick log. These are tracked in `docs/IMPLEMENTATION_ROADMAP.md`. The quick-entry target is 10 to 20 seconds, with no unnecessary mandatory fields.
+
+**Free status.** The journal remains free to registered users. No purchase is required.

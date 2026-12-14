@@ -9,11 +9,18 @@ Recorded from the founder's instructions. "Status" records whether the decision 
 | 3 | Clearly labelled fictional demonstration data is permitted on the public site. | Confirmed |
 | 4 | The e-book price is USD 5.00. | Confirmed. Title, cover and manuscript still outstanding |
 | 5 | The premium course price is undecided. The price stays configurable and purchasing stays inactive. | Open |
-| 6 | The Free Academy structure is provisionally accepted, subject to content review. | Provisional |
-| 7 | The final course curriculum requires founder approval before any lesson is built. | Open. Proposal in `content/COURSE_CURRICULUM_PROPOSAL.md` |
+| 6 | The Free Academy structure (18 categories) is provisionally approved, subject to content review. | Provisional |
+| 7 | The 12-module course architecture is provisionally approved. Individual lesson outlines and educational content require review before any lesson is published. | Provisional. Lesson structure in `src/content/curriculum.ts` and `docs/COURSE_CURRICULUM.md` |
 | 8 | The founder profile must remain authentic. No invented credentials, trading results or track records may appear. | Standing rule |
 | 9 | Legal documents (privacy policy, terms, risk disclosure) require review before public launch. | Standing rule. Currently drafts |
-| 10 | The visual foundation remains subject to final review. | Open. No P2 work until approved |
+| 10 | The visual identity, palette, Inter and Newsreader typography, and design system are approved. The website architecture is kept. No major redesign. | Approved |
+
+| 11 | The trading journal remains free to registered users. Its free status is restated for P2. | Confirmed |
+| 12 | Fictional demonstration data is permitted, clearly labelled, and never presented as a real user's result or a real product. | Confirmed |
+| 13 | Premium pricing for the course is still undecided. Premium content must add structure, depth, guided practice, assessment and resources. It must not withhold explanations to force purchase. | Open |
+| 14 | P0 and P1 are approved as the foundation. P2 was authorised and stopped at its review checkpoint. P3 requires separate approval. | Confirmed |
+| 15 | The six draft articles stay in draft or review until the founder approves each one. None is public. | Confirmed |
+| 16 | Legal documents require review before launch. | Standing rule |
 
 ## Standing rules derived from these decisions
 - Nothing on the site may present fictional data as a real result.
