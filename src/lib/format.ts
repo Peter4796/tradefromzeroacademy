@@ -1,4 +1,4 @@
-import type Decimal from "decimal.js";
+import Decimal from "decimal.js";
 
 type Num = Decimal | number | string | null | undefined;
 
@@ -40,4 +40,17 @@ export function formatRatio(value: Num, digits = 2): string {
   if (value === null || value === undefined) return "—";
   const n = toNumber(value);
   return n.toFixed(digits);
+}
+
+/**
+ * Formats a decimal amount without passing it through a binary floating-point number, so large values keep every
+ * digit. Used by the authenticated workspace. Rounds half away from zero to two places for display only.
+ */
+export function formatDecimalMoney(value: Decimal, currency: string): string {
+  const rounded = value.toDecimalPlaces(2, Decimal.ROUND_HALF_UP);
+  const negative = rounded.isNegative() && !rounded.isZero();
+  const [whole, fraction] = rounded.abs().toFixed(2).split(".");
+  const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const symbol = new Intl.NumberFormat("en-US", { style: "currency", currency }).formatToParts(0).find((p) => p.type === "currency")?.value ?? currency;
+  return `${negative ? "−" : ""}${symbol}${grouped}.${fraction}`;
 }
