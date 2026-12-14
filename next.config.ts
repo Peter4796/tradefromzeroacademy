@@ -22,7 +22,17 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // Account pages and authentication responses must never be stored by a browser or shared cache.
+    const privateHeaders = [{ key: "Cache-Control", value: "private, no-store, max-age=0" }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/dashboard/:path*", headers: privateHeaders },
+      { source: "/sign-in", headers: privateHeaders },
+      { source: "/sign-up", headers: privateHeaders },
+      { source: "/verify-email", headers: privateHeaders },
+      { source: "/forgot-password", headers: privateHeaders },
+      { source: "/reset-password", headers: privateHeaders },
+    ];
   },
 };
 
