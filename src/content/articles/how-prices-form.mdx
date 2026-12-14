@@ -1,0 +1,90 @@
+import { meta } from "@/content/articles/meta/how-prices-form";
+
+export { meta };
+
+# How are prices formed in financial markets?
+
+A price is not a measurement of value that the market reads off. It is the price at which a buyer and a seller agreed to trade. Everything else follows from that. This article explains how buying and selling interest becomes a trade price, and what happens to the price when interest is used up.
+
+## Buyers, sellers and the best prices
+
+Most exchange-traded markets work as a continuous auction. Participants submit orders: a **bid** to buy at or below a stated price, and an **offer** (or ask) to sell at or above a stated price. The highest bid and the lowest offer are the **best bid** and **best ask**.
+
+<Claim type="mechanic">
+A trade happens when someone is willing to accept the other side's price. A buyer who submits a bid at or above the best ask trades immediately. A seller who submits an offer at or below the best bid trades immediately. If the best bid is below the best ask, nobody has agreed to trade yet, and no trade occurs.
+</Claim>
+
+Here is a simple example with illustrative prices. Bids: 20 units at 99.00 and 15 units at 98.50. Offers: 10 units at 100.00 and 12 units at 100.50. The best bid is 99.00 and the best offer is 100.00. No trade has occurred, because no buyer is willing to pay 100.00 and no seller is willing to accept 99.00. The gap between them is the spread, covered in the next article.
+
+## What moves the price
+
+If a buyer submits an order to buy 14 units at the market, it takes the best offer first: 10 units at 100.00. The remaining 4 units take the next level: 4 units at 100.50. The last trade price is now 100.50, and the best offer is 100.50 with 8 units left.
+
+<Claim type="calculation">
+The average price paid for 14 units is (10 × 100.00 + 4 × 100.50) ÷ 14 = (1000.00 + 402.00) ÷ 14 = 1402.00 ÷ 14 = 100.14, rounded to two places. The buyer paid more than the best offer at the time of the order, because the best offer had only 10 units.
+</Claim>
+
+This is the mechanism behind price impact. A small order at a deep level has almost no effect. A large order that uses up several levels moves the price, and the move can be sudden if the book is thin. The simulator in this section lets you compare a thin book and a deep book with the same best prices.
+
+<Claim type="mechanic">
+Prices move for many reasons: new information, changes in the willingness of participants to trade, forced selling, and orders that are cancelled or reduced. The order book shows only the interest that is currently visible, and some of it can disappear before it is used.
+</Claim>
+
+## Price discovery
+
+<Claim type="definition">
+**Price discovery** is the process by which the trading of many participants with different information and constraints produces a price that reflects their combined views at that moment.
+</Claim>
+
+The idea is useful, but it has limits. The price reflects the interest that was present and the constraints of the people who traded: their capital, their mandates, their costs and their time. It does not show what anything is "really" worth. Two markets for the same asset can show different prices at the same moment when there are barriers to moving capital between them.
+
+<Claim type="hypothesis">
+Some traders believe that prices gravitate to round numbers, or that large orders are placed at particular levels for hidden reasons. Evidence for these ideas is limited and contested. Treat them as hypotheses to test, not as established mechanisms.
+</Claim>
+
+## Common misconceptions
+
+- **"The price is what the instrument is worth."** The price is the last agreed trade. Its relationship to value depends on the information and the constraints of the traders.
+- **"Price moves because a large player wants it to."** Price moves when orders are submitted and matched. Claims about the intentions of unnamed participants are not evidence of cause.
+- **"A price level has to be filled."** Orders do not have to be filled. Interest at a level can be cancelled or can sit unfilled while the price moves away.
+
+<Quiz
+  title="Knowledge check"
+  questions={[
+    {
+      prompt: "The best bid is 99.00 and the best offer is 100.00. Which statement is correct?",
+      options: [
+        "A trade must have just occurred at 99.50",
+        "No trade is possible until a buyer accepts 100.00 or a seller accepts 99.00",
+        "The price is exactly 99.50",
+      ],
+      answer: 1,
+      explanation: "A trade happens only when one side accepts the other side's price. The gap between 99.00 and 100.00 means no agreement has been reached.",
+    },
+    {
+      prompt: "A buyer takes 14 units with 10 available at 100.00 and the rest at 100.50. What is the average price?",
+      options: ["100.00", "100.14", "100.50", "100.25"],
+      answer: 1,
+      explanation: "(10 × 100.00 + 4 × 100.50) ÷ 14 = 1402.00 ÷ 14 = 100.14.",
+    },
+    {
+      prompt: "Which best describes price discovery?",
+      options: [
+        "The market reveals the true value of an asset",
+        "Many participants' orders produce a price that reflects their combined views and constraints at that moment",
+        "A central authority sets the price",
+      ],
+      answer: 1,
+      explanation: "Price discovery describes aggregation under specific conditions. It does not imply a true value is revealed.",
+    },
+  ]}
+/>
+
+## Risks and limitations
+
+The examples here are illustrative. Real order books are larger, faster and more complicated, and many venues do not show a full book to the public. The simulator simplifies the model on purpose. Nothing here describes how any particular market, broker or venue sets its prices.
+
+## Related learning
+
+- Bid, ask, spread and order types
+- Market depth and price impact (course Module 6, microstructure)

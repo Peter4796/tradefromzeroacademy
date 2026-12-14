@@ -1,0 +1,99 @@
+import { meta } from "@/content/articles/meta/trading-journal-why-keep-one";
+
+export { meta };
+
+# Why every trader should maintain a trading journal
+
+A trading journal is a structured record of each trade: what you planned, how much you risked, what happened and whether you followed your rules. It is the only reliable source of information about your own results. Memory is not.
+
+## Memory edits the record
+
+<Claim type="evidence">
+Research on decision-making under uncertainty, including Kahneman and Tversky's work on prospect theory, shows that people judge outcomes relative to a reference point and that losses carry more weight than equal gains. These tendencies shape how people remember their trades, usually in ways that flatter them.
+</Claim>
+
+The effect is simple to see in practice. A trader who remembers "most of my trades worked" may have a record in which the losses are smaller, shorter or less frequent than they really were. Without a written record, the memory is the only evidence, and it is the evidence most likely to be biased.
+
+## What the journal calculates
+
+Suppose a trader records 20 trades: 8 winners that average +200 each, and 12 losers that average −100 each.
+
+<Claim type="calculation">
+Win rate = 8 ÷ 20 = 40%. Expectancy per trade = 0.40 × 200 − 0.60 × 100 = 80 − 60 = +20. Total net = 20 × 20 = +400, before costs.
+</Claim>
+
+This is the kind of figure the journal makes available. It says the sample was positive. It does not say the approach will continue to be positive, and it does not say the trader has skill.
+
+<Claim type="calculation">
+The uncertainty is large. Using a normal approximation for the win rate, the standard error is √(0.4 × 0.6 ÷ 20) ≈ 0.11, and a 95% range is roughly ±0.21. So the true win rate could plausibly be anywhere from about 19% to 61%. The sample is too small to tell a real edge from luck.
+</Claim>
+
+<Claim type="convention">
+The normal approximation is a rough guide when the sample is small and the outcomes are not independent. Use it to understand that uncertainty is large, not to make a precise statement.
+</Claim>
+
+## What to record
+
+Start with a small number of fields that you will actually fill in every time: instrument, direction, date and time, planned entry, stop and target, risk in currency, net result after costs, whether you followed your plan, and one sentence about why you took the trade.
+
+<Claim type="mechanic">
+Extra fields are not free. Each mandatory field slows entry and reduces the number of trades you record honestly. Add fields only when you will review them and act on them.
+</Claim>
+
+## How journals become dishonest
+
+- **Editing after the fact.** Changing a result, a stop or a reason once you know the outcome removes the information the journal was meant to keep.
+- **Recording only the trades you are proud of.** A selected record measures your selection, not your trading.
+- **Leaving out costs.** Results before costs overstate what you keep.
+- **Treating a short run as proof.** A good month of records is consistent with an approach that does not work, and a bad month is consistent with one that does.
+
+<Claim type="hypothesis">
+Some traders believe that reviewing their journal regularly improves their discipline. The idea is plausible, but the evidence that it changes results is limited. Test the effect on your own records, over a long enough period, before relying on it.
+</Claim>
+
+## Common misconceptions
+
+- **"A journal is only for experienced traders."** The earlier the record starts, the more it shows. A beginner's first 30 trades reveal costs, sizing errors and habits that are hard to see later.
+- **"If I write down the trade, I have understood it."** The record is raw material. Understanding comes from reviewing it against your plan.
+- **"A journal tells me what to trade."** It describes what you did and what happened. It does not identify a profitable method.
+
+<Quiz
+  title="Knowledge check"
+  questions={[
+    {
+      prompt: "Win rate 50%, average win +150, average loss −100. What is the expectancy per trade?",
+      options: ["+25", "+50", "+75", "0"],
+      answer: 0,
+      explanation: "0.5 × 150 − 0.5 × 100 = 75 − 50 = +25.",
+    },
+    {
+      prompt: "After 20 trades, what does a positive expectancy show?",
+      options: [
+        "That the method has an edge",
+        "That the sample was positive, and that the true result is uncertain",
+        "That the costs were zero",
+      ],
+      answer: 1,
+      explanation: "A small sample is consistent with a wide range of true results. Positive does not mean proven.",
+    },
+    {
+      prompt: "Which is the most important reason to record each trade before the outcome is known?",
+      options: [
+        "It makes the journal look more professional",
+        "It prevents the record from being edited to fit the result",
+        "Brokers require it",
+      ],
+      answer: 1,
+      explanation: "Entries recorded before the outcome are much harder to bias after the fact.",
+    },
+  ]}
+/>
+
+## Risks and limitations
+
+A journal is a measurement tool, not a trading system. It cannot make a poor approach profitable or a sound one certain. The evidence on specific journaling practices is limited, and this article presents them as practical guidance.
+
+## Related learning
+
+- Position size and risk management
+- Leverage, margin and liquidation risk

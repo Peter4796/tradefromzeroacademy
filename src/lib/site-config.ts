@@ -57,6 +57,7 @@ export const PUBLIC_ROUTES: RouteEntry[] = [
   { path: "/journal", title: "Trading Journal", status: "live" },
   { path: "/start-here", title: "Start here", status: "planned" },
   { path: "/tools", title: "Trading tools", status: "live" },
+  { path: "/learn/pathways", title: "Learning pathways", status: "planned" },
   { path: "/research", title: "Research", status: "planned" },
   { path: "/journey", title: "Founder’s journey", status: "planned" },
   { path: "/glossary", title: "Glossary", status: "planned" },

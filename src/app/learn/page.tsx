@@ -6,6 +6,8 @@ import { Container, Section, SectionHeading } from "@/components/layout/containe
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { CATEGORIES } from "@/content/categories";
+import { publicArticles } from "@/lib/content/registry";
+import { ArticleFilter } from "@/components/education/article-filter";
 
 export const metadata = buildMetadata({
   title: "Free Academy: Trading and Market Education",
@@ -26,17 +28,21 @@ export default function LearnPage() {
         description="Eighteen categories, arranged by topic and level. Every article will state its difficulty, its sources and when it was last reviewed. No registration is needed."
       >
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="/start-here">Start with the beginner pathway</ButtonLink>
+          <ButtonLink href="/learn/pathways">Learning pathways</ButtonLink>
           <ButtonLink href="/glossary" variant="outline">Browse the glossary</ButtonLink>
         </div>
       </PageHero>
 
       <Section>
         <Container>
+          <h2 className="font-serif text-2xl text-navy-950">Find an article</h2>
+          <div className="mt-6 mb-14">
+            <ArticleFilter articles={publicArticles()} />
+          </div>
           <div className="mb-10 flex flex-col gap-4 rounded-lg border border-caution/30 bg-caution-bg p-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl text-sm leading-relaxed text-navy-950">
-              <strong className="font-semibold">Publication status:</strong> the first articles are in editorial review. Category pages
-              show their scope now, and articles appear only after approval, so you will not find unreviewed material here.
+              <strong className="font-semibold">Publication status:</strong> articles appear here only after editorial approval. Category pages
+              show their scope now, so you will not find unreviewed material in search results or lists.
             </p>
             <Badge tone="caution" className="self-start sm:self-auto">Review in progress</Badge>
           </div>

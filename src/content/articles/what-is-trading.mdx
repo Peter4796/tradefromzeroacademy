@@ -1,0 +1,106 @@
+import { meta } from "@/content/articles/meta/what-is-trading";
+
+export { meta };
+
+# What is trading, and how do financial markets work?
+
+Trading is the act of agreeing to buy or sell a financial instrument at a price, usually to profit from a change in that price. A **financial instrument** is a tradable contract or claim: a share of a company, a bond, a currency pair, a commodity contract, or a derivative whose value depends on something else.
+
+A **market** is any arrangement through which buyers and sellers meet and agree prices. Markets differ in how that meeting happens. This article builds the basic vocabulary before the later articles on prices, orders and leverage.
+
+## Long and short positions
+
+<Claim type="definition">
+A **long position** profits when the price rises. A **short position** profits when the price falls. Shorting usually means borrowing the instrument, selling it, and later buying it back to return it.
+</Claim>
+
+Take a long position of 10 shares bought at 50.00 and sold later at 52.00. The gross profit is:
+
+- Proceeds: 10 × 52.00 = 520.00
+- Cost: 10 × 50.00 = 500.00
+- Gross profit: 520.00 − 500.00 = 20.00
+
+If the broker charges a commission of 1.00 each way, the net profit is 20.00 − 2.00 = 18.00. Costs reduce every result, which is why they matter from the first trade.
+
+A short position reverses the direction. Sell 10 shares at 50.00 and buy them back at 60.00: the loss is 10 × (60.00 − 50.00) = 100.00, before costs. A short loss continues for as long as the price rises, while the gain from a fall is limited, because a price cannot fall below zero.
+
+## Who takes part
+
+- **Investors** hold positions for long periods, often for the income or growth of the underlying asset.
+- **Traders** hold positions for shorter periods and are concerned with price movements over days, hours or minutes.
+- **Hedgers** use contracts to reduce a risk they already have, such as a producer fixing a future sale price.
+- **Market makers and dealers** stand ready to buy and sell, earning a spread and taking on inventory risk. Article 3 explains the spread.
+
+The same person can play more than one role, and roles are defined by purpose rather than by the instrument.
+
+## Market structures
+
+<Claim type="mechanic">
+In an **exchange-traded market**, orders are collected in a central order book, and trades occur when a buy and a sell price meet. The rules, the trading hours and the price reporting are set by the venue.
+</Claim>
+
+<Claim type="mechanic">
+In an **over-the-counter (OTC) market**, two parties agree terms directly, usually through a dealer. There is no single public order book, so prices are less visible and terms can differ between counterparties.
+</Claim>
+
+<Claim type="mechanic">
+In a **dealer-quoted market**, a firm posts buy and sell prices and trades against its own inventory. Retail trading accounts with a broker are often dealer-quoted, even when the broker passes orders to another venue. Check your broker's execution model. Module 2 of the course covers this in depth.
+</Claim>
+
+Many instruments trade in more than one structure. Currencies, for example, trade through banks and dealers, through electronic venues, and through exchange-listed futures.
+
+## Where profit and loss comes from
+
+<Claim type="mechanic">
+For a derivative contract such as a futures contract, every long position has a matching short position. Before costs, the total gain of all longs equals the total loss of all shorts, because each contract settles between two parties.
+</Claim>
+
+<Claim type="evidence">
+For shares, the same statement does not hold in general. Companies issue and cancel shares, pay dividends and grow in value over time, so the total wealth of holders can rise or fall. The zero-sum statement applies only to contracts whose value comes entirely from the counterparties' payments to one another.
+</Claim>
+
+Costs make the total negative for participants: commissions, spreads, financing and taxes are paid to others. A trader who makes money is therefore taking it from someone else, or from the instrument's own growth, after costs.
+
+## Common misconceptions
+
+- **"Markets are simply random."** Some price changes are unpredictable from past prices. The evidence on whether short-term prices contain exploitable patterns is contested, and it is not established that markets are random in every sense.
+- **"Trading is the same as investing."** The difference is in holding period and purpose, not in the act of buying and selling. Both carry risk.
+- **"A short position is just the opposite of a long one, so the risks are the same."** A long loss is limited to what you paid. A short loss has no fixed upper limit, because the price can keep rising.
+
+<Quiz
+  title="Knowledge check"
+  questions={[
+    {
+      prompt: "You buy 20 units at 10.00 and sell at 10.50, with 0.50 total costs. What is the net profit?",
+      options: ["10.00", "9.50", "10.50", "0.50"],
+      answer: 1,
+      explanation: "Gross profit is 20 × 0.50 = 10.00. Subtract the 0.50 costs to get 9.50.",
+    },
+    {
+      prompt: "Which market is most likely to have a single public order book?",
+      options: ["An exchange-traded market", "An over-the-counter market", "A dealer-quoted retail account"],
+      answer: 0,
+      explanation: "Exchanges collect orders in a central book. OTC and dealer-quoted markets trade bilaterally against dealers.",
+    },
+    {
+      prompt: "Why can a short position lose more than a long position of the same size?",
+      options: [
+        "Shorts pay higher commissions",
+        "A price can rise without limit, but cannot fall below zero",
+        "Short positions are always held for longer",
+      ],
+      answer: 1,
+      explanation: "A long loss is capped at the amount paid. A short loss grows as the price rises, and the price has no upper limit.",
+    },
+  ]}
+/>
+
+## Risks and limitations
+
+Trading is not a guaranteed source of income. Losses are normal, and most people who trade without a plan lose money after costs. This article describes structure, not a method. Nothing here identifies a profitable approach or predicts any price.
+
+## Related learning
+
+- How prices form in financial markets (next in the beginner pathway)
+- Bid, ask, spread and order types
+- Leverage, margin and liquidation risk
