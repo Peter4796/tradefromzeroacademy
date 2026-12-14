@@ -24,7 +24,7 @@ export default function ContactPage() {
               <CardDescription>Questions about the platform, partnerships or editorial corrections.</CardDescription>
             </CardHeader>
             <CardContent>
-              <a className="font-medium text-navy-950 underline underline-offset-4" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+              <a className="break-all font-medium text-navy-950 underline underline-offset-4" href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
             </CardContent>
           </Card>
           <Card>
@@ -33,7 +33,7 @@ export default function ContactPage() {
               <CardDescription>Account, purchase or technical problems. Once accounts are live, include your registered email address.</CardDescription>
             </CardHeader>
             <CardContent>
-              <a className="font-medium text-navy-950 underline underline-offset-4" href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
+              <a className="break-all font-medium text-navy-950 underline underline-offset-4" href={`mailto:${SITE.supportEmail}`}>{SITE.supportEmail}</a>
             </CardContent>
           </Card>
         </Container>
