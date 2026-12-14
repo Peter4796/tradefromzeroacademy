@@ -10,6 +10,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // In-process PostgreSQL for development and tests only. It must load from node_modules, not the bundle.
+  serverExternalPackages: ["@electric-sql/pglite"],
   reactStrictMode: true,
   turbopack: {
     rules: {
