@@ -34,3 +34,12 @@ Legend: **Implemented** (built), **Tested** (automated or verified), **Partial**
 - The journal quick log does not save. Accounts do not exist.
 - Newsletter is disabled.
 - Legal documents are drafts.
+
+
+## P3 status (2026-12-15)
+
+Done in code and tested on PGlite: schema and migration `0000_p3_core`; registration, verification, sign-in, sessions, reset and deletion; protected workspace; trading accounts with cash flows; settings; Resend sender prepared (not configured).
+
+Waiting on the founder: confirmation that the development and test connection strings point at their own Neon branches. Migrations are **not** yet applied to Neon. Resend sending domain and API key.
+
+Not started: journal entry, trade history, calendar, analytics, strategies, reviews, course progress, purchases. These are P4 and later and are not part of this checkpoint.

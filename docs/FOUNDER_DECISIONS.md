@@ -26,3 +26,11 @@ Recorded from the founder's instructions. "Status" records whether the decision 
 - Nothing on the site may present fictional data as a real result.
 - The journal's free status must not be reversed without a new founder decision.
 - No purchase flow may be activated while the price, content or legal review is open.
+
+
+## P3 decisions (recorded 2026-12-15)
+
+- **Neon.** Project `tradefromzeroacademy`, AWS Europe Central 1 (Frankfurt), PostgreSQL 18. Branches: production, development, test. The founder reports that the development and test connection strings are saved in `.env.local`. The production branch is not to be modified by this work.
+- **Resend** is approved as the transactional email provider. The founder is configuring the sending domain and API credentials. Until then, no email is sent.
+- **P4 does not begin** until the founder approves the completed P3 review package.
+- No paid services were activated by this work. Plan tiers on Neon and Resend are the founder's to confirm.

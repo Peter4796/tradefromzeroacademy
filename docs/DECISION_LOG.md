@@ -50,3 +50,13 @@ Decisions requiring founder approval: course price, e-book title and manuscript,
 | 44 | 2026-12-14 | Calculators and order book enabled on the public site | Within the P2 scope the founder authorised; each states its formula, limits and simulation status |
 | 45 | 2026-12-14 | Lesson outlines are proposals; no lesson content written | Founder requires review before lesson content is built |
 | 46 | 2026-12-14 | Persistent-account items deferred to P3/P4 and tracked in the roadmap | Founder instruction: keep P2 within the calculation layer |
+
+
+## 2026-12-15 — P3 engineering decisions
+
+- **Public site and workspace are separate layouts.** Marketing pages live in the `(site)` route group, which carries the public header and footer. The dashboard has its own shell. URLs are unchanged. Reason: the shared header showed "Sign in" and "Create account" to signed-in users. Unknown routes use a root not-found page that renders the site header itself.
+- **Email delivery modes.** `outbox` (in-memory, never sent) is the default outside production. `resend` is the default in production and requires both `RESEND_API_KEY` and `EMAIL_FROM`. A malformed `EMAIL_FROM` in production fails closed. Reason: development and test must never send real mail.
+- **Resend is called over HTTP with `fetch`.** No SDK dependency is added. Errors never include the key or the recipient.
+- **Workspace and authentication responses are `no-store`.** Reason: account pages must not be stored by a shared cache.
+- **Dev test database is single-connection.** End-to-end runs use one worker. Parallel runs produced sign-up failures that were not reproduced serially. The root cause is not isolated.
+- **Dependencies.** `tsx` is a declared dev dependency for the migration script. `@electric-sql/pglite` is listed as an external server package so the bundler does not process it.

@@ -1,6 +1,6 @@
 # P3 setup: database, environments and tests
 
-Status: the code paths are implemented and tested against an in-process PostgreSQL (PGlite). The Neon development database has **not** been exercised yet, because no Neon project or connection string exists for this work. Until it is, the database evidence is labelled "PGlite, not Neon".
+Status: the code paths are implemented and tested against an in-process PostgreSQL (PGlite). A Neon project now exists, and its connection strings are in `.env.local`, but no migration has been applied to Neon yet, pending confirmation of the branch mapping. Database evidence is labelled "PGlite, not Neon" until then.
 
 ## Environments
 
@@ -57,5 +57,12 @@ Neon itself is **not** covered by these runs. Running the suite against Neon req
 ## Outstanding external dependencies
 
 - Neon development branch and connection string (founder).
-- A transactional email provider, and its sender domain, before any real verification or reset email can be sent. Not approved; no account has been created.
+- Resend: approved. The founder is configuring the sending domain and API credentials. Until `RESEND_API_KEY` and `EMAIL_FROM` are set, no email is sent.
 - Production hosting, production database and DNS: not authorised.
+
+
+## Update (2026-12-15)
+
+The Neon project exists (Frankfurt, PostgreSQL 18) with production, development and test branches. The founder reports that the development and test connection strings are in `.env.local`, which is git-ignored and untracked (verified). Migrations have **not** been applied to Neon, pending confirmation of the branch mapping (see HANDOVER).
+
+Email: Resend is approved. Delivery is off until `RESEND_API_KEY` and `EMAIL_FROM` are set and `EMAIL_DELIVERY=resend` (or `APP_ENV=production`) is in effect. Development and test always use the outbox unless `EMAIL_DELIVERY=resend` is set explicitly.

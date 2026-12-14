@@ -66,3 +66,15 @@ All calculator formulas run through decimal arithmetic and are tested against ha
 ## Order book simulator (P2)
 
 The simulator matches orders using price-time priority (first in, first served within a price level). It is an educational model of one small book. It is not the market, and it is not connected to any exchange or broker. It places no real orders.
+
+## P3 money model (2026-12-15)
+
+Stored money is `numeric(20,4)`; prices are `numeric(20,8)`. Arithmetic uses decimal.js. Display rounds half away from zero, for presentation only, and the stored value is never rounded.
+
+- **Cash balance** = starting balance + sum of deposits − sum of withdrawals (`cashBalance` in `src/lib/accounts/service.ts`). It contains no trading profit.
+- **Deposits and withdrawals** are separate records with positive amounts. A withdrawal reduces the balance; a negative balance is not produced by the cash-flow form, which records no overdraft.
+- **Per-account currency.** Amounts are never summed across currencies. Each account displays only in its own currency.
+- **Unknown values are null.** A missing default risk is stored as null and is never treated as zero. Unknown initial risk never yields an R-multiple.
+- **Realised balance and live equity** are separate concepts. P3 stores only the realised cash balance. In P4, live equity will add open-trade results, and realised performance will be recorded by closed trades. Realised performance and cash flows meet only in the balance calculation, and the P4 design must state this explicitly before trades are persisted.
+
+Reference values: a starting balance of 10,000 with a deposit of 250.50 gives a cash balance of 10,250.50 (`src/lib/format-decimal.test.ts` and `src/lib/accounts/service.test.ts`).

@@ -67,3 +67,16 @@ The 50 skipped tests are intentional. Some tests run on one project only (the wi
 **Lighthouse.** Not run for the P2 pages in this session. The P1 Lighthouse results (≥99) predate P2 and must not be taken as current for the new pages.
 
 **Screenshots.** The founder screenshot capture covers the P1 pages and is not yet regenerated for P2 (see HANDOVER for status).
+
+
+## P3 results (2026-12-15, Node 22)
+
+- `npm run check` (typecheck, lint, unit tests, production build, all end-to-end specs): exit 0.
+- Unit: 241 of 241 pass across 13 files. Includes schema constraints (23), auth service (20), accounts service (21), email configuration and Resend sender (7), decimal formatter (5).
+- End-to-end: 196 pass. Workspace suite (`e2e/p3-workspace.spec.ts`): 24 of 24 pass at one worker (12 tests on desktop and 12 on mobile), covering sign-up, verification, sign-in, reset, cross-user access, validation, deletion, the sitemap and robots rules, and an axe WCAG 2.1 AA check on the authentication and workspace pages.
+- Lighthouse (dashboard and auth pages, desktop and mobile, signed-in cookie for workspace pages): accessibility and best practices 100 on every page; performance 99–100; SEO 63–66, with the "is-crawlable" audit failing deliberately because these pages are `noindex`.
+- Persistence: a production server restart on the same file database kept the account and its cash balance.
+
+**Not run:** Neon (no migration or query has been executed against Neon; see the blocker in HANDOVER). Firefox and WebKit. Accessibility checks on pages outside the workspace were already covered by the P2 suite.
+
+**Known test limitations:** the dev/test database is single-connection, so parallel runs were not reliable (see DECISION_LOG). Headless Chrome launches were intermittently slow under load.

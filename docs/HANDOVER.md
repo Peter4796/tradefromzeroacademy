@@ -56,3 +56,12 @@ npm run dev
 - Source addresses and editions for each article's references.
 - Whether the timezone default should be UTC or the browser's zone.
 - Whether the calculators and order book may go public at their current wording.
+
+
+## P3 handover (2026-12-15)
+
+**Blocker, needs the founder:** confirm the Neon branch mapping before any migration runs. The development string points at endpoint `ep-wild-waterfall-bg58hqqw` and the test string at `ep-proud-glitter-bg8ny38e`, both in `eu-central-1` on PostgreSQL 18.7. Both were read-only checked and contain no tables. The console is the only place that maps endpoints to branch names, and I cannot reach it. Please confirm: development endpoint is the Neon `development` branch, and test endpoint is the `test` branch, neither is production. Once confirmed, the next step is `npm run db:migrate` against the development string, then the test string.
+
+**Resend:** sender prepared. To enable sending, set `EMAIL_DELIVERY=resend` (or run with `APP_ENV=production`), `RESEND_API_KEY`, and `EMAIL_FROM` (a verified sender address on the approved domain). Until those are set, sending fails closed. Send a single test message to yourself first.
+
+**Not yet done:** cost figures need verification on vendor pricing pages (see docs/INFRASTRUCTURE_COST_ESTIMATE.md); the P2 order-book and calculator wording review; Firefox and WebKit; journal demo isolation and P4 preparation; the public journal demonstration is unchanged.
