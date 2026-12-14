@@ -1,7 +1,26 @@
 import { expect, test, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const LIVE = ["/", "/learn", "/course", "/ebook", "/journal", "/tools", "/about", "/contact", "/risk-disclosure"];
+const LIVE = [
+  "/",
+  "/learn",
+  "/learn/pathways",
+  "/learn/pathways/foundations",
+  "/course",
+  "/ebook",
+  "/journal",
+  "/tools",
+  "/tools/gold-position-size",
+  "/tools/position-size",
+  "/tools/risk-reward",
+  "/tools/expectancy",
+  "/tools/drawdown-recovery",
+  "/tools/losing-streak-simulator",
+  "/tools/order-book-simulator",
+  "/about",
+  "/contact",
+  "/risk-disclosure",
+];
 const WIDTHS = [320, 375, 390, 430, 768, 1024, 1440];
 
 async function axeViolations(page: Page) {
