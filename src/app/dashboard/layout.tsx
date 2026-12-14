@@ -3,6 +3,7 @@ import { requireVerifiedUser } from "@/lib/auth/session-cookie";
 import { signOutAction } from "@/app/actions/auth";
 import { Container } from "@/components/layout/container";
 import { WORKSPACE_NAV } from "@/components/workspace/nav";
+import { Logo } from "@/components/site/logo";
 
 /**
  * Authenticated workspace. Access is checked on the server for every request. The client is never trusted to decide
@@ -16,9 +17,14 @@ export default async function DashboardLayout({ children }: Readonly<{ children:
     <div className="bg-ivory-100">
       <div className="border-b border-ivory-300 bg-ivory-50">
         <Container className="flex flex-wrap items-center justify-between gap-3 py-3">
-          <p className="text-sm text-slate-700">
-            Workspace. Signed in as <span className="font-medium text-navy-950">{user.email}</span>
-          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/" className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-700">
+              <Logo />
+            </Link>
+            <p className="text-sm text-slate-700">
+              Workspace. Signed in as <span className="font-medium text-navy-950">{user.email}</span>
+            </p>
+          </div>
           <form action={signOutAction}>
             <button type="submit" className="text-sm font-medium text-navy-950 underline underline-offset-4">Sign out</button>
           </form>

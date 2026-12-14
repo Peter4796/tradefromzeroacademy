@@ -1,7 +1,22 @@
 import { ButtonLink } from "@/components/ui/button";
 import { Container, Section } from "@/components/layout/container";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
 
+/** Unknown routes sit outside the (site) group, so this page supplies the public header and footer itself. */
 export default function NotFound() {
+  return (
+    <>
+      <SiteHeader />
+      <main id="main" className="flex-1">
+        <NotFoundContent />
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
+
+function NotFoundContent() {
   return (
     <Section>
       <Container className="max-w-2xl">
