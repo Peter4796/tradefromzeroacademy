@@ -151,3 +151,36 @@ test("journal calendar timezone defaults to UTC and offers the browser timezone 
   await expect(select).toHaveValue("utc");
   await expect(select.locator("option", { hasText: "Your timezone" })).toHaveCount(1);
 });
+
+test.describe("SEO: canonical, Open Graph and indexing", () => {
+  const PUBLIC = ["/", "/learn", "/learn/pathways/foundations", "/course", "/ebook", "/journal", "/tools", "/tools/order-book-simulator", "/about", "/contact"];
+
+  for (const path of PUBLIC) {
+    test(`${path} has its own canonical and Open Graph URL`, async ({ request }) => {
+      const html = await (await request.get(path)).text();
+      const want = `https://tradefromzeroacademy.com${path === "/" ? "" : path}`;
+      expect(html).toContain(`<link rel="canonical" href="${want}"`);
+      expect(html).toContain(`property="og:url" content="${want}"`);
+    });
+  }
+
+  test("the review preview is excluded from search and has no canonical", async ({ request }) => {
+    // Served only when REVIEW_PREVIEW=1; on the production build it is a 404, which is also excluded.
+    const res = await request.get("/review/articles");
+    expect(res.status()).toBe(404);
+  });
+
+  test("sitemap contains canonical URLs only, with no drafts or review routes", async ({ request }) => {
+    const xml = await (await request.get("/sitemap.xml")).text();
+    expect(xml).toContain("<loc>https://tradefromzeroacademy.com/journal</loc>");
+    expect(xml).not.toContain("/review");
+    expect(xml).not.toContain("/learn/articles/");
+    expect(xml).not.toContain("localhost");
+  });
+
+  test("robots.txt keeps private and review areas out of crawling", async ({ request }) => {
+    const txt = await (await request.get("/robots.txt")).text();
+    for (const p of ["/dashboard", "/admin", "/api/", "/review"]) expect(txt).toContain(`Disallow: ${p}`);
+    expect(txt).toContain("Sitemap: https://tradefromzeroacademy.com/sitemap.xml");
+  });
+});

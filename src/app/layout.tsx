@@ -27,12 +27,10 @@ export const metadata: Metadata = {
   },
   description: SITE.description,
   applicationName: SITE.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: SITE.name,
     locale: "en_US",
-    url: SITE.url,
     title: `${SITE.name} | ${SITE.tagline}`,
     description: SITE.description,
   },

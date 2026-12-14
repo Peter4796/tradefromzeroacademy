@@ -1,0 +1,29 @@
+# Educational reference verification register
+
+Status of the seven draft articles: **draft**. None is published. Verification here establishes bibliographic details and, where stated, what the source's page shows. It does not establish that an article's wording is accurate. Founder and editorial review still apply.
+
+Verification levels:
+- **Catalogue**: title, publisher and year confirmed on a publisher or catalogue page.
+- **Page read**: the authoritative page was opened and the stated detail checked.
+- **Not verified**: no authoritative page could be read in this session. Details are unconfirmed.
+
+Limits of this session: the ESMA press release and the Wiley Kelly abstract returned HTTP 403 and could not be read. Books were checked against catalogue listings only; full text was not available.
+
+| # | Article(s) | Claim supported | Organisation | Publication title | Date or edition | Exact URL | Verification | Limitations |
+|---|---|---|---|---|---|---|---|---|
+| 1 | What is trading; Bid-ask | Forwards, futures, exchanges, clearing; zero-sum property of derivatives before costs; stop orders | John C. Hull, Pearson | Options, Futures, and Other Derivatives | 11th edition, 2021 (US; ISBN 9780136939917). Global editions differ | none confirmed (Pearson catalogue listing found) | Catalogue | Edition-specific. Chapter references still unchecked. Stop-order wording not checked against the text |
+| 2 | Bid-ask; Costs; How prices form; What is trading | Order-driven exchanges versus dealer and OTC markets; quoted spread; price formation through matching | Larry Harris, Oxford University Press | Trading and Exchanges: Market Microstructure for Practitioners | 2003 (ISBN 9780195144703). Some catalogues list 2002 | none confirmed (Oxford Academic listing found: academic.oup.com/book/52292) | Catalogue | Publication year differs between catalogues. Chapter numbers unchecked |
+| 3 | Costs; How prices form | Execution costs, price impact, price discovery and its measurement | Joel Hasbrouck, Oxford University Press | Empirical Market Microstructure: The Institutions, Economics, and Econometrics of Securities Trading | January 2007 per OUP (ISBN 9780195301649) | https://global.oup.com/academic/product/empirical-market-microstructure-9780195301649 | Catalogue | Technical text. Claims about measurement should be checked against the chapters |
+| 4 | Leverage | Retail CFD leverage limits and negative balance protection in the EU as examples of conventions | ESMA | Measures on the marketing, distribution or sale of contracts for difference to retail investors (title as drafted) | 2018 (renewed 2019) | https://www.esma.europa.eu/sites/default/files/library/esma71-98-128_press_release_product_intervention.pdf | **Not verified.** Page returned HTTP 403 | The exact title, leverage caps and dates are unconfirmed. Must be read from ESMA before publication. Do not cite leverage figures until then |
+| 5 | Position size | Position sizing, drawdown and risk of ruin under a stated model | Ralph Vince, Wiley | The Mathematics of Money Management: Risk Analysis Techniques for Traders | 1992 (ISBN 978-0-471-54738-9) | none confirmed (Wiley listing found) | Catalogue | Model-dependent. Page numbers unchecked |
+| 6 | Position size | Origin of the Kelly criterion; known probabilities assumed | J. L. Kelly Jr., Bell System Technical Journal | A New Interpretation of Information Rate | 1956, vol. 35 no. 4, pp. 917-926 (DOI 10.1002/j.1538-7305.1956.tb03809.x) | https://onlinelibrary.wiley.com/doi/abs/10.1002/j.1538-7305.1956.tb03809.x | Catalogue citation seen; **page returned HTTP 403** | Abstract not read. Mathematical claims not checked |
+| 7 | Journal | Keeping structured trade records and reviewing them. Practitioner book, not a controlled study | Brett N. Steenbarger, Wiley | The Psychology of Trading: Tools and Techniques for Minding the Markets | 2003 (ISBN 9780471267614) | none confirmed (Wiley listing found) | Catalogue | Practitioner opinion. Must be labelled as such. Does not establish that journaling improves results |
+| 8 | Journal | Gains and losses evaluated relative to a reference point; losses steeper than gains | Daniel Kahneman and Amos Tversky, Econometrica | Prospect Theory: An Analysis of Decision under Risk | March 1979, vol. 47 no. 2, pp. 263-292 (as listed) | https://www.econometricsociety.org/publications/econometrica/1979/03/01/prospect-theory-analysis-decision-under-risk | **Page read** (abstract sentence confirmed: value function "generally steeper for losses than for gains") | Experimental lab choice, not trading. Full text requires login. Claim applies to choice experiments only |
+| 9 | What is trading | Scale and structure of OTC currency markets | Bank for International Settlements | Triennial Central Bank Survey of foreign exchange and over-the-counter (OTC) derivatives markets in 2025 | Survey April 2025; preliminary results 30 September 2025; final June 2026 (per BIS page) | https://www.bis.org/publications/triennial-central-bank-survey-foreign-exchange-and-over-the-counter-otc-derivatives-markets-2025 | **Page read** (title, dates confirmed) | The $9.6 trillion daily FX figure appears only in a linked release title and was not read in the release. Do not quote any figure until the release is read. Figures must carry the survey year |
+
+## Open actions before any article can be approved
+1. Read ESMA's measure directly, or obtain the text from a copy the founder can access. Confirm the title, dates and any leverage figure.
+2. Read the Wiley Kelly abstract (or the Internet Archive scan) to confirm the claim about sizing.
+3. Check chapter and page references for Hull, Harris, Hasbrouck, Vince and Steenbarger. Full-text access may need a library.
+4. Read the BIS release before quoting any FX turnover figure.
+5. Founder approval of each article remains required. Nothing here publishes content.

@@ -6,13 +6,33 @@
  * real, approved content.
  */
 
+const PRODUCTION_URL = "https://tradefromzeroacademy.com";
+
+/**
+ * Canonical base URL. Production is the default. An override (for example http://localhost:3000 in
+ * local development) must be an absolute http or https origin. Anything else falls back to production,
+ * so a malformed value can never change canonical links or the sitemap silently.
+ */
+export function resolveSiteUrl(raw: string | undefined): string {
+  if (!raw) return PRODUCTION_URL;
+  try {
+    const u = new URL(raw);
+    if ((u.protocol === "https:" || u.protocol === "http:") && u.pathname === "/" && !u.search && !u.hash) {
+      return u.origin;
+    }
+  } catch {
+    /* fall through */
+  }
+  return PRODUCTION_URL;
+}
+
 export const SITE = {
   name: "Trading From Zero Academy",
   shortName: "Trading From Zero",
   tagline: "Understand the market. Question the hype.",
   description:
     "Learn how financial markets actually work. Free trading education from beginner to advanced, a structured course, and a free trading journal for recording and analysing your trades.",
-  url: "https://tradefromzeroacademy.com",
+  url: resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   supportEmail: "support@tradefromzeroacademy.com",
   contactEmail: "hello@tradefromzeroacademy.com",
   ebookPriceUsd: "5.00",
