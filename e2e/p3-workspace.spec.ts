@@ -1,4 +1,5 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 /**
  * P3 workspace: registration, email verification, sign-in, accounts, cash flows, cross-user access, password
@@ -29,7 +30,7 @@ async function registerAndVerify(page: Page, request: APIRequestContext, email: 
   await page.getByLabel("Email address").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await page.getByRole("button", { name: "Create account" }).click();
-  await expect(page.getByRole("status")).toContainText("Check your inbox");
+  await expect(page.getByRole("status").filter({ hasText: /\S/ })).toContainText("Check your inbox");
   const token = await tokenFor(request, email, /verify|Confirm/);
   await page.goto(`/verify-email?token=${token}`);
   await page.getByRole("button", { name: "Confirm my email address" }).click();
@@ -84,7 +85,7 @@ test.describe("authentication", () => {
     await page.getByLabel("Email address").fill(email);
     await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
     await page.getByRole("button", { name: "Create account" }).click();
-    await expect(page.getByRole("status")).toContainText("Check your inbox");
+    await expect(page.getByRole("status").filter({ hasText: /\S/ })).toContainText("Check your inbox");
     await signIn(page, email);
     await expect(page).toHaveURL(/\/verify-email/);
     await page.goto("/dashboard");
@@ -97,13 +98,13 @@ test.describe("authentication", () => {
     await page.goto("/forgot-password");
     await page.getByLabel("Email address").fill(email);
     await page.getByRole("button", { name: "Send reset link" }).click();
-    await expect(page.getByRole("status")).toContainText("If an account exists");
+    await expect(page.getByRole("status").filter({ hasText: /\S/ })).toContainText("If an account exists");
     const token = await tokenFor(request, email, /reset/i);
     await page.goto(`/reset-password?token=${token}`);
     const newPassword = "a brand new passphrase";
     await page.getByLabel("New password", { exact: true }).fill(newPassword);
     await page.getByRole("button", { name: "Change password" }).click();
-    await expect(page.getByRole("status")).toContainText("Your password has been changed");
+    await expect(page.getByRole("status").filter({ hasText: /\S/ })).toContainText("Your password has been changed");
     await signIn(page, email, PASSWORD);
     await expect(formAlert(page)).toContainText("Email or password is not correct.");
     await signInToDashboard(page, email, newPassword);
@@ -120,13 +121,13 @@ test.describe("accounts and cash flows", () => {
     await page.getByLabel("Starting balance").fill("10000");
     await page.getByLabel("Opened on").fill("2026-12-01");
     await page.getByRole("button", { name: "Add account" }).click();
-    await expect(page.getByRole("status")).toContainText("Account \"E2E live account\" created.");
+    await expect(page.getByRole("status").filter({ hasText: /\S/ })).toContainText("Account \"E2E live account\" created.");
 
     await page.getByRole("link", { name: "E2E live account" }).first().click();
     await expect(page.getByRole("heading", { name: "E2E live account" })).toBeVisible();
     await page.getByLabel("Amount (USD)").fill("250.50");
     await page.getByRole("button", { name: "Record" }).click();
-    await expect(page.getByRole("status").filter({ hasText: /\S/ })).toContainText("Deposit recorded");
+    await expect(page.getByRole("status").filter({ hasText: /\S/ }).filter({ hasText: /\S/ })).toContainText("Deposit recorded");
     await expect(page.getByText("$10,250.50").first()).toBeVisible();
     await expect(page.getByText("Trading profit is added in a later phase.")).toBeVisible();
   });
@@ -140,7 +141,7 @@ test.describe("accounts and cash flows", () => {
     await page.getByLabel("Starting balance").fill("500");
     await page.getByLabel("Opened on").fill("2026-12-01");
     await page.getByRole("button", { name: "Add account" }).click();
-    await expect(page.getByRole("status")).toContainText("created");
+    await expect(page.getByRole("status").filter({ hasText: /\S/ })).toContainText("created");
     const href = await page.getByRole("link", { name: "Owner only" }).first().getAttribute("href");
     expect(href).toMatch(/^\/dashboard\/accounts\/[0-9a-f-]{36}$/);
 
@@ -215,4 +216,35 @@ test("private and authentication routes stay out of the sitemap and are disallow
   for (const route of ["/dashboard", "/sign-in", "/sign-up", "/verify-email", "/forgot-password", "/reset-password"]) {
     expect(txt).toContain(`Disallow: ${route}`);
   }
+});
+
+async function axeViolations(page: Page) {
+  const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+  return results.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.length} node(s) — ${v.help}`);
+}
+
+test("authentication and workspace pages have no WCAG 2.1 AA violations", async ({ page, request }) => {
+  const found: Record<string, string[]> = {};
+  const check = async (label: string) => {
+    const violations = await axeViolations(page);
+    if (violations.length) found[label] = violations;
+  };
+  await page.goto("/sign-up");
+  await check("/sign-up");
+  await page.goto("/sign-in");
+  await check("/sign-in");
+  await page.goto("/forgot-password");
+  await check("/forgot-password");
+
+  const email = uniqueEmail("axe");
+  await registerAndVerify(page, request, email);
+  await signInToDashboard(page, email);
+  await check("/dashboard");
+  await page.goto("/dashboard/accounts");
+  await check("/dashboard/accounts");
+  await page.goto("/dashboard/settings");
+  await check("/dashboard/settings");
+  await page.goto("/dashboard/journal");
+  await check("/dashboard/journal (placeholder)");
+  expect(found).toEqual({});
 });

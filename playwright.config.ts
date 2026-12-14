@@ -10,8 +10,9 @@ const CHROME_PATH =
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
-  // Two workers: with four, headless Chrome launches intermittently time out on this machine.
-  workers: 2,
+  // One worker. Two or more workers made requests share the single in-process test database, which produced
+  // intermittent sign-up failures that did not reproduce with one worker. The cause is not isolated yet.
+  workers: 1,
   reporter: [["list"]],
   use: {
     baseURL: "http://localhost:3100",
