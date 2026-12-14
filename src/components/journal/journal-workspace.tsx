@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -53,7 +53,17 @@ export function JournalWorkspace() {
   const riskValue = parseMoney(risk);
   const preview = pnl === null ? null : { outcome: classifyOutcome(pnl), r: rMultiple(pnl, riskValue) };
 
-  const analytics = buildJournalAnalytics(trades, DEMO_ACCOUNT.startingBalance);
+  // Calendar days default to UTC so the server and first client render match. The browser's own timezone is
+  // detected after mount and can be chosen. Nothing about the timezone is stored.
+  const browserZone = useSyncExternalStore(
+    () => () => {},
+    () => Intl.DateTimeFormat().resolvedOptions().timeZone || null,
+    () => null,
+  );
+  const [useBrowserZone, setUseBrowserZone] = useState(false);
+  const zone = useBrowserZone && browserZone ? browserZone : "UTC";
+
+  const analytics = buildJournalAnalytics(trades, DEMO_ACCOUNT.startingBalance, { timeZone: zone });
   const yours = trades.filter((t) => t.source === "yours").length;
   const recent = [...trades].sort((a, b) => (a.closedAt < b.closedAt ? 1 : -1)).slice(0, 8);
 
@@ -232,9 +242,22 @@ export function JournalWorkspace() {
               <Badge tone="demo">Sample account + {yours} yours</Badge>
               <span className="text-sm text-slate-500">{DEMO_ACCOUNT.name}</span>
             </div>
-            <button type="button" onClick={reset} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-slate-700")}>
-              Reset to sample
-            </button>
+            <div className="flex w-full min-w-0 flex-wrap items-center gap-3 sm:w-auto">
+              <label className="flex min-w-0 max-w-full items-center gap-2 text-sm text-slate-700">
+                Calendar days in
+                <select
+                  value={useBrowserZone && browserZone ? "browser" : "utc"}
+                  onChange={(e) => setUseBrowserZone(e.target.value === "browser")}
+                  className="min-w-0 max-w-full rounded-md border border-ivory-300 bg-white px-2 py-1 text-sm"
+                >
+                  <option value="utc">UTC</option>
+                  {browserZone && <option value="browser">Your timezone ({browserZone})</option>}
+                </select>
+              </label>
+              <button type="button" onClick={reset} className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "text-slate-700")}>
+                Reset to sample
+              </button>
+            </div>
           </div>
           <KpiGrid a={analytics} columns={2} />
         </div>
