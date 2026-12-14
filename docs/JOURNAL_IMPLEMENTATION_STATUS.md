@@ -21,7 +21,7 @@ These are implemented and verified by automated tests. They are not yet connecte
 | Summary metrics: win rate, profit factor, expectancy, average R, largest win and loss, streaks | same | hand-derived reference values |
 | Realized drawdown from closed trades | same | unit tests |
 | Analytics: realized balance, risk percentages, plan-adherence groups, strategy and instrument groups, daily P&L | `src/lib/journal/analytics.ts` | unit tests with hand-checked sample figures |
-| Input validation on add: P&L must be a number; risk must be positive when given; date must be a date | `journal-workspace.tsx` | end-to-end tests |
+| Input validation on add: P&L must be a number; risk must be greater than zero when given; date must match YYYY-MM-DD | `journal-workspace.tsx` | P&L and risk rules covered by end-to-end tests; date-format rule not separately tested |
 
 ## Demonstration functionality (fictional data, not saved)
 - The entire /journal workspace runs on a fictional account ("Demonstration account: Gold and FX", starting balance USD 10,000) with 16 sample trades.
