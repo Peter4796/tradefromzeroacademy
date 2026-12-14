@@ -21,7 +21,7 @@ export function KpiGrid({ a, compact = false, columns = 4 }: { a: JournalAnalyti
     { label: "Profit factor", value: s.profitFactor ? formatRatio(s.profitFactor) : "No losses", note: "Gross profit ÷ gross loss" },
     { label: "Expectancy", value: formatMoney(s.monetaryExpectancy, CUR, { signed: true }), tone: signedTone(s.monetaryExpectancy), note: "Average net P&L per trade" },
     { label: "Average R", value: formatR(s.averageR), tone: signedTone(s.averageR), note: `${s.rEligibleTrades} trades with a known risk` },
-    { label: "Max drawdown", value: formatMoney(a.drawdown.amount, CUR), note: a.drawdown.percentOfPeak ? `${formatPercent(a.drawdown.percentOfPeak, 1)} from peak` : "No decline from peak" },
+    { label: "Max drawdown", value: formatMoney(a.drawdown.amount, CUR), note: a.drawdown.percent?.gt(0) ? `Largest % decline: ${formatPercent(a.drawdown.percent, 1)}` : "No decline from peak" },
     { label: "Plan followed", value: a.adherenceRate ? formatPercent(a.adherenceRate.mul(100), 0) : "—", note: `${a.assessedTrades} trades assessed` },
   ];
   const shown = compact ? tiles.slice(0, 4) : tiles;
@@ -40,11 +40,11 @@ export function KpiGrid({ a, compact = false, columns = 4 }: { a: JournalAnalyti
 
 export function RiskPanel({ a }: { a: JournalAnalytics }) {
   const rows: [string, string][] = [
-    ["Average risk per trade", a.risk.averageRiskPercent ? `${formatPercent(a.risk.averageRiskPercent, 2)} of starting balance` : "—"],
-    ["Largest single risk", a.risk.largestRiskPercent ? `${formatPercent(a.risk.largestRiskPercent, 2)} of starting balance` : "—"],
+    ["Average risk, normalised", a.risk.averageRiskPercent ? `${formatPercent(a.risk.averageRiskPercent, 2)} of starting balance (not historical risk)` : "—"],
+    ["Largest risk, normalised", a.risk.largestRiskPercent ? `${formatPercent(a.risk.largestRiskPercent, 2)} of starting balance (not historical risk)` : "—"],
     ["Largest losing trade", a.summary.largestLoss ? formatMoney(a.summary.largestLoss, CUR, { signed: true }) : "—"],
     ["Longest losing streak", `${a.summary.longestLossStreak} trades`],
-    ["Max drawdown", a.drawdown.percentOfPeak ? `${formatPercent(a.drawdown.percentOfPeak, 1)} of peak realized balance` : "None"],
+    ["Max drawdown", a.drawdown.percent?.gt(0) ? `${formatMoney(a.drawdown.amount, CUR)} (largest monetary); ${formatPercent(a.drawdown.percent, 1)} (largest percentage, found separately)` : "None"],
     ["Trades with unknown risk", `${a.risk.unknownRiskTrades} (excluded from R)`],
   ];
   return (

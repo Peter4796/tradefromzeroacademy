@@ -75,3 +75,65 @@ describe("buildJournalAnalytics edge cases", () => {
     expect(a.summary.totalTrades).toBe(1);
   });
 });
+
+describe("buildJournalAnalytics: timezone, cash flows, exclusions and risk basis", () => {
+  const t = (over: Partial<DemoTrade>): DemoTrade => ({ ...base, ...over });
+
+  it("groups trades by calendar day in the chosen timezone", () => {
+    // 2026-12-02T03:00Z is 12-01 22:00 in New York, so it belongs to the 1st there.
+    const trade = t({ id: "late", netPnl: "50", closedAt: "2026-12-02T03:00:00Z" });
+    const utc = buildJournalAnalytics([trade], "1000");
+    const ny = buildJournalAnalytics([trade], "1000", { timeZone: "America/New_York" });
+    expect(utc.byDay.get("2026-12-02")?.toNumber()).toBe(50);
+    expect(ny.byDay.get("2026-12-01")?.toNumber()).toBe(50);
+    expect(ny.byDay.has("2026-12-02")).toBe(false);
+    expect(ny.calendarMonth).toEqual({ year: 2026, month: 11 });
+  });
+
+  it("falls back to UTC and reports it when the timezone is unknown", () => {
+    const a = buildJournalAnalytics([t({ netPnl: "10" })], "1000", { timeZone: "Mars/Olympus" });
+    expect(a.timeZone).toBe("UTC");
+  });
+
+  it("includes deposits and withdrawals in the account balance but not in performance", () => {
+    // Trades +200 and -50 (net +150). Deposit 1000, withdrawal 300. Start 1000.
+    // Account balance: 1000 + 150 + 1000 - 300 = 1850. Performance net: +150.
+    const a = buildJournalAnalytics(
+      [t({ id: "a", netPnl: "200", closedAt: "2026-12-01T10:00:00Z" }), t({ id: "b", netPnl: "-50", closedAt: "2026-12-02T10:00:00Z" })],
+      "1000",
+      {
+        cashflows: [
+          { id: "d", occurredAt: "2026-12-01T12:00:00Z", kind: "deposit", amount: "1000" },
+          { id: "w", occurredAt: "2026-12-03T12:00:00Z", kind: "withdrawal", amount: "300" },
+        ],
+      },
+    );
+    expect(a.summary.netPnl.toNumber()).toBe(150);
+    expect(a.realizedBalance.toNumber()).toBe(1150);
+    expect(a.accountBalance?.toNumber()).toBe(1850);
+  });
+
+  it("excludes and reports trades with invalid dates or missing P&L", () => {
+    const a = buildJournalAnalytics(
+      [t({ id: "ok", netPnl: "100" }), t({ id: "badDate", closedAt: "2026-12-01", netPnl: "100" }), t({ id: "noPnl", netPnl: "" })],
+      "1000",
+    );
+    expect(a.summary.totalTrades).toBe(1);
+    expect(a.excluded.map((e) => [e.id, e.reason])).toEqual([
+      ["badDate", "invalid_date"],
+      ["noPnl", "missing_amount"],
+    ]);
+  });
+
+  it("labels risk percentages as normalised to the starting balance", () => {
+    const a = buildJournalAnalytics([t({ initialRisk: "100" })], "10000");
+    expect(a.risk.basis).toBe("starting_balance");
+    expect(a.risk.averageRiskPercent?.toNumber()).toBe(1);
+  });
+
+  it("returns no drawdown percentage for an invalid starting balance", () => {
+    const a = buildJournalAnalytics([t({ netPnl: "-10" })], "");
+    expect(a.drawdown.percent).toBeNull();
+    expect(a.startingBalance).toBeNull();
+  });
+});

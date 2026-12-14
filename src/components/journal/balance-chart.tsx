@@ -32,7 +32,7 @@ export function BalanceChart({ data, ariaLabel }: { data: BalancePoint[]; ariaLa
             formatter={(value) => [`$${Number(value).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, "Realized balance"]}
             contentStyle={{ borderRadius: 6, borderColor: "#D6D0C1", background: "#FBFAF7", fontSize: 13 }}
           />
-          <Area type="monotone" dataKey="balance" stroke="#8A6A2F" strokeWidth={2} fill="url(#balanceFill)" isAnimationActive={false} />
+          <Area type="stepAfter" dataKey="balance" stroke="#8A6A2F" strokeWidth={2} fill="url(#balanceFill)" isAnimationActive={false} />
         </AreaChart>
       </ResponsiveContainer>
     </div>

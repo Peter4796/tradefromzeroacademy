@@ -79,7 +79,12 @@ export function rMultiple(netPnl: MoneyInput, initialRisk: MoneyInput | null | u
   return new Decimal(netPnl).div(risk);
 }
 
-/** Percentage of the account balance risked, e.g. 1 for 1%. Null when inputs are unusable. */
+/**
+ * Risk as a percentage of the balance supplied, e.g. 1 for 1%. Null when inputs are unusable.
+ * The caller determines what the balance means. Pass the balance at trade entry to report
+ * historical risk. Passing the starting balance gives normalised risk, which is NOT the
+ * percentage actually risked on each historical trade.
+ */
 export function riskPercent(initialRisk: MoneyInput | null | undefined, balance: MoneyInput): Decimal | null {
   const risk = parseMoney(initialRisk);
   const bal = parseMoney(balance);
@@ -162,36 +167,47 @@ export function summarizeClosedTrades(trades: ClosedTradeInput[]): TradeSummary 
 }
 
 export interface DrawdownResult {
-  /** Largest peak-to-trough decline in realized balance, as a positive amount. */
+  /** Largest monetary decline from any prior peak, as a positive amount. Zero when there was no decline. */
   amount: Decimal;
-  /** The same decline as a percentage of the peak balance it fell from. */
-  percentOfPeak: Decimal | null;
+  /**
+   * Largest percentage decline from any prior peak, measured over every point in the series.
+   * This is independent of `amount`: the two can occur at different points.
+   * Zero when there was no decline. Null when the starting balance is not positive.
+   */
+  percent: Decimal | null;
+  /** True if the realized balance reached zero or below. Percentages above 100 are then possible. */
+  reachedZeroOrBelow: boolean;
 }
 
 /**
- * Maximum realized drawdown from a sequence of closed-trade net P&L values.
- * Operates on realized balance only (starting balance plus cumulative closed
- * P&L). It is not full equity drawdown, and deposits or withdrawals must be
- * excluded from the series by the caller.
+ * Maximum realized drawdown from closed-trade net P&L, in order.
+ * Operates on realized balance only: starting balance plus cumulative closed P&L.
+ * Deposits and withdrawals are not trading performance and must not be passed here;
+ * see `buildAccountTimeline` for how cash movements are handled.
  */
 export function maxRealizedDrawdown(startingBalance: MoneyInput, pnlSeries: MoneyInput[]): DrawdownResult {
-  let balance = new Decimal(startingBalance);
-  let peak = balance;
-  let maxAmount = new Decimal(0);
-  let peakAtMax: Decimal | null = null;
-
-  for (const pnl of pnlSeries) {
-    balance = balance.plus(pnl);
-    if (balance.gt(peak)) peak = balance;
-    const dd = peak.minus(balance);
-    if (dd.gt(maxAmount)) {
-      maxAmount = dd;
-      peakAtMax = peak;
-    }
+  const start = parseMoney(startingBalance);
+  if (start === null || start.lte(0)) {
+    return { amount: new Decimal(0), percent: null, reachedZeroOrBelow: false };
   }
 
-  return {
-    amount: maxAmount,
-    percentOfPeak: peakAtMax && peakAtMax.gt(0) ? maxAmount.div(peakAtMax).mul(100) : null,
-  };
+  let balance = start;
+  let peak = start;
+  let maxAmount = new Decimal(0);
+  let maxPercent = new Decimal(0);
+  let reachedZeroOrBelow = false;
+
+  for (const pnl of pnlSeries) {
+    const value = parseMoney(pnl);
+    if (value === null) continue;
+    balance = balance.plus(value);
+    if (balance.lte(0)) reachedZeroOrBelow = true;
+    if (balance.gt(peak)) peak = balance;
+    const dd = peak.minus(balance);
+    if (dd.gt(maxAmount)) maxAmount = dd;
+    const pct = dd.div(peak).mul(100);
+    if (pct.gt(maxPercent)) maxPercent = pct;
+  }
+
+  return { amount: maxAmount, percent: maxPercent, reachedZeroOrBelow };
 }

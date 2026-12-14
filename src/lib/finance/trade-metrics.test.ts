@@ -146,30 +146,44 @@ describe("summarizeClosedTrades (edge cases)", () => {
 });
 
 describe("maxRealizedDrawdown", () => {
-  it("measures peak-to-trough decline on realized balance", () => {
-    // Balances: 800, 500, 600 from a 1000 start. Peak 1000, trough 500.
+  it("measures the monetary decline on realized balance", () => {
+    // Balances 800, 500, 600 from a 1000 start. Peak 1000, trough 500: 500 (50%).
     const dd = maxRealizedDrawdown(1000, [-200, -300, 100]);
     expect(dd.amount.toNumber()).toBe(500);
-    expect(dd.percentOfPeak?.toNumber()).toBe(50);
+    expect(dd.percent?.toNumber()).toBe(50);
   });
-  it("tracks the largest decline across multiple peaks", () => {
-    // 1000 -> 1200 (peak) -> 1000 (dd 200) -> 1500 (peak) -> 1350 (dd 150)
-    const dd = maxRealizedDrawdown(1000, [200, -200, 500, -150]);
-    expect(dd.amount.toNumber()).toBe(200);
-    expect(dd.percentOfPeak?.toNumber()).toBeCloseTo(16.6667, 3);
+  it("finds the largest monetary and largest percentage declines at different points", () => {
+    // Hand-derived. Start 1000.
+    // +900 -> 1900 (peak). -950 -> 950: decline 950, which is 50% of 1900.
+    // +5000 -> 5950 (new peak). -2000 -> 3950: decline 2000, which is 33.6% of 5950.
+    // Largest monetary decline: 2000. Largest percentage decline: 50%. Different points.
+    const dd = maxRealizedDrawdown(1000, [900, -950, 5000, -2000]);
+    expect(dd.amount.toNumber()).toBe(2000);
+    expect(dd.percent?.toNumber()).toBe(50);
   });
-  it("returns zero when the balance never falls below a peak", () => {
+  it("returns zero percentage and zero amount when the balance never falls below a peak", () => {
     const dd = maxRealizedDrawdown(1000, [100, 50, 25]);
     expect(dd.amount.toNumber()).toBe(0);
-    expect(dd.percentOfPeak).toBeNull();
+    expect(dd.percent?.toNumber()).toBe(0);
   });
-  it("works with an empty series", () => {
-    expect(maxRealizedDrawdown(1000, []).amount.toNumber()).toBe(0);
+  it("returns zero for an empty series rather than null", () => {
+    const dd = maxRealizedDrawdown(1000, []);
+    expect(dd.amount.toNumber()).toBe(0);
+    expect(dd.percent?.toNumber()).toBe(0);
   });
-});
-
-describe("Decimal type sanity", () => {
-  it("returns Decimal instances", () => {
-    expect(summarizeClosedTrades([{ netPnl: 1 }]).netPnl).toBeInstanceOf(Decimal);
+  it("returns null percentage for a zero or negative starting balance", () => {
+    expect(maxRealizedDrawdown(0, [-10]).percent).toBeNull();
+    expect(maxRealizedDrawdown(-5, [10]).percent).toBeNull();
+    expect(maxRealizedDrawdown("", [10]).percent).toBeNull();
+  });
+  it("flags when the balance reaches zero or below and allows percentages above 100", () => {
+    // 100 -> -50 (dd 150, 150%)
+    const dd = maxRealizedDrawdown(100, [-150]);
+    expect(dd.reachedZeroOrBelow).toBe(true);
+    expect(dd.percent?.toNumber()).toBe(150);
+  });
+  it("ignores records that are not numbers instead of treating them as zero", () => {
+    const dd = maxRealizedDrawdown(1000, [-100, "abc" as unknown as number]);
+    expect(dd.amount.toNumber()).toBe(100);
   });
 });
