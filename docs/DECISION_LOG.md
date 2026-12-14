@@ -29,3 +29,6 @@ Decisions requiring founder approval: course price, e-book title and manuscript,
 | 23 | 2026-12-14 | Breadcrumb band uses the hero surface colour | Removes the visible seam between breadcrumb and hero |
 | 24 | 2026-12-14 | Headline set as two deliberate lines at every breakpoint | Fixes the orphaned word "market." at desktop width |
 | 25 | 2026-12-14 | Typographic apostrophes (’) in visible copy | Consistency with the editorial typeface |
+| 26 | 2026-12-14 | Founder decisions recorded in `docs/FOUNDER_DECISIONS.md` | Single source for confirmed and open decisions |
+| 27 | 2026-12-14 | Journal status stated strictly in `docs/JOURNAL_IMPLEMENTATION_STATUS.md` | Prevents demonstration behaviour being read as production functionality |
+| 28 | 2026-12-14 | Free and premium split proposed in `docs/FREE_VS_PREMIUM_PROPOSAL.md` | Requires founder decision; not implemented |

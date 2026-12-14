@@ -75,3 +75,26 @@ test.describe("mobile", () => {
     await page.locator("#workspace form").screenshot({ path: `${OUT}/mobile-quick-log.png` });
   });
 });
+
+/**
+ * Component-level captures for the founder package: dashboard panels, calendar,
+ * chart, footer and mobile workspace. Desktop and mobile in separate tests.
+ */
+test.describe("component captures", () => {
+  test("component captures on the appropriate device", async ({ page }, info) => {
+    const d = info.project.name === "desktop";
+    await page.goto("/journal");
+    await page.waitForLoadState("load");
+    await page.addStyleTag({ content: "header { display: none !important; }" });
+    const prefix = d ? "desktop" : "mobile";
+    await page.locator("#workspace dl").first().screenshot({ path: `${OUT}/${prefix}-dashboard-kpis.png` });
+    await page.locator("#workspace h3", { hasText: "December 2026" }).locator("xpath=ancestor::div[contains(@class,'p-6')][1]").screenshot({ path: `${OUT}/${prefix}-trading-calendar.png` });
+    await page.locator("#workspace .recharts-responsive-container").first().screenshot({ path: `${OUT}/${prefix}-balance-chart.png` });
+    if (!d) await page.screenshot({ path: `${OUT}/mobile-journal-workspace-top.png` });
+    if (d) {
+      await page.goto("/");
+      await page.waitForLoadState("load");
+      await page.locator("footer").screenshot({ path: `${OUT}/desktop-footer.png` });
+    }
+  });
+});
