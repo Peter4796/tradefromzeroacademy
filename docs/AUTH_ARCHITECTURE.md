@@ -32,7 +32,7 @@ Rule followed: no custom cryptographic primitives. Every primitive is a standard
 
 ## Not yet covered (stated, not claimed)
 
-- Real email delivery. Until a provider is approved and configured, verification and reset messages are held in the development/test outbox and are not sent. Production sending throws `EmailNotConfiguredError`.
+- Real email delivery. Resend is approved and its HTTP sender is implemented (`src/lib/auth/email.ts`), but it is not enabled until the sending domain, `RESEND_API_KEY` and `EMAIL_FROM` are configured. Until then, messages are held in the outbox or, in production, sending fails closed with `EmailNotConfiguredError`.
 - Multi-factor authentication, OAuth sign-in, passkeys.
 - Session listing or per-device revocation UI. Only "sign out" and "reset password, which revokes all sessions" exist.
 - Independent security review. Recommended before any public launch.
