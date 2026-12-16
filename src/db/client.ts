@@ -25,23 +25,26 @@ neonConfig.webSocketConstructor = ws;
 
 const MIGRATIONS = path.join(process.cwd(), "src/db/migrations");
 
-let cached: Promise<AppDatabase> | null = null;
+// The handle is shared through globalThis. Next bundles this module separately for server actions and for route
+// handlers; each copy with its own cache would open a second PGlite instance on the same data folder, and two
+// instances on one folder corrupt each other's writes. One process, one handle.
+const globalForDb = globalThis as typeof globalThis & { __tfzDb?: Promise<AppDatabase> };
 
 export function getDb(): Promise<AppDatabase> {
-  if (!cached) {
-    cached = connect().catch((err: unknown) => {
-      cached = null; // allow a retry after a transient failure
-      throw err;
-    });
-  }
-  return cached;
+  globalForDb.__tfzDb ??= connect().catch((err: unknown) => {
+    globalForDb.__tfzDb = undefined; // allow a retry after a transient failure
+    throw err;
+  });
+  return globalForDb.__tfzDb;
 }
 
 async function connect(): Promise<AppDatabase> {
   const env = parseEnv(process.env);
 
-  if (env.DATABASE_URL) {
-    const pool = new Pool({ connectionString: env.DATABASE_URL });
+  // Test runs use only TEST_DATABASE_URL, so they can never write to the development database.
+  const url = env.APP_ENV === "test" ? env.TEST_DATABASE_URL : env.DATABASE_URL;
+  if (url) {
+    const pool = new Pool({ connectionString: url });
     const db = drizzleNeon(pool, { schema });
     await migrateNeon(db, { migrationsFolder: MIGRATIONS });
     return db as unknown as AppDatabase;
