@@ -29,8 +29,8 @@ export default async function DashboardLayout({ children }: Readonly<{ children:
             <button type="submit" className="text-sm font-medium text-navy-950 underline underline-offset-4">Sign out</button>
           </form>
         </Container>
-        <nav aria-label="Workspace" className="overflow-x-auto border-t border-ivory-300">
-          <Container className="flex gap-1 py-2">
+        <nav aria-label="Workspace" className="border-t border-ivory-300">
+          <Container className="flex gap-1 py-2 overflow-x-auto md:flex-wrap md:overflow-visible md:gap-x-1 md:gap-y-1">
             {WORKSPACE_NAV.map((item) => (
               <Link
                 key={item.href}
