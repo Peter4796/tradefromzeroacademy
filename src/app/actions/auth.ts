@@ -1,5 +1,8 @@
 "use server";
 
+import { headers } from "next/headers";
+import { clientKey } from "@/lib/auth/client-key";
+
 import { redirect } from "next/navigation";
 import { getDb } from "@/db/client";
 import {
@@ -25,7 +28,7 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
   const email = text(formData, "email");
   const password = text(formData, "password");
   const db = await getDb();
-  const result = await registerUser(db, { email, password });
+  const result = await registerUser(db, { email, password }, { clientKey: clientKey(await headers()) });
   if (!result.ok) {
     switch (result.reason) {
       case "invalid_email":
@@ -50,7 +53,7 @@ export async function signInAction(_prev: FormState, formData: FormData): Promis
   const password = text(formData, "password");
   const next = safeNextPath(formData.get("next"));
   const db = await getDb();
-  const result = await authenticate(db, { email, password });
+  const result = await authenticate(db, { email, password }, { clientKey: clientKey(await headers()) });
   if (!result.ok) {
     if (result.reason === "rate_limited") return fail("Too many sign-in attempts. Wait 15 minutes and try again.");
     return fail("Email or password is not correct.");
@@ -69,7 +72,7 @@ export async function signOutAction(): Promise<void> {
 
 export async function requestResetAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const db = await getDb();
-  const result = await requestPasswordReset(db, text(formData, "email"));
+  const result = await requestPasswordReset(db, text(formData, "email"), { clientKey: clientKey(await headers()) });
   if (!result.ok) return fail("Too many requests for this address. Wait an hour and try again.");
   return succeed("If an account exists for this address, a reset link has been sent. The link expires in one hour.");
 }

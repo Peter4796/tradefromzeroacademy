@@ -240,3 +240,26 @@ describe("account deletion", () => {
     expect(counts.rows[0]).toEqual({ profiles: 0, prefs: 0 });
   });
 });
+
+describe("per-client limits (behind a trusted proxy)", () => {
+  it("limits sign-in attempts from one client address across different email addresses", async () => {
+    const ip = "client-key-test-1";
+    const outcomes: string[] = [];
+    for (let i = 0; i < 52; i++) {
+      const r = await authenticate(ctx.db, { email: `spray-${i}-${Date.now()}@example.com`, password: "x".repeat(12) }, { clientKey: ip });
+      outcomes.push(r.ok ? "ok" : r.reason);
+    }
+    expect(outcomes.filter((o) => o === "rate_limited").length).toBeGreaterThan(0);
+    expect(outcomes.slice(0, 50).includes("rate_limited")).toBe(false);
+  });
+
+  it("limits registrations from one client address", async () => {
+    const ip = "client-key-test-2";
+    let limited = 0;
+    for (let i = 0; i < 22; i++) {
+      const r = await registerUser(ctx.db, { email: `flood-${i}-${Date.now()}@example.com`, password: "a long test passphrase" }, { clientKey: ip });
+      if (!r.ok && r.reason === "rate_limited") limited++;
+    }
+    expect(limited).toBeGreaterThan(0);
+  });
+});

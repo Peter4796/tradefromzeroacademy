@@ -37,9 +37,17 @@ export type RegisterOutcome =
   | { ok: true; verificationEmailSent: boolean }
   | { ok: false; reason: "invalid_email" | "weak_password" | "password_too_long" | "rate_limited" };
 
+/** Optional request context. clientKey is set only when a trusted proxy supplies the address (see client-key.ts). */
+export type RequestContext = { clientKey?: string | null };
+
+const IP_SIGN_IN_LIMIT = { limit: 50, windowMinutes: 15 };
+const IP_REGISTER_LIMIT = { limit: 20, windowMinutes: 60 };
+const IP_RESET_LIMIT = { limit: 20, windowMinutes: 60 };
+
 export async function registerUser(
   db: AppDatabase,
   input: { email: string; password: string },
+  context: RequestContext = {},
 ): Promise<RegisterOutcome> {
   const email = normaliseEmail(input.email);
   if (!isPlausibleEmail(email)) return { ok: false, reason: "invalid_email" };
@@ -48,6 +56,9 @@ export async function registerUser(
 
   const limit = await consumeAttempt(db, `register:${email}`, REGISTER_LIMIT);
   if (!limit.allowed) return { ok: false, reason: "rate_limited" };
+  if (context.clientKey && !(await consumeAttempt(db, `register-ip:${context.clientKey}`, IP_REGISTER_LIMIT)).allowed) {
+    return { ok: false, reason: "rate_limited" };
+  }
 
   const existing = await db.select({ id: s.users.id }).from(s.users).where(eq(s.users.email, email)).limit(1);
   if (existing.length > 0) {
@@ -77,10 +88,14 @@ export type SignInOutcome =
 export async function authenticate(
   db: AppDatabase,
   input: { email: string; password: string },
+  context: RequestContext = {},
 ): Promise<SignInOutcome> {
   const email = normaliseEmail(input.email);
   const limit = await consumeAttempt(db, `signin:${email}`, SIGN_IN_LIMIT);
   if (!limit.allowed) return { ok: false, reason: "rate_limited" };
+  if (context.clientKey && !(await consumeAttempt(db, `signin-ip:${context.clientKey}`, IP_SIGN_IN_LIMIT)).allowed) {
+    return { ok: false, reason: "rate_limited" };
+  }
 
   const [user] = await db.select().from(s.users).where(eq(s.users.email, email)).limit(1);
   // Verify against a dummy hash when the account does not exist, so timing does not reveal it.
@@ -141,10 +156,17 @@ export async function verifyEmailToken(db: AppDatabase, token: string): Promise<
 }
 
 /** Always returns the same result, so the response does not reveal whether the address is registered. */
-export async function requestPasswordReset(db: AppDatabase, rawEmail: string): Promise<{ ok: true } | { ok: false; reason: "rate_limited" }> {
+export async function requestPasswordReset(
+  db: AppDatabase,
+  rawEmail: string,
+  context: RequestContext = {},
+): Promise<{ ok: true } | { ok: false; reason: "rate_limited" }> {
   const email = normaliseEmail(rawEmail);
   const limit = await consumeAttempt(db, `reset:${email}`, RESET_LIMIT);
   if (!limit.allowed) return { ok: false, reason: "rate_limited" };
+  if (context.clientKey && !(await consumeAttempt(db, `reset-ip:${context.clientKey}`, IP_RESET_LIMIT)).allowed) {
+    return { ok: false, reason: "rate_limited" };
+  }
   const [user] = await db.select({ id: s.users.id }).from(s.users).where(eq(s.users.email, email)).limit(1);
   if (user) {
     const token = await issueToken(db, user.id, "reset_password", RESET_TTL_HOURS);
