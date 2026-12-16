@@ -6,6 +6,7 @@ import {
   bookFromLevels,
   cancel,
   depthWithin,
+  lastFillPrice,
   levelsOf,
   replenish,
   spread,
@@ -186,5 +187,21 @@ describe("decimal safety", () => {
       { side: "sell", price: "1.1", qty: "0.2" },
     ]);
     expect(levelsOf(b.asks)[0].qty.equals(new Decimal("0.3"))).toBe(true);
+  });
+});
+
+describe("last traded price (hand-derived)", () => {
+  it("is the price of the final fill when a market buy walks two levels: 10 at 100, then 2 at 101 gives 101", () => {
+    const book = bookFromLevels([
+      { side: "sell", price: "100", qty: "10" },
+      { side: "sell", price: "101", qty: "5" },
+    ]);
+    const r = submitMarket(book, { id: "t1", side: "buy", qty: "12" });
+    expect(r.fills).toHaveLength(2);
+    expect(lastFillPrice(r.fills).toString()).toBe("101");
+  });
+
+  it("refuses to take a price from an empty fill list", () => {
+    expect(() => lastFillPrice([])).toThrow();
   });
 });

@@ -17,6 +17,7 @@ import {
   type Side,
 } from "@/lib/orderbook/engine";
 import { SCENARIOS, type ScenarioKey } from "@/lib/orderbook/scenarios";
+import { lastFillPrice } from "@/lib/orderbook/engine";
 import { buttonVariants } from "@/components/ui/button";
 import type { VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
@@ -41,6 +42,8 @@ export function OrderBookSimulator() {
   const [log, setLog] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [counter, setCounter] = useState(1);
+  /** Price of the most recent fill in this session. Null until something trades. */
+  const [lastTrade, setLastTrade] = useState<Decimal | null>(null);
 
   const asks = useMemo(() => levelsOf(book.asks), [book]);
   const bids = useMemo(() => levelsOf(book.bids), [book]);
@@ -72,6 +75,7 @@ export function OrderBookSimulator() {
       setCounter((c) => c + 1);
       const r = submitMarket(book, { id, side, qty: q });
       setBook(r.book);
+      if (r.fills.length) setLastTrade(lastFillPrice(r.fills));
       const avg = averagePriceOf(r.fills);
       const reference = side === "buy" ? best.ask : best.bid;
       const slip = avg && reference ? (side === "buy" ? avg.minus(reference) : reference.minus(avg)) : null;
@@ -91,6 +95,7 @@ export function OrderBookSimulator() {
       setCounter((c) => c + 1);
       const r = submitLimit(book, { id, side, price: p, qty: q, owner: "you" });
       setBook(r.book);
+      if (r.fills.length) setLastTrade(lastFillPrice(r.fills));
       note(
         `Limit ${side} ${q.toString()} at ${p.toFixed(2)}: ` +
           (r.filledQty.gt(0) ? `filled ${r.filledQty.toString()} immediately (${describeFills(r.fills)}). ` : "no immediate fill. ") +
@@ -126,7 +131,7 @@ export function OrderBookSimulator() {
   return (
     <div className="not-prose my-10 rounded-lg border border-ivory-300 bg-ivory-50 p-6">
       <p className="rounded-md bg-caution-bg px-4 py-3 text-sm text-navy-950">
-        <strong className="font-semibold">Simulation only.</strong> This is a teaching model of one small book. It is not connected to any
+        <strong className="font-semibold">Simulation only.</strong> This is a teaching model: a simplified, exchange-style book with one price ladder. It is not connected to any
         exchange or broker, it places no real orders, and it is not the complete gold or foreign exchange market. Nothing you do is saved.
       </p>
 
@@ -164,6 +169,9 @@ export function OrderBookSimulator() {
               <tr className="border-y-2 border-navy-900 bg-ivory-100">
                 <td className="py-2 font-medium" colSpan={4}>
                   Spread: {sp ? sp.toFixed(2) : "not defined (one side empty)"}
+                  <span className="ml-4 font-normal text-slate-700">
+                    Last traded price: {lastTrade ? lastTrade.toFixed(2) : "none yet"}
+                  </span>
                 </td>
               </tr>
               {bids.map((l) => (

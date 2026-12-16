@@ -7,6 +7,10 @@
  * Nothing placed here is ever sent anywhere.
  *
  * Prices and quantities are decimal-safe (decimal.js). Immutable: each operation returns a new book.
+ *
+ * Known simplifications: there is no self-trade prevention, so an incoming order of the user can fill the user's
+ * own resting order (the fill is labelled "your resting order"); there are no fees, no minimum tick, no hidden or
+ * iceberg orders, and no order expiry. The book is a single ladder of prices, not a multi-venue market.
  */
 import Decimal from "decimal.js";
 
@@ -178,6 +182,12 @@ export function cancel(book: Book, id: string): { book: Book; cancelledQty: Deci
 /** Adds liquidity to one side at one price, as other participants would. Used for scenarios. */
 export function replenish(book: Book, side: Side, price: string | number, qty: string | number, id: string): Book {
   return addResting(book, { id, side, price: new Decimal(price), qty: new Decimal(qty), owner: "book" });
+}
+
+/** The price of the most recent fill in a list. The caller must pass at least one fill. */
+export function lastFillPrice(fills: Fill[]): Decimal {
+  if (fills.length === 0) throw new Error("No fills to take a price from.");
+  return fills[fills.length - 1].price;
 }
 
 /** Average execution price of fills, weighted by quantity. Null when nothing filled. */
