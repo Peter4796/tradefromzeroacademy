@@ -78,3 +78,7 @@ Stored money is `numeric(20,4)`; prices are `numeric(20,8)`. Arithmetic uses dec
 - **Realised balance and live equity** are separate concepts. P3 stores only the realised cash balance. In P4, live equity will add open-trade results, and realised performance will be recorded by closed trades. Realised performance and cash flows meet only in the balance calculation, and the P4 design must state this explicitly before trades are persisted.
 
 Reference values: a starting balance of 10,000 with a deposit of 250.50 gives a cash balance of 10,250.50 (`src/lib/format-decimal.test.ts` and `src/lib/accounts/service.test.ts`).
+
+## Calculator review (2026-12-17)
+
+The P2 calculators were reviewed for formula correctness, decimal use and unknown-value handling. See `docs/P2_CALCULATOR_ORDERBOOK_REVIEW.md`. No formula changed. The streak probability uses plain numbers by design, because it is a probability and not money.

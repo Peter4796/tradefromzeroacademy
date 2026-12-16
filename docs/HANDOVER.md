@@ -1,7 +1,7 @@
 # Handover
 
 ## Current phase
-P1 review refinements complete. **Stop point: awaiting founder approval of the visual foundation before P2.**
+**P3 implemented and verified; stop point: awaiting founder approval of the P3 review package. P4 must not start before that approval.** Earlier phases: P1 visual foundation and P2 content and calculators (conditional approval). Details in the P3 section below.
 
 Founder review package: `review-package/` in the project root, and `tradefromzeroacademy-review-package.zip` in the same folder.
 
@@ -17,7 +17,7 @@ npm run dev
 - Design tokens: `src/app/globals.css`.
 - Route status and sitemap: `src/lib/site-config.ts`.
 
-## What to do next (P2)
+## What to do next (after P3 approval)
 1. Founder approves the first set of articles and the curriculum.
 2. Add MDX content, with the review statuses in `docs/CONTENT_GOVERNANCE.md`.
 3. Build the gold position size and risk-to-reward calculators with the formulas in `docs/FINANCIAL_CALCULATIONS.md`.
@@ -26,7 +26,7 @@ npm run dev
 - E-book title, cover, manuscript and description.
 - Course price and final curriculum approval.
 - Payment provider verification.
-- Email domain verification for Resend.
+- Email domain verification for Resend (Resend is approved; sending is not enabled).
 - Legal review of privacy, terms and risk disclosure.
 
 
@@ -58,10 +58,27 @@ npm run dev
 - Whether the calculators and order book may go public at their current wording.
 
 
-## P3 handover (2026-12-15)
+## P3 handover (updated 2026-12-17)
 
-**Blocker, needs the founder:** confirm the Neon branch mapping before any migration runs. The development string points at endpoint `ep-wild-waterfall-bg58hqqw` and the test string at `ep-proud-glitter-bg8ny38e`, both in `eu-central-1` on PostgreSQL 18.7. Both were read-only checked and contain no tables. The console is the only place that maps endpoints to branch names, and I cannot reach it. Please confirm: development endpoint is the Neon `development` branch, and test endpoint is the `test` branch, neither is production. Once confirmed, the next step is `npm run db:migrate` against the development string, then the test string.
+**Status: P3 is implemented and verified locally and on the Neon test branch. The P3 review package is ready for founder review. P4 has NOT started and must not start until the founder approves the P3 package.**
 
-**Resend:** sender prepared. To enable sending, set `EMAIL_DELIVERY=resend` (or run with `APP_ENV=production`), `RESEND_API_KEY`, and `EMAIL_FROM` (a verified sender address on the approved domain). Until those are set, sending fails closed. Send a single test message to yourself first.
+Completed since the last update:
 
-**Not yet done:** cost figures need verification on vendor pricing pages (see docs/INFRASTRUCTURE_COST_ESTIMATE.md); the P2 order-book and calculator wording review; Firefox and WebKit; journal demo isolation and P4 preparation; the public journal demonstration is unchanged.
+- Migrations applied to the Neon development and test branches. Both report `Schema matches reference: true`. Production was not touched.
+- Neon integration tests: 8 of 8 pass on the test branch.
+- Workspace browser suite on Neon: 12 of 12 pass (desktop project).
+- Concurrent registration: root cause was several server bundles opening their own PGlite handle on the same folder. Fixed by sharing one handle on `globalThis`. Concurrency tests pass in memory and on a file database.
+- Authentication hardening: per-client limits (sign-in, registration, reset), active only when `TRUST_PROXY=1`. Unit tests cover the limits and the client key.
+- Session cookie: `Secure` now follows the request protocol. This fixed sign-in in WebKit.
+- Workspace navigation: wraps on desktop, scrolls inside its own row on mobile. No page overflow at 390 px.
+- P2 calculator and order book technical review written: `docs/P2_CALCULATOR_ORDERBOOK_REVIEW.md`. Last traded price added; the simplified-book wording strengthened.
+- Firefox and WebKit: 12 of 12 each for the workspace suite, after the cookie fix.
+- Lighthouse on sign-in and dashboard (desktop and mobile): accessibility and best practices 100; performance 99–100; SEO 63–66 by design (`noindex`).
+
+Still open, and stated plainly:
+
+1. **Neon pricing is unverified.** The Neon pricing page could not be read (timeouts). Resend and Vercel figures were verified. See docs/INFRASTRUCTURE_COST_ESTIMATE.md.
+2. **Resend is not enabled.** Set `EMAIL_DELIVERY=resend` (or run with `APP_ENV=production`), `RESEND_API_KEY` and `EMAIL_FROM` when the domain is ready. Send a single test message to yourself first.
+3. **Founder decisions** listed in `docs/P2_CALCULATOR_ORDERBOOK_REVIEW.md` (wording, self-fill limitation, presets).
+4. Rate-limit table cleanup and HSTS are not implemented (see docs/AUTH_ARCHITECTURE.md).
+5. The P2 public journal demonstration is unchanged. The P4 journal work is not started.

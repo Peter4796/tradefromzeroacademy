@@ -34,3 +34,12 @@ Recorded from the founder's instructions. "Status" records whether the decision 
 - **Resend** is approved as the transactional email provider. The founder is configuring the sending domain and API credentials. Until then, no email is sent.
 - **P4 does not begin** until the founder approves the completed P3 review package.
 - No paid services were activated by this work. Plan tiers on Neon and Resend are the founder's to confirm.
+
+
+## P3 completion (2026-12-17)
+
+- Migrations are applied to the Neon development and test branches only. Production was not touched.
+- Resend is **not** enabled. Sending needs `RESEND_API_KEY`, `EMAIL_FROM` and `EMAIL_DELIVERY=resend` (or `APP_ENV=production`), set by the founder.
+- The P2 calculator and order book wording has been strengthened and a last-traded price added. Decisions still open for the founder: whether the wording is acceptable, whether same-user self-fills are an acceptable documented limitation, and whether the calculator presets should stay as examples.
+- Neon plan tier and pricing are unverified (the pricing page could not be read). The founder should confirm the plan before any cost is relied on.
+- **P4 does not begin** until the founder approves the P3 review package.

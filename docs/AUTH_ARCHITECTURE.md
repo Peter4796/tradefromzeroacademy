@@ -26,13 +26,17 @@ Rule followed: no custom cryptographic primitives. Every primitive is a standard
   - Sign-in: 5 attempts per email per 15 minutes.
   - Registration: 5 per email per hour.
   - Reset: 5 per email per hour.
-  - Limits are keyed by email only. Keying by IP needs trusted proxy configuration, which is not set up, so it is not claimed.
+  - Per email (always on): the limits above.
+  - Per client address (only when `TRUST_PROXY=1`, so `x-forwarded-for` / `x-real-ip` are trusted): sign-in 50 per 15 minutes, registration 20 per hour, reset 20 per hour. The address is stored only as a 24-character SHA-256 prefix, never raw. Without `TRUST_PROXY=1` the per-client limits are inactive, because forwarded headers can be spoofed.
+- **Session cookie**: HttpOnly, SameSite=Lax. `Secure` is decided by the request protocol (`x-forwarded-proto`, or a localhost host means plain HTTP), not by the configured site URL. WebKit refuses `Secure` cookies over `http://localhost`, which caused sign-in to fail in WebKit until this was fixed.
 - **Account deletion**: requires the typed word `DELETE` and the current password. Removes the user and, by cascade, all owned records.
 - **Authorisation**: `currentUser()` and `requireVerifiedUser()` run on the server in the workspace layout and in every action. Owner identity comes only from the session. Client-supplied IDs are checked for ownership in the service layer, and other users' records return the same not-found result as missing ones.
 
 ## Not yet covered (stated, not claimed)
 
-- Real email delivery. Resend is approved and its HTTP sender is implemented (`src/lib/auth/email.ts`), but it is not enabled until the sending domain, `RESEND_API_KEY` and `EMAIL_FROM` are configured. Until then, messages are held in the outbox or, in production, sending fails closed with `EmailNotConfiguredError`.
+- Real email delivery. Resend is approved and its HTTP sender is implemented and tested with mocked HTTP (`src/lib/auth/email.ts`), but it is **not enabled**: the sending domain, `RESEND_API_KEY` and `EMAIL_FROM` are not configured, and no email has been sent. Until then, messages are held in the outbox or, in production, sending fails closed with `EmailNotConfiguredError`.
+- Rate-limit cleanup: expired rows in `rate_limit_buckets` are not yet deleted by any job. They are small, but a scheduled cleanup is a P4 item.
+- HSTS is not set. It belongs with the production domain configuration.
 - Multi-factor authentication, OAuth sign-in, passkeys.
 - Session listing or per-device revocation UI. Only "sign out" and "reset password, which revokes all sessions" exist.
 - Independent security review. Recommended before any public launch.

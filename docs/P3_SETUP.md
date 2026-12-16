@@ -48,7 +48,7 @@ Leave `DATABASE_URL` empty and run `npm run dev`. The app creates `.local/pglite
 - `npm run test:e2e` starts the production build on port 3100 with `APP_ENV=test` and a separate file database.
 - `npm run check` runs all of the above plus the production build.
 
-Neon itself is **not** covered by these runs. Running the suite against Neon requires the founder-created `test` branch and `TEST_DATABASE_URL`; this has not been done.
+Neon is covered by separate runs against the **test branch only** (`E2E_DATABASE=neon npx playwright test …` and `NEON_TEST=1 npx vitest run src/db/neon.integration.test.ts`). Both need `TEST_DATABASE_URL` in `.env.local`. Results are in `docs/TESTING.md`.
 
 ## Dependencies introduced in P3
 
@@ -56,13 +56,16 @@ Neon itself is **not** covered by these runs. Running the suite against Neon req
 
 ## Outstanding external dependencies
 
-- Neon development branch and connection string (founder).
-- Resend: approved. The founder is configuring the sending domain and API credentials. Until `RESEND_API_KEY` and `EMAIL_FROM` are set, no email is sent.
+- Resend: approved. Sending domain, `RESEND_API_KEY` and `EMAIL_FROM` are not configured. Until they are, no email is sent.
 - Production hosting, production database and DNS: not authorised.
 
 
 ## Update (2026-12-15)
 
-The Neon project exists (Frankfurt, PostgreSQL 18) with production, development and test branches. The founder reports that the development and test connection strings are in `.env.local`, which is git-ignored and untracked (verified). Migrations have **not** been applied to Neon, pending confirmation of the branch mapping (see HANDOVER).
+The Neon project exists (Frankfurt, PostgreSQL 18) with production, development and test branches. The founder confirmed the endpoint mapping on 2026-12-16: development `ep-wild-waterfall-bg58hqqw`, test `ep-proud-glitter-bg8ny38e`, and neither belongs to production.
+
+Migrations were applied to the **development and test branches** (`npm run db:migrate -- --target=dev` and `--target=test`). Re-running them is idempotent. `npm run db:verify -- --target=dev|test` reports `Schema matches reference: true` on both (fingerprint `ea59ed0470736889`: 33 tables, 198 columns, 276 constraints, 61 indexes). The production branch was not touched and no production string is used by any script.
+
+`TEST_DATABASE_URL` is used only when `APP_ENV=test`. `src/db/client.ts` never falls back to the development database in that mode.
 
 Email: Resend is approved. Delivery is off until `RESEND_API_KEY` and `EMAIL_FROM` are set and `EMAIL_DELIVERY=resend` (or `APP_ENV=production`) is in effect. Development and test always use the outbox unless `EMAIL_DELIVERY=resend` is set explicitly.

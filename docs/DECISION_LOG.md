@@ -60,3 +60,15 @@ Decisions requiring founder approval: course price, e-book title and manuscript,
 - **Workspace and authentication responses are `no-store`.** Reason: account pages must not be stored by a shared cache.
 - **Dev test database is single-connection.** End-to-end runs use one worker. Parallel runs produced sign-up failures that were not reproduced serially. The root cause is not isolated.
 - **Dependencies.** `tsx` is a declared dev dependency for the migration script. `@electric-sql/pglite` is listed as an external server package so the bundler does not process it.
+
+
+## 2026-12-17 — P3 completion decisions
+
+- **Database handle shared across server bundles.** The PGlite or Neon handle is cached on `globalThis`. Reason: each Next bundle opened its own PGlite on the same folder, which caused concurrent sign-up failures.
+- **Test runs never use the development database.** `APP_ENV=test` selects `TEST_DATABASE_URL` only. Blank strings count as unset. Reason: a test run must not reach a real branch by accident.
+- **Migrations and schema checks take an explicit target.** `--target=dev|test`. Production is refused. `db:verify` is read-only and compares the live schema with an in-memory reference.
+- **Per-client rate limits are off unless `TRUST_PROXY=1`.** Forwarded headers are otherwise spoofable. Addresses are stored only as a hash prefix.
+- **The session cookie's `Secure` flag follows the request protocol.** Reason: the site URL defaults to https, so local sign-in failed in WebKit, which drops `Secure` cookies over http://localhost.
+- **Workspace navigation wraps on desktop** and keeps a horizontal scroll on mobile.
+- **Firefox and WebKit run on request** (`E2E_BROWSERS`), so the default check does not depend on them being installed.
+- **Neon pricing is not verified.** The page could not be read. The estimate says so, rather than using unverified figures.

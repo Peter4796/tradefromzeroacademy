@@ -43,3 +43,7 @@ Done in code and tested on PGlite: schema and migration `0000_p3_core`; registra
 Waiting on the founder: confirmation that the development and test connection strings point at their own Neon branches. Migrations are **not** yet applied to Neon. Resend sending domain and API key.
 
 Not started: journal entry, trade history, calendar, analytics, strategies, reviews, course progress, purchases. These are P4 and later and are not part of this checkpoint.
+
+## P3 status (2026-12-17)
+
+Complete and verified locally and on the Neon test branch, pending founder approval of the P3 review package. Neon migrations are applied to the development and test branches. Resend is not enabled. P4 has not started.

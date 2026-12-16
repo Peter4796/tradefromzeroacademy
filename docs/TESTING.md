@@ -62,7 +62,7 @@ The 50 skipped tests are intentional. Some tests run on one project only (the wi
 
 **Known test environment issue.** During three runs, a browser context failed to start within 30 seconds (Chrome launch timed out during context setup). Each affected test passed on rerun, and none failed in a test body. Repeated launch timeouts should be investigated before relying on a single run.
 
-**Browsers.** Only Google Chrome (the system installation, via `PLAYWRIGHT_CHROME_PATH`) has been run. Firefox and WebKit have **not** been run. Playwright's bundled browsers are not installed. The earlier Chromium download from Playwright's CDN failed. No browser was installed system-wide.
+**Browsers.** Google Chrome (system installation) is the default desktop and mobile project. Firefox and WebKit run on request with `E2E_BROWSERS=firefox,webkit` (projects `firefox-desktop` and `webkit-desktop`), after `npx playwright install firefox webkit`. On 2026-12-17 the workspace suite (12 tests) passed 12 of 12 in Firefox and 12 of 12 in WebKit. The WebKit failures found earlier were a real product bug (the session cookie was marked Secure over http://localhost, which WebKit drops), and it is fixed. Playwright's bundled browsers are not installed. The earlier Chromium download from Playwright's CDN failed. No browser was installed system-wide.
 
 **Lighthouse.** Not run for the P2 pages in this session. The P1 Lighthouse results (≥99) predate P2 and must not be taken as current for the new pages.
 
@@ -77,6 +77,6 @@ The 50 skipped tests are intentional. Some tests run on one project only (the wi
 - Lighthouse (dashboard and auth pages, desktop and mobile, signed-in cookie for workspace pages): accessibility and best practices 100 on every page; performance 99–100; SEO 63–66, with the "is-crawlable" audit failing deliberately because these pages are `noindex`.
 - Persistence: a production server restart on the same file database kept the account and its cash balance.
 
-**Not run:** Neon (no migration or query has been executed against Neon; see the blocker in HANDOVER). Firefox and WebKit. Accessibility checks on pages outside the workspace were already covered by the P2 suite.
+**Not run:** accessibility checks on pages outside the workspace were already covered by the P2 suite.
 
 **Known test limitations:** the dev/test database is single-connection, so parallel runs were not reliable (see DECISION_LOG). Headless Chrome launches were intermittently slow under load.
