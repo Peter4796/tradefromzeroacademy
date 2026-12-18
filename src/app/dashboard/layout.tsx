@@ -4,6 +4,7 @@ import { signOutAction } from "@/app/actions/auth";
 import { Container } from "@/components/layout/container";
 import { WORKSPACE_NAV } from "@/components/workspace/nav";
 import { Logo } from "@/components/site/logo";
+import { BrowserZoneCookie } from "@/components/workspace/browser-zone-cookie";
 
 /**
  * Authenticated workspace. Access is checked on the server for every request. The client is never trusted to decide
@@ -44,6 +45,7 @@ export default async function DashboardLayout({ children }: Readonly<{ children:
           </Container>
         </nav>
       </div>
+      <BrowserZoneCookie />
       <main id="main" className="min-h-[60dvh]">{children}</main>
     </div>
   );

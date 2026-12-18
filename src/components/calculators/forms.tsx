@@ -106,7 +106,7 @@ export function PositionSizeForm({ preset }: { preset: "gold" | "general" }) {
       {gold ? (
         <p className="mb-6 rounded-md border border-gold-700/40 bg-gold-100/40 p-4 text-sm text-navy-950" role="note">
           <strong className="font-semibold">Example preset, not a specification.</strong> The starting values below are illustrations
-          with a 100-unit contract. They are not any broker's values. Edit every field to match your broker before you rely on a result.
+          with a 100-unit contract. They are not any broker&apos;s values. Edit every field to match your broker before you rely on a result.
         </p>
       ) : null}
       <fieldset className="grid gap-5 sm:grid-cols-2">
