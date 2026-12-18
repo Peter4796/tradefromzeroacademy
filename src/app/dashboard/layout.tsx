@@ -19,7 +19,7 @@ export default async function DashboardLayout({ children }: Readonly<{ children:
       <div className="border-b border-ivory-300 bg-ivory-50">
         <Container className="flex flex-wrap items-center justify-between gap-3 py-3">
           <div className="flex flex-wrap items-center gap-4">
-            <Link href="/" className="rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-700">
+            <Link href="/" className="inline-flex min-h-11 items-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-700">
               <Logo />
             </Link>
             <p className="text-sm text-slate-700">
@@ -27,7 +27,7 @@ export default async function DashboardLayout({ children }: Readonly<{ children:
             </p>
           </div>
           <form action={signOutAction}>
-            <button type="submit" className="text-sm font-medium text-navy-950 underline underline-offset-4">Sign out</button>
+            <button type="submit" className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-navy-950 underline underline-offset-4">Sign out</button>
           </form>
         </Container>
         <nav aria-label="Workspace" className="border-t border-ivory-300">
@@ -36,7 +36,7 @@ export default async function DashboardLayout({ children }: Readonly<{ children:
               <Link
                 key={item.href}
                 href={item.href}
-                className="whitespace-nowrap rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-ivory-200 hover:text-navy-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-700"
+                className="inline-flex min-h-11 items-center whitespace-nowrap rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-ivory-200 hover:text-navy-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-700"
               >
                 {item.label}
                 {item.available ? null : <span className="ml-1.5 text-xs text-slate-500">(later phase)</span>}

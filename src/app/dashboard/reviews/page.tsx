@@ -56,7 +56,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
             <label htmlFor="day" className={LABEL}>Day</label>
             <div className="mt-1 flex gap-2">
               <input id="day" name="day" type="date" defaultValue={day} className={INPUT} />
-              <button type="submit" className="rounded-md border border-ivory-300 px-3 text-sm font-medium text-navy-950">Open</button>
+              <button type="submit" className="min-h-11 inline-flex items-center rounded-md border border-ivory-300 px-3 text-sm font-medium text-navy-950">Open</button>
             </div>
           </form>
           <div className="mt-5">

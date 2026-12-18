@@ -105,7 +105,7 @@ export function ImportForm({ accounts }: { accounts: { id: string; name: string;
         ) : null}
 
         <div className="flex flex-wrap items-center gap-4">
-          <button type="submit" disabled={busy || !file} className="rounded-md bg-navy-950 px-5 py-2.5 text-sm font-medium text-ivory-300 disabled:opacity-60">Preview import</button>
+          <button type="submit" disabled={busy || !file} className="min-h-11 inline-flex items-center rounded-md bg-navy-950 px-5 py-2.5 text-sm font-medium text-ivory-300 disabled:opacity-60">Preview import</button>
           {preview && preview.counts.valid + keep.size > 0 ? (
             <button type="button" disabled={busy} onClick={() => void send("commit")} className="rounded-md border border-navy-950 px-5 py-2.5 text-sm font-medium text-navy-950 disabled:opacity-60">
               Import {preview.counts.valid + keep.size} {preview.counts.valid + keep.size === 1 ? "trade" : "trades"}

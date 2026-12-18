@@ -105,7 +105,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
             {ctx.activeAccounts.map((a) => <option key={a.id} value={a.id}>{a.name} ({a.currency})</option>)}
           </select>
         </div>
-        <button type="submit" className="rounded-md bg-navy-950 px-4 py-2 text-sm font-medium text-ivory-300">Show</button>
+        <button type="submit" className="min-h-11 inline-flex items-center rounded-md bg-navy-950 px-4 py-2 text-sm font-medium text-ivory-300">Show</button>
         <p className={HINT}>Each account is shown separately. Currencies are never added together. Timezone: {tz}.</p>
       </form>
 

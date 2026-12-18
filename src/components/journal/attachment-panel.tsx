@@ -95,7 +95,7 @@ export function AttachmentPanel({ tradeId, attachments, limit }: { tradeId: stri
             </select>
           </div>
           <div className="sm:col-span-3">
-            <button type="submit" disabled={busy} className="rounded-md bg-navy-950 px-4 py-2 text-sm font-medium text-ivory-300 disabled:opacity-60">Add screenshot</button>
+            <button type="submit" disabled={busy} className="min-h-11 inline-flex items-center rounded-md bg-navy-950 px-4 py-2 text-sm font-medium text-ivory-300 disabled:opacity-60">Add screenshot</button>
           </div>
         </form>
       ) : (

@@ -218,7 +218,7 @@ export function TradeForm(props: TradeFormProps) {
       </fieldset>
 
       <details className="rounded-md border border-ivory-300 bg-white p-4" open={detailsOpen}>
-        <summary className="cursor-pointer text-sm font-medium text-navy-950">Optional details</summary>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium text-navy-950">Optional details</summary>
         <div className="mt-5 space-y-6">
           <fieldset className="grid gap-5 sm:grid-cols-2">
             <legend className="font-serif text-base text-navy-950">Prices, size and risk</legend>

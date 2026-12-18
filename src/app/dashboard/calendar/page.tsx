@@ -87,14 +87,14 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
           <label htmlFor="cal-month" className={LABEL}>Month</label>
           <input id="cal-month" name="month" type="month" defaultValue={`${year}-${String(month).padStart(2, "0")}`} className={INPUT} />
         </div>
-        <div className="sm:col-span-3"><button type="submit" className="rounded-md bg-navy-950 px-4 py-2 text-sm font-medium text-ivory-300">Show this view</button></div>
+        <div className="sm:col-span-3"><button type="submit" className="min-h-11 inline-flex items-center rounded-md bg-navy-950 px-4 py-2 text-sm font-medium text-ivory-300">Show this view</button></div>
       </form>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <nav aria-label="Change month" className="flex items-center gap-4 text-sm">
-          <Link href={qs({ month: prev })} className="font-medium text-navy-950 underline underline-offset-4">Previous month</Link>
+          <Link href={qs({ month: prev })} className="inline-flex min-h-11 items-center font-medium text-navy-950 underline underline-offset-4">Previous month</Link>
           <h2 className="font-serif text-xl text-navy-950">{MONTH_NAMES[month - 1]} {year}</h2>
-          <Link href={qs({ month: next })} className="font-medium text-navy-950 underline underline-offset-4">Next month</Link>
+          <Link href={qs({ month: next })} className="inline-flex min-h-11 items-center font-medium text-navy-950 underline underline-offset-4">Next month</Link>
         </nav>
         <p className="text-sm text-slate-700">
           Month: <span className="font-medium tabular-nums">{displayMoney(cal.net)} {account.currency}</span> · {cal.trades} trades · {cal.profitableDays} profitable, {cal.losingDays} losing, {cal.breakevenDays} breakeven days
