@@ -383,14 +383,42 @@ describe("export and import", () => {
     const p = { text, fileName: "broker-export.csv", accountId: aliceAccount, timezone: "UTC", mapping };
     const plan = await planImport(ctx.db, alice, p);
     if (!plan.ok) throw new Error(plan.message);
-    expect(plan.counts).toEqual({ valid: 2, duplicate: 1, error: 1 });
+    expect(plan.counts).toEqual({ valid: 2, duplicate: 1, exact: 0, suspected: 1, error: 1 });
     expect(plan.rows[2]).toMatchObject({ status: "error" });
 
     const first = await commitImport(ctx.db, alice, p);
     expect(first.ok && first.inserted).toBe(2);
+    expect(first.ok && first.skippedDuplicates).toBe(1);
     const second = await commitImport(ctx.db, alice, p);
     expect(second.ok && second.inserted).toBe(0);
-    expect(second.ok && second.duplicates).toBe(3);
+    expect(second.ok && second.skippedDuplicates).toBe(3);
+  });
+
+  it("does not silently drop identical legitimate trades in one file: the repeat is listed as suspected and kept only on choice", async () => {
+    const text = ["symbol,side,closed,net", "XAUUSD,buy,2026-12-23 09:00,40", "XAUUSD,buy,2026-12-23 09:00,40"].join("\n");
+    const mapping = { instrument: 0, side: 1, closedAt: 2, netPnl: 3 };
+    const p = { text, fileName: "two-fills.csv", accountId: aliceAccount, timezone: "UTC", mapping };
+    const plan = await planImport(ctx.db, alice, p);
+    if (!plan.ok) throw new Error(plan.message);
+    expect(plan.rows[1]).toMatchObject({ status: "duplicate", kind: "suspected", line: 3 });
+
+    const withoutChoice = await commitImport(ctx.db, alice, p);
+    expect(withoutChoice.ok && withoutChoice.inserted).toBe(1);
+    expect(withoutChoice.ok && withoutChoice.skippedDuplicates).toBe(1);
+  });
+
+  it("saves a chosen exact duplicate, and never saves an error row even if its line is requested", async () => {
+    const text = ["symbol,side,closed,net", "XAUUSD,sell,2026-12-24 09:00,12", "XAUUSD,sell,2026-12-24 09:00,12", "XAUUSD,sell,not-a-date,5"].join("\n");
+    const mapping = { instrument: 0, side: 1, closedAt: 2, netPnl: 3 };
+    const p = { text, fileName: "chosen.csv", accountId: aliceAccount, timezone: "UTC", mapping };
+    const first = await commitImport(ctx.db, alice, p);
+    expect(first.ok && first.inserted).toBe(1);
+
+    // Line 3 is the in-file repeat, now an exact match of the saved trade. Line 4 is an error row.
+    const again = await commitImport(ctx.db, alice, p, [3, 4]);
+    expect(again.ok && again.inserted).toBe(1);
+    expect(again.ok && again.keptDuplicates).toBe(1);
+    expect(again.ok && again.errors).toBe(1);
   });
 
   it("refuses a file missing a required mapping, and a file over the row limit", async () => {

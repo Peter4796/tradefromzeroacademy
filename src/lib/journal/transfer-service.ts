@@ -80,12 +80,13 @@ export interface ImportParams {
 
 export type PreviewRow =
   | { line: number; status: "valid"; summary: { instrument: string; side: string; closedAt: string; netPnl: string }; normalized: NormalizedTrade }
-  | { line: number; status: "duplicate"; reason: string; summary: { instrument: string; side: string; closedAt: string; netPnl: string } }
+  /** exact: matches a trade already in the journal. suspected: identical to an earlier row in this file. Neither is saved unless the user chooses. */
+  | { line: number; status: "duplicate"; kind: "exact" | "suspected"; reason: string; summary: { instrument: string; side: string; closedAt: string; netPnl: string }; normalized: NormalizedTrade }
   | { line: number; status: "error"; errors: string[] };
 
 export type ImportPlan =
   | { ok: false; message: string }
-  | { ok: true; rows: PreviewRow[]; counts: { valid: number; duplicate: number; error: number }; ambiguousRows: number };
+  | { ok: true; rows: PreviewRow[]; counts: { valid: number; duplicate: number; exact: number; suspected: number; error: number }; ambiguousRows: number };
 
 function cellOf(cells: string[], mapping: ImportParams["mapping"], key: ImportFieldKey): string | undefined {
   const i = mapping[key];
@@ -142,11 +143,14 @@ export async function planImport(db: AppDatabase, userId: string, p: ImportParam
     .select({ instrument: s.trades.instrument, direction: s.trades.direction, closedAt: s.trades.closedAt, netPnl: s.trades.netPnl })
     .from(s.trades)
     .where(and(eq(s.trades.userId, userId), eq(s.trades.accountId, p.accountId), eq(s.trades.status, "closed")));
-  const seen = new Map<string, string>();
-  for (const e of existing) seen.set(dupKey(e.instrument, e.direction, e.closedAt, e.netPnl), "already in your journal");
+  // Value: where the first matching trade came from, and whether it was already in the journal.
+  const seen = new Map<string, { kind: "exact" | "suspected"; reason: string }>();
+  for (const e of existing) seen.set(dupKey(e.instrument, e.direction, e.closedAt, e.netPnl), { kind: "exact", reason: "already in your journal" });
 
   let valid = 0;
   let duplicate = 0;
+  let exact = 0;
+  let suspected = 0;
   let error = 0;
   let ambiguousRows = 0;
   const out: PreviewRow[] = dataRows.map((cells, i) => {
@@ -165,17 +169,19 @@ export async function planImport(db: AppDatabase, userId: string, p: ImportParam
     const v = checked.value;
     if (v.ambiguousTime) ambiguousRows++;
     const key = dupKey(v.instrument, v.direction, v.closedAt, v.netPnl);
-    const reason = seen.get(key);
-    if (reason) {
+    const match = seen.get(key);
+    if (match) {
       duplicate++;
-      return { line, status: "duplicate", reason, summary };
+      if (match.kind === "exact") exact++;
+      else suspected++;
+      return { line, status: "duplicate", kind: match.kind, reason: match.reason, summary, normalized: v };
     }
-    seen.set(key, `row ${line}`);
+    seen.set(key, { kind: "suspected", reason: `same as row ${line} of this file` });
     valid++;
     return { line, status: "valid", summary, normalized: v };
   });
 
-  return { ok: true, rows: out, counts: { valid, duplicate, error }, ambiguousRows };
+  return { ok: true, rows: out, counts: { valid, duplicate, exact, suspected, error }, ambiguousRows };
 }
 
 function dupKey(instrument: string, direction: string, closedAt: Date | string | null, netPnl: string | null): string {
@@ -184,11 +190,18 @@ function dupKey(instrument: string, direction: string, closedAt: Date | string |
   return [instrument.toUpperCase(), dir, t, Number(netPnl ?? 0).toFixed(4)].join("|");
 }
 
-/** Imports the valid, non-duplicate rows of the file. Re-plans from the text, so the preview is never trusted. */
-export async function commitImport(db: AppDatabase, userId: string, p: ImportParams) {
+/**
+ * Saves the valid rows, plus any duplicate rows whose line numbers the user chose to keep. Re-plans from the text, so the
+ * preview is never trusted: a line is only saved if it is currently classified as valid or as a duplicate. Error rows are never saved.
+ */
+export async function commitImport(db: AppDatabase, userId: string, p: ImportParams, keepLines: number[] = []) {
   const plan = await planImport(db, userId, p);
   if (!plan.ok) return plan;
-  const toInsert = plan.rows.filter((r): r is Extract<PreviewRow, { status: "valid" }> => r.status === "valid");
+  const keep = new Set(keepLines);
+  const toInsert = plan.rows.filter(
+    (r): r is Extract<PreviewRow, { status: "valid" | "duplicate" }> => r.status === "valid" || (r.status === "duplicate" && keep.has(r.line)),
+  );
+  const kept = toInsert.filter((r) => r.status === "duplicate").length;
   const inserted = await db.transaction(async (tx) => {
     let n = 0;
     for (const r of toInsert) {
@@ -228,6 +241,13 @@ export async function commitImport(db: AppDatabase, userId: string, p: ImportPar
     await tx.insert(s.importRecords).values({ userId, source: "csv", fileName: p.fileName.slice(0, 120), status: "completed", rowCount: n });
     return n;
   });
-  return { ok: true as const, inserted, duplicates: plan.counts.duplicate, errors: plan.counts.error, ambiguousRows: plan.ambiguousRows };
+  return {
+    ok: true as const,
+    inserted,
+    keptDuplicates: kept,
+    skippedDuplicates: plan.counts.duplicate - kept,
+    errors: plan.counts.error,
+    ambiguousRows: plan.ambiguousRows,
+  };
 }
 

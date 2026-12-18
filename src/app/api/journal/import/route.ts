@@ -13,7 +13,8 @@ const PRIVATE = { "Cache-Control": "private, no-store, max-age=0", "X-Content-Ty
 
 /**
  * CSV import. mode=preview validates and writes nothing. mode=commit re-reads the same file, re-validates, and writes
- * only valid rows that are not duplicates. The client never supplies the owner.
+ * the valid rows plus any duplicate rows the user chose to keep (`keep`, a JSON list of line numbers). Error rows are
+ * never written. The client never supplies the owner.
  */
 export async function POST(req: NextRequest) {
   if (!isSameOrigin(req)) return NextResponse.json({ error: "Request refused." }, { status: 403, headers: PRIVATE });
@@ -50,12 +51,19 @@ export async function POST(req: NextRequest) {
   const params = { text: await file.text(), fileName: file.name, accountId, timezone, mapping };
 
   if (form?.get("mode") === "commit") {
-    const result = await commitImport(db, user.userId, params);
+    let keep: number[] = [];
+    try {
+      const raw = JSON.parse(String(form?.get("keep") ?? "[]")) as unknown;
+      if (Array.isArray(raw)) keep = raw.filter((n): n is number => Number.isInteger(n) && n >= 2 && n < 1_000_000).slice(0, 1000);
+    } catch {
+      return NextResponse.json({ error: "The choice of duplicate rows could not be read." }, { status: 400, headers: PRIVATE });
+    }
+    const result = await commitImport(db, user.userId, params, keep);
     if (!result.ok) return NextResponse.json({ error: result.message }, { status: 400, headers: PRIVATE });
     return NextResponse.json(result, { headers: PRIVATE });
   }
   const plan = await planImport(db, user.userId, params);
   if (!plan.ok) return NextResponse.json({ error: plan.message }, { status: 400, headers: PRIVATE });
   // The preview returns summaries only, never the normalised values.
-  return NextResponse.json({ counts: plan.counts, ambiguousRows: plan.ambiguousRows, rows: plan.rows.slice(0, 200).map((r) => ({ line: r.line, status: r.status, ...("summary" in r ? { summary: r.summary } : {}), ...("reason" in r ? { reason: r.reason } : {}), ...("errors" in r ? { errors: r.errors } : {}) })) }, { headers: PRIVATE });
+  return NextResponse.json({ counts: plan.counts, ambiguousRows: plan.ambiguousRows, rows: plan.rows.slice(0, 200).map((r) => ({ line: r.line, status: r.status, ...("summary" in r ? { summary: r.summary } : {}), ...("kind" in r ? { kind: r.kind } : {}), ...("reason" in r ? { reason: r.reason } : {}), ...("errors" in r ? { errors: r.errors } : {}) })) }, { headers: PRIVATE });
 }
