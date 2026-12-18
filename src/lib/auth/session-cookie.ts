@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getDb } from "@/db/client";
 import { SITE } from "@/lib/site-config";
 import { resolveSession, type SessionUser } from "./service";
+import { decideCookieSecure } from "./cookie-policy";
 
 /**
  * Session cookie handling. The cookie is HttpOnly, so scripts cannot read it.
@@ -13,16 +14,16 @@ import { resolveSession, type SessionUser } from "./service";
  * would make local sign-in fail in Safari and WebKit. A proxy's x-forwarded-proto header wins when present.
  */
 export const SESSION_COOKIE = "tfz_session";
-
-const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i;
+export { decideCookieSecure };
 
 export async function cookieIsSecure(): Promise<boolean> {
   const h = await headers();
-  const forwarded = h.get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
-  if (forwarded === "https" || forwarded === "http") return forwarded === "https";
-  const host = h.get("host") ?? "";
-  if (LOCAL_HOST.test(host)) return false;
-  return SITE.url.startsWith("https://");
+  return decideCookieSecure({
+    forwardedProto: h.get("x-forwarded-proto"),
+    host: h.get("host"),
+    siteUrl: SITE.url,
+    trustProxy: process.env.TRUST_PROXY === "1",
+  });
 }
 
 export async function setSessionCookie(token: string, expiresAt: Date) {
