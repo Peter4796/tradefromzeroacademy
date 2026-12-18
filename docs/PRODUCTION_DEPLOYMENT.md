@@ -6,8 +6,8 @@ Status: **not deployed.** Preparation only. This file lists variable names and p
 
 | Name | Required in production | Purpose | Notes |
 |---|---|---|---|
-| `APP_ENV` | yes | Must be `production`. | Enables production gates: registration closed, screenshot uploads off, production-only email. |
-| `DATABASE_URL` | yes | Connection string for the production Neon branch. | Secret. Never in source control. Read by `src/db/client.ts`. |
+| `APP_ENV` | **yes, mandatory** | Must be `production`. | If unset, the code runs in development mode (local file database, outbox email). Confirm after deploying: `/dashboard` shows "Accounts are not open yet" and `/sign-up` shows the closed notice. |
+| `DATABASE_URL` | no, for the first launch | Connection string for the production Neon branch. | Leave unset at first launch: the public site does not need it, and accounts and the journal show a notice. Set it only after the guarded migration procedure (section 3) has succeeded. Secret. Never in source control. |
 | `NEXT_PUBLIC_SITE_URL` | yes | `https://tradefromzeroacademy.com` | Used for links in email and metadata. |
 | `TRUST_PROXY` | yes (`1`) | Lets the secure-cookie decision read `x-forwarded-proto` from Vercel. | Only set behind the platform proxy. |
 | `EMAIL_DELIVERY` | recommended `resend` | Chooses the mail provider. | Production defaults to `resend` when unset. |
@@ -55,3 +55,18 @@ Migration 0001 (`0001_p4_journal`) is **not** purely additive. It relaxes some `
 - Repository: private, `tradefromzeroacademy`, under the account `Peter4796`. Created by the founder in the browser, then connected with the founder's own git credentials (no token is shared with this session).
 - Before the first push: history scan completed (no connection strings with real credentials, no private keys, no founder email; `.env*`, `.local/`, screenshots and test output are never tracked).
 - Vercel: the project is linked to the GitHub repository; production deploys from `main`.
+
+## 5. First launch: steps (public site, accounts closed)
+
+Environment variables to set in Vercel (Production only): `APP_ENV=production`, `NEXT_PUBLIC_SITE_URL=https://tradefromzeroacademy.com`, `TRUST_PROXY=1`. Nothing else is needed for the public site. Leave `DATABASE_URL`, `RESEND_API_KEY`, `EMAIL_FROM` and `REGISTRATION_OPEN` unset.
+
+Production branch: `release`. Pushes to `main` must not reach production.
+
+After the first deployment, check on the live domain:
+- Public pages load, including `/` and `/learn`.
+- `/dashboard` shows the accounts-closed notice (not a login prompt or an error).
+- `/sign-up` shows the closed notice (no form).
+- Response headers include `Strict-Transport-Security` and `X-Content-Type-Options: nosniff`.
+- Plain `http://` redirects to `https://`.
+
+Domain: add `tradefromzeroacademy.com` (and `www`, redirecting to the apex) in the Vercel project's Domains settings, then set the DNS records Vercel shows at your registrar. DNS changes are made by the founder at the registrar, following Vercel's instructions.
