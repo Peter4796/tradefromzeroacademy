@@ -9,6 +9,9 @@ import { createStrategy, listStrategies, updateStrategyRules, setStrategyArchive
 import { addAttachment, readAttachment, listAttachments, deleteAttachment } from "./attachments-service";
 import { saveDailyReflection, getDailyReflection, saveWeeklyReview, saveMonthlyReview, getWeeklyReview, getMonthlyReview, mondayOf } from "./reflections-service";
 import { exportTradesCsv, planImport, commitImport } from "./transfer-service";
+import { purgeUserAttachments } from "./attachments-service";
+import { deleteUserAccount } from "@/lib/auth/service";
+import { hashPassword } from "@/lib/auth/password";
 import { parseCsv } from "./csv";
 import type { TradeFormInput } from "./trade-input";
 
@@ -450,5 +453,40 @@ describe("timezone preference", () => {
     const p = (await getPreferences(ctx.db, alice)).prefs;
     expect(p.timezoneManual).toBe(false);
     expect(p.timezone).toBe("Europe/London");
+  });
+});
+
+describe("account deletion and stored files", () => {
+  it("removes only the owner's stored image files", async () => {
+    const own = new MemoryAttachmentStore();
+    const t = await createTrade(ctx.db, alice, quick({ clientRequestId: "req-purge-alice-01", netPnl: "5" }));
+    const u = await createTrade(ctx.db, bob, { ...quick({ accountId: bobAccount, clientRequestId: "req-purge-bob-0001" }), netPnl: "5" });
+    if (!t.ok || !u.ok) throw new Error("setup failed");
+    const a = await addAttachment(ctx.db, own, alice, t.trade.id, { kind: "before", displayName: "a.png", bytes: PNG });
+    const b = await addAttachment(ctx.db, own, bob, u.trade.id, { kind: "before", displayName: "b.png", bytes: PNG });
+    if (!a.ok || !b.ok) throw new Error("attachment setup failed");
+    // This store holds only the two files written here. Earlier tests' rows point at other stores, so they are counted in
+    // the database but have no file here.
+    expect(own.files.size).toBe(2);
+
+    const removed = await purgeUserAttachments(ctx.db, own, alice);
+    expect(removed).toBeGreaterThanOrEqual(1);
+    expect(own.files.size).toBe(1);
+    expect([...own.files.keys()].some((k) => k.startsWith(`${alice}/`))).toBe(false);
+    expect([...own.files.keys()].some((k) => k.startsWith(`${bob}/`))).toBe(true);
+  });
+
+  it("stops the account deletion, and keeps the account, when the file purge fails", async () => {
+    const [u] = await ctx.db.insert(s.users).values({ email: "carol@example.com", passwordHash: await hashPassword("correct horse battery 1") }).returning();
+    const result = deleteUserAccount(ctx.db, {
+      userId: u.id,
+      password: "correct horse battery 1",
+      beforeDelete: async () => {
+        throw new Error("storage unavailable");
+      },
+    });
+    await expect(result).rejects.toThrow("storage unavailable");
+    const [still] = await ctx.db.select().from(s.users).where(eq(s.users.id, u.id));
+    expect(still?.id).toBe(u.id);
   });
 });

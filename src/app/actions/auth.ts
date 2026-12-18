@@ -17,6 +17,8 @@ import {
   verifyEmailToken,
 } from "@/lib/auth/service";
 import { clearSessionCookie, currentUser, readSessionToken, setSessionCookie } from "@/lib/auth/session-cookie";
+import { purgeUserAttachments } from "@/lib/journal/attachments-service";
+import { getAttachmentStore } from "@/lib/storage/attachment-store";
 import { fail, safeNextPath, succeed, type FormState } from "@/lib/form-state";
 
 function text(formData: FormData, key: string): string {
@@ -115,7 +117,18 @@ export async function deleteAccountAction(_prev: FormState, formData: FormData):
   if (!user) return fail("Sign in to delete your account.");
   if (text(formData, "confirm") !== "DELETE") return fail("Type DELETE exactly to confirm.", { confirm: "Type DELETE to confirm." });
   const db = await getDb();
-  const result = await deleteUserAccount(db, { userId: user.userId, password: text(formData, "password") });
+  let result: Awaited<ReturnType<typeof deleteUserAccount>>;
+  try {
+    result = await deleteUserAccount(db, {
+      userId: user.userId,
+      password: text(formData, "password"),
+      beforeDelete: async (userId) => {
+        await purgeUserAttachments(db, getAttachmentStore(), userId);
+      },
+    });
+  } catch {
+    return fail("Your screenshots could not all be removed, so your account has not been deleted. Try again in a few minutes.");
+  }
   if (!result.ok) return fail("The password is not correct, so nothing was deleted.", { password: "Password not correct." });
   await clearSessionCookie();
   redirect("/?deleted=1");

@@ -83,3 +83,14 @@ export async function deleteAttachment(db: AppDatabase, store: AttachmentStore, 
   await store.delete(row.key);
   return { ok: true as const };
 }
+
+/**
+ * Removes every stored image file a user owns. Called before the account is deleted, because deleting the account
+ * removes the metadata rows but not the files. Throws if a file cannot be removed, so the caller can stop the deletion
+ * and no file is left orphaned.
+ */
+export async function purgeUserAttachments(db: AppDatabase, store: AttachmentStore, userId: string): Promise<number> {
+  const rows = await db.select({ key: s.tradeAttachments.storageKey }).from(s.tradeAttachments).where(eq(s.tradeAttachments.userId, userId));
+  for (const r of rows) await store.delete(r.key);
+  return rows.length;
+}

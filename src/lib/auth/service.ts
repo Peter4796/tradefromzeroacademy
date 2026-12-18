@@ -196,17 +196,19 @@ export async function resetPassword(db: AppDatabase, token: string, newPassword:
 /**
  * Deletes the account and everything it owns. The caller must have confirmed the password and the typed phrase.
  * Deletion cascades to sessions, tokens, profile, preferences, accounts, trades, reviews, attachments metadata and
- * enrolments. Audit events the account created keep their content but lose the actor link. Backups are outside this
+ * enrolments. Stored files are not rows, so the caller passes `beforeDelete` to remove them first. Audit events the account created keep their content but lose the actor link. Backups are outside this
  * function and are subject to the provider's retention period.
  */
 export async function deleteUserAccount(
   db: AppDatabase,
-  input: { userId: string; password: string },
+  input: { userId: string; password: string; beforeDelete?: (userId: string) => Promise<void> },
 ): Promise<{ ok: true } | { ok: false; reason: "invalid_password" }> {
   const [user] = await db.select().from(s.users).where(eq(s.users.id, input.userId)).limit(1);
   if (!user) return { ok: false, reason: "invalid_password" };
   const valid = await verifyPassword(input.password, user.passwordHash);
   if (!valid) return { ok: false, reason: "invalid_password" };
+  // Runs only after the password is confirmed. If it throws, the account is left in place and nothing is deleted.
+  if (input.beforeDelete) await input.beforeDelete(input.userId);
   await db.delete(s.users).where(eq(s.users.id, input.userId));
   return { ok: true };
 }
