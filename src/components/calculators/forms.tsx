@@ -69,9 +69,9 @@ function Explain({ formula, limits }: { formula: string; limits: string[] }) {
   );
 }
 
-const SPEC_NOTE = "Example value only. Replace it with your broker's published specification. No broker's specification is built into this tool.";
+const SPEC_NOTE = "Example value only. Contract size, minimum size and increment differ by broker and instrument. Replace this with your broker's published specification. No broker's or market's specification is built into this tool.";
 
-/* ---------- Position size (gold and general) ---------- */
+/* ---------- Position size (example preset and general) ---------- */
 
 export function PositionSizeForm({ preset }: { preset: "gold" | "general" }) {
   const gold = preset === "gold";
@@ -103,6 +103,12 @@ export function PositionSizeForm({ preset }: { preset: "gold" | "general" }) {
 
   return (
     <div>
+      {gold ? (
+        <p className="mb-6 rounded-md border border-gold-700/40 bg-gold-100/40 p-4 text-sm text-navy-950" role="note">
+          <strong className="font-semibold">Example preset, not a specification.</strong> The starting values below are illustrations
+          with a 100-unit contract. They are not any broker's values. Edit every field to match your broker before you rely on a result.
+        </p>
+      ) : null}
       <fieldset className="grid gap-5 sm:grid-cols-2">
         <legend className="sr-only">Position inputs</legend>
         <Field label="Account balance (currency)">{(id, d) => <NumberInput id={id} describedBy={d} value={balance} onChange={setBalance} />}</Field>
