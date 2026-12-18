@@ -21,12 +21,12 @@ export const meta: ArticleMeta = {
   revisions: [{ date: "2026-12-14", note: "First draft for founder review. Not approved." }],
   sources: [
     {
-      title: "Measures on the marketing, distribution or sale of contracts for difference to retail investors",
+      title: "ESMA adopts final product intervention measures on CFDs and binary options",
       publisher: "European Securities and Markets Authority (ESMA)",
       year: 2018,
-      url: null,
-      supports: "Retail CFD leverage limits and the negative balance protection requirement in the European Union, as examples of regulatory conventions.",
-      verification: "Confirm the decision's title, date and current status. Rules have changed since 2018. Do not state a limit without its current source.",
+      url: "https://www.esma.europa.eu/press-news/esma-news/esma-adopts-final-product-intervention-measures-cfds-and-binary-options",
+      supports: "Retail CFD leverage limits by asset class (30:1 for major currency pairs down to 2:1 for cryptocurrencies), the close-out at 50% of minimum required margin, and negative balance protection, as set out in June 2018.",
+      verification: "Read in full on the release page (dated 1 June 2018). The limits were a temporary measure. Renewals followed in 2018 and 2019 (ESMA renewal press releases). Before publication, check the current ESMA position, because the regime may have changed; state the date of the figures in the article.",
     },
     {
       title: "Options, Futures, and Other Derivatives (current edition)",
