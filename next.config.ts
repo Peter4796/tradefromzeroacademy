@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   // In-process PostgreSQL for development and tests only. It must load from node_modules, not the bundle.
   serverExternalPackages: ["@electric-sql/pglite"],
   reactStrictMode: true,
+  experimental: {
+    // CSV import uploads up to 1 MB of text plus form fields; the default server-action limit is 1 MB.
+    serverActions: { bodySizeLimit: "2mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {

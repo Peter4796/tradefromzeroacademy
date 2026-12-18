@@ -177,6 +177,7 @@ export interface TradeView {
   trade: typeof s.trades.$inferSelect;
   accountName: string;
   accountCurrency: string;
+  strategyId: string | null;
   strategyName: string | null;
   tags: string[];
 }
@@ -188,6 +189,7 @@ export async function getOwnedTrade(db: AppDatabase, userId: string, tradeId: st
       trade: s.trades,
       accountName: s.tradingAccounts.name,
       accountCurrency: s.tradingAccounts.currency,
+      strategyId: s.strategies.id,
       strategyName: s.strategies.name,
     })
     .from(s.trades)
