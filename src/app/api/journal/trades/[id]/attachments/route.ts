@@ -1,3 +1,4 @@
+import { screenshotUploadsEnabled, SCREENSHOTS_UNAVAILABLE_MESSAGE } from "@/lib/journal/attachments-policy";
 import { NextResponse, type NextRequest } from "next/server";
 import { getDb } from "@/db/client";
 import { currentUser } from "@/lib/auth/session-cookie";
@@ -14,6 +15,7 @@ const PRIVATE = { "Cache-Control": "private, no-store, max-age=0" };
 export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const user = await currentUser();
   if (!user || !user.emailVerified) return NextResponse.json({ error: "Sign in required." }, { status: 401, headers: PRIVATE });
+  if (!screenshotUploadsEnabled()) return NextResponse.json({ error: SCREENSHOTS_UNAVAILABLE_MESSAGE }, { status: 503, headers: PRIVATE });
   const { id } = await params;
   const rows = await listAttachments(await getDb(), user.userId, id);
   return NextResponse.json({ attachments: rows }, { headers: PRIVATE });

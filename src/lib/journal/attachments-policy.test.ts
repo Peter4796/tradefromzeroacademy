@@ -52,3 +52,12 @@ describe("display names", () => {
     expect(displayNameFor(null)).toBe("screenshot");
   });
 });
+
+import { screenshotUploadsEnabled } from "./attachments-policy";
+describe("screenshot upload gate", () => {
+  it("is off in production until a durable private store exists, and on elsewhere", () => {
+    expect(screenshotUploadsEnabled("production")).toBe(false);
+    expect(screenshotUploadsEnabled("development")).toBe(true);
+    expect(screenshotUploadsEnabled("test")).toBe(true);
+  });
+});

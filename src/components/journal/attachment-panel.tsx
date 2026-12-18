@@ -12,7 +12,7 @@ const KIND_LABEL: Record<string, string> = { before: "Before", after: "After", o
  * Uploads, shows and removes screenshots for one trade. The server checks ownership, size, and the image's real type;
  * this component only gives clear messages and never trusts the file name.
  */
-export function AttachmentPanel({ tradeId, attachments, limit }: { tradeId: string; attachments: AttachmentItem[]; limit: number }) {
+export function AttachmentPanel({ tradeId, attachments, limit, uploadsEnabled = true }: { tradeId: string; attachments: AttachmentItem[]; limit: number; uploadsEnabled?: boolean }) {
   const router = useRouter();
   const [message, setMessage] = useState<string>("");
   const [busy, setBusy] = useState(false);
@@ -72,7 +72,9 @@ export function AttachmentPanel({ tradeId, attachments, limit }: { tradeId: stri
         </ul>
       )}
 
-      {remaining > 0 ? (
+      {!uploadsEnabled ? (
+        <p className="text-sm text-slate-700">Screenshot uploads are not available on this site yet. Your trade and its notes are saved normally.</p>
+      ) : remaining > 0 ? (
         <form
           aria-label="Add a screenshot"
           className="grid gap-4 rounded-md border border-dashed border-ivory-300 p-4 sm:grid-cols-3"

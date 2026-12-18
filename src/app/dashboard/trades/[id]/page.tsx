@@ -1,3 +1,4 @@
+import { screenshotUploadsEnabled } from "@/lib/journal/attachments-policy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
@@ -102,7 +103,7 @@ export default async function TradeDetailPage({ params }: { params: Promise<{ id
         <h2 id="shots-title" className="font-serif text-xl text-navy-950">Screenshots</h2>
         <p className="mt-2 text-sm text-slate-700">Private to you. Only you can open these images.</p>
         <div className="mt-5">
-          <AttachmentPanel tradeId={t.id} limit={MAX_ATTACHMENTS_PER_TRADE} attachments={shots.map((a) => ({ id: a.id, kind: a.kind, displayName: a.displayName }))} />
+          <AttachmentPanel tradeId={t.id} uploadsEnabled={screenshotUploadsEnabled()} limit={MAX_ATTACHMENTS_PER_TRADE} attachments={shots.map((a) => ({ id: a.id, kind: a.kind, displayName: a.displayName }))} />
         </div>
       </section>
 

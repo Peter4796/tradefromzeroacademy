@@ -41,3 +41,13 @@ export function displayNameFor(raw: string | null | undefined): string {
   const cleaned = (raw ?? "").replace(/[\u0000-\u001f\u007f\\/]/g, "").trim().slice(0, 120);
   return cleaned || "screenshot";
 }
+
+/**
+ * Whether screenshot uploads are offered. Production stays off until a durable, private store exists: the local disk
+ * store is not persistent on a serverless host. Change this only together with a verified production store adapter.
+ */
+export function screenshotUploadsEnabled(appEnv: string | undefined = process.env.APP_ENV): boolean {
+  return appEnv !== "production";
+}
+
+export const SCREENSHOTS_UNAVAILABLE_MESSAGE = "Screenshot uploads are not available on this site yet. Your trades are saved normally.";
