@@ -57,11 +57,11 @@ export default function EbookPage() {
           </div>
           <div>
             <h2 className="font-serif text-xl text-navy-950">Sample chapter</h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-500">A free sample will be available before purchase, once it has been written and reviewed.</p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-500">Planned: a free sample, once the chapter has been written and reviewed.</p>
           </div>
           <div>
             <h2 className="font-serif text-xl text-navy-950">Delivery</h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-500">After purchase, the e-book appears in your library as a secure, time-limited download.</p>
+            <p className="mt-3 text-sm leading-relaxed text-slate-500">Planned: after purchase, the e-book will appear in your library as a secure, time-limited download.</p>
           </div>
         </Container>
       </Section>

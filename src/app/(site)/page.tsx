@@ -188,8 +188,8 @@ export default function HomePage() {
               description="A short, digital edition for readers who want the core ideas in one place before deciding whether the full course is right for them."
             />
             <ul className="mt-8 space-y-2 text-slate-700">
-              <li>• Delivered as a secure download in your library after purchase.</li>
-              <li>• Includes a free sample chapter before you buy.</li>
+              <li>• Planned: a secure download in your library after purchase.</li>
+              <li>• Planned: a free sample chapter before you buy.</li>
               <li>• Title, cover and final text are being finalised. Purchasing opens when they are approved.</li>
             </ul>
             <div className="mt-8">
