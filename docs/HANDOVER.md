@@ -82,3 +82,13 @@ Still open, and stated plainly:
 3. **Founder decisions** listed in `docs/P2_CALCULATOR_ORDERBOOK_REVIEW.md` (wording, self-fill limitation, presets).
 4. Rate-limit table cleanup and HSTS are not implemented (see docs/AUTH_ARCHITECTURE.md).
 5. The P2 public journal demonstration is unchanged. The P4 journal work is not started.
+
+
+## P4 handover (2026-12-18)
+
+- **Phase:** P4 trading journal implemented; awaiting founder review. P5 not started.
+- **Where things are:** journal logic in `src/lib/journal/`, storage in `src/lib/storage/`, pages in `src/app/dashboard/`, route handlers in `src/app/api/journal/`, server actions in `src/app/actions/journal.ts`.
+- **Before using the test server:** run `npm run build` first. The browser tests serve the production build.
+- **Database:** migration 0001 is on dev and test only. Production needs your approval.
+- **Open decisions:** see FOUNDER_DECISIONS.md, items 1–6.
+- **Do not** activate paid storage, Resend, or deploy without approval.

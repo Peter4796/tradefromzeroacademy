@@ -89,3 +89,36 @@ The analytics recalculate on every change, which is fine for 16 trades. Performa
 **Deferred to P3 and P4.** Persistent accounts and trades; editing and deletion; multiple accounts; cash-flow entry; a stored timezone preference; private screenshots; strategies; reviews; CSV import and export; the dedicated workspace and mobile quick log. These are tracked in `docs/IMPLEMENTATION_ROADMAP.md`. The quick-entry target is 10 to 20 seconds, with no unnecessary mandatory fields.
 
 **Free status.** The journal remains free to registered users. No purchase is required.
+
+
+## Status as of 2026-12-18 (P4 implemented, awaiting founder review)
+
+**Built and tested**
+- Quick log (account, instrument, direction, closed time, net P&L), with optional details.
+- Trade history with filters, sorting, paging, cards on small screens, and CSV export.
+- Trade detail with version-checked edit, confirmed delete, and screenshots.
+- CSV import with column matching, preview with no writes, and commit with server-side re-validation and duplicate detection.
+- Calendar (monthly, one account, timezone selectable), analytics (summary, stepped curve, breakdowns with sample sizes, recorded patterns).
+- Strategies with versions (edits create a new version; trades keep theirs), and daily, weekly and monthly reflections.
+- Private screenshot store (local) with ownership checks.
+
+**Tests run (2026-12-18)**
+- Unit and database tests on the in-memory database: journal core, duplicate races, version conflicts, ownership, filters, strategies, screenshots, reflections, import and export.
+- Neon test branch (`NEON_TEST=1`): concurrent duplicate submissions and cross-user isolation on the remote branch.
+- Browser tests in desktop and mobile Chrome: logging, duplicates, validation, edit, delete, screenshots, cross-user denial, export, import preview, calendar, and axe WCAG 2.1 AA scans on desktop.
+- Screenshots for founder review, with synthetic test trades.
+
+**Not yet done or verified**
+- Firefox and WebKit runs for the journal (not run).
+- Axe scans on mobile viewports (desktop only).
+- Human usability testing. The quick-log timing recorded by the tests is automated scripted input, not a measure of a person.
+- Production deployment and production migration (not approved).
+
+**Known limitations**
+- No multi-currency totals. No FX conversion.
+- No broker connection, no automatic sync, no MT5 import.
+- Screenshots are on local disk only; a remote private bucket is not configured.
+- CSV import accepts up to 1,000 rows and 1 MB per file. Only one account per import.
+- Duplicate detection in import uses account, instrument, direction, closing time and net. It can miss a genuine trade that matches these exactly, and it can skip one wrongly if two real trades match on all of them.
+- Closed-trade drawdown only; there is no intraday or open-position view.
+- Behaviour flags are self-reported; they do not measure behaviour.

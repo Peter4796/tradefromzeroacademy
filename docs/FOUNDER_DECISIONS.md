@@ -43,3 +43,13 @@ Recorded from the founder's instructions. "Status" records whether the decision 
 - The P2 calculator and order book wording has been strengthened and a last-traded price added. Decisions still open for the founder: whether the wording is acceptable, whether same-user self-fills are an acceptable documented limitation, and whether the calculator presets should stay as examples.
 - Neon plan tier and pricing are unverified (the pricing page could not be read). The founder should confirm the plan before any cost is relied on.
 - **P4 does not begin** until the founder approves the P3 review package.
+
+
+## Open decisions needed before P4 approval or launch (2026-12-18)
+
+1. **Screenshot storage.** Local private storage is implemented and tested. A paid private bucket needs your approval, a provider choice, and credentials. Until then, screenshots live on the server's disk.
+2. **Resend credentials and sending domain.** Still required before any email is sent.
+3. **HSTS** value and preload decision, and the production verification run (see SECURITY_AND_PRIVACY).
+4. **Development branch contents.** The Neon development branch already held 101 user rows before migration 0001. I did not create them in this phase and cannot confirm their origin. Please confirm they are test data, or tell me how to clean them.
+5. **Multi-currency totals.** Not built. Needs a conversion source and a rule for the rate date.
+6. **Production migration.** Migration 0001 has not been applied to production and needs your explicit approval.

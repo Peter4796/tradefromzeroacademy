@@ -82,3 +82,20 @@ Reference values: a starting balance of 10,000 with a deposit of 250.50 gives a 
 ## Calculator review (2026-12-17)
 
 The P2 calculators were reviewed for formula correctness, decimal use and unknown-value handling. See `docs/P2_CALCULATOR_ORDERBOOK_REVIEW.md`. No formula changed. The streak probability uses plain numbers by design, because it is a probability and not money.
+
+
+## Trading journal formulas (P4, 2026-12-18)
+
+All money uses decimal.js. Stored money is numeric(20,4). Unknown values are null.
+
+- **Net P&L.** Entered net is stored as typed. Computed net, used only when net is blank, is gross − commission − fees + swap. Swap is signed. Costs are never subtracted from an entered net.
+- **Outcome.** Win: net > 0. Loss: net < 0. Breakeven: net = 0. Win rate = wins ÷ closed trades, so breakevens count in the denominator and not as wins. Null when there are no trades.
+- **Profit factor** = gross profit ÷ gross loss (absolute). Null when there is no losing trade.
+- **Expectancy per trade** = net P&L total ÷ closed trades. Null when there are no trades.
+- **Average win / average loss** are means over winners and losers. Null when the group is empty.
+- **R-multiple** = net P&L ÷ planned risk, only for trades with planned risk > 0. Trades without it are excluded from R metrics and counted separately. Average R is null when none qualify.
+- **Closed-trade drawdown** = largest fall from a prior peak in the cumulative closed net P&L curve. Null without a starting balance. Not intraday, not mark-to-market.
+- **Streaks** count consecutive wins and losses in closing order. Breakevens end either streak.
+- **Account balance** = starting balance + closed net P&L + deposits − withdrawals, in order of time. Cash flows are never counted as trading profit.
+- **Calendar.** Trades are grouped by closing date in the display timezone. Monday-first weeks. Days outside the month are not counted.
+- **Sample size.** A breakdown group with fewer than 30 trades is marked as a small sample. Small samples are never presented as evidence of an edge.

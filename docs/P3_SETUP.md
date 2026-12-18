@@ -69,3 +69,8 @@ Migrations were applied to the **development and test branches** (`npm run db:mi
 `TEST_DATABASE_URL` is used only when `APP_ENV=test`. `src/db/client.ts` never falls back to the development database in that mode.
 
 Email: Resend is approved. Delivery is off until `RESEND_API_KEY` and `EMAIL_FROM` are set and `EMAIL_DELIVERY=resend` (or `APP_ENV=production`) is in effect. Development and test always use the outbox unless `EMAIL_DELIVERY=resend` is set explicitly.
+
+
+## P4 database step (2026-12-18)
+
+Migration `0001_p4_journal` applied to the Neon development and test branches with `npm run db:migrate -- --target=dev|test`. Both verified with `db:verify` (schema matches the reference, fingerprint 0c3daca46cae653c). Production was not modified.

@@ -47,3 +47,8 @@ Not started: journal entry, trade history, calendar, analytics, strategies, revi
 ## P3 status (2026-12-17)
 
 Complete and verified locally and on the Neon test branch, pending founder approval of the P3 review package. Neon migrations are applied to the development and test branches. Resend is not enabled. P4 has not started.
+
+
+## P4 — trading journal (2026-12-18)
+
+Implemented, pending founder review: quick log, history, detail and edit, screenshots (local private store), CSV export and import, calendar, analytics, strategies, reflections. Not done: multi-currency totals, broker connections, remote screenshot storage, human usability testing. Next phase not started.

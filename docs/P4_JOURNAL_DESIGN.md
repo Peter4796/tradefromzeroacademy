@@ -94,3 +94,8 @@ Status: design for P4 implementation (2026-12-18). Reconciles the founder's P4 b
 - The journal does not compute open-trade or mark-to-market results.
 - Statistical significance is not tested. Small samples are labelled, not corrected.
 - Time-of-day analysis uses the stored closed time. The opened time is optional and is not used for duration yet.
+
+
+## Status (2026-12-18)
+
+Implemented and tested as described in JOURNAL_IMPLEMENTATION_STATUS.md. Awaiting founder review. Open items are in FOUNDER_DECISIONS.md.

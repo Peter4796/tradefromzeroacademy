@@ -80,3 +80,15 @@ The 50 skipped tests are intentional. Some tests run on one project only (the wi
 **Not run:** accessibility checks on pages outside the workspace were already covered by the P2 suite.
 
 **Known test limitations:** the dev/test database is single-connection, so parallel runs were not reliable (see DECISION_LOG). Headless Chrome launches were intermittently slow under load.
+
+
+## P4 journal test inventory (2026-12-18)
+
+- `src/lib/journal/*.test.ts`: time, trade input, analytics, CSV, attachment policy. Hand-derived reference values in the financial tests.
+- `src/lib/journal/journal-db.test.ts` (41 tests, in-memory database): persistence, five concurrent identical submissions create one trade, version conflicts, cross-user isolation for trades, strategies, screenshots, reflections, export and import.
+- `src/lib/journal/neon.journal.integration.test.ts` (2 tests, `NEON_TEST=1`, test branch only).
+- `src/lib/storage/attachment-store.test.ts` (7 tests): traversal refusal, public-folder refusal, no overwrite.
+- `e2e/p4-journal.spec.ts` (7 tests × desktop and mobile Chrome).
+- `e2e/p4-review-screenshots.spec.ts`: captures review screenshots from synthetic test data.
+
+Run: `npx vitest run`, `NEON_TEST=1 npx vitest run src/lib/journal/neon.journal.integration.test.ts`, `npx playwright test e2e/p4-journal.spec.ts --project=desktop --project=mobile`. Rebuild with `npm run build` before browser runs, because the browser server serves the production build.

@@ -72,3 +72,22 @@ Decisions requiring founder approval: course price, e-book title and manuscript,
 - **Workspace navigation wraps on desktop** and keeps a horizontal scroll on mobile.
 - **Firefox and WebKit run on request** (`E2E_BROWSERS`), so the default check does not depend on them being installed.
 - **Neon pricing is not verified.** The page could not be read. The estimate says so, rather than using unverified figures.
+
+
+## 2026-12-18 — P3 conditions and P4 start
+
+- **Neon stays on the free plan.** Founder decision. No paid service is activated.
+- **Resend is approved as the provider, and sending stays disabled** until credentials and the sending domain are configured.
+- **The order book is kept as a simplified educational model.** Its limitations are disclosed on the page.
+- **Calculator presets are editable and labelled as examples.** The gold preset shows a visible notice that it is not a broker specification.
+- **Expired rate-limit buckets are purged** with probability 0.02 per attempt, keeping 24 hours of history.
+- **Secure cookies follow trusted proxies only.** `X-Forwarded-Proto` is read only when `TRUST_PROXY=1`. Localhost is never marked Secure.
+- **Journal trades carry a net source.** `entered` means the user typed the net figure and it is stored as is. `computed` means it was calculated from gross P&L, commission, fees and swap. Costs are never subtracted from an entered net.
+- **Unknown values stay unknown.** Missing risk gives no R-multiple. Missing fields are shown as "Not recorded", never zero.
+- **No aggregation across currencies.** The calendar and analytics show one account at a time. Multi-account totals need an explicit conversion method, which is not built.
+- **Cash flows are separate from trading profit.** Deposits and withdrawals appear in the balance history only.
+- **Behaviour flags are tri-state** (yes, no, not recorded). "Not recorded" is kept separate from "no".
+- **Duplicate prevention** uses a per-form submission key with a unique index on (user, key). Repeated or simultaneous saves create one trade. CSV import also skips rows matching an existing trade on account, instrument, direction, closing time to the millisecond, and net.
+- **Screenshots:** up to 5 MB and 6 per trade, PNG, JPEG or WebP only.
+- **Timezone:** the browser's zone is stored in a cookie and used by default. A choice in Settings marks the timezone manual and overrides the browser. Storage is UTC.
+- **Migration 0001 applied to the Neon development and test branches only.** Both were verified to match the reference schema. Production was not touched.
