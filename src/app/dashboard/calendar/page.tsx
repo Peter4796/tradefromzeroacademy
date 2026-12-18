@@ -7,7 +7,7 @@ import { Container } from "@/components/layout/container";
 import { INPUT, LABEL, HINT } from "@/components/auth/styles";
 import { closedTradesForAccount } from "@/lib/journal/trades-service";
 import { calendarMonth } from "@/lib/journal/stats";
-import { journalContext } from "@/lib/journal/page-context";
+import { journalContext, displayMoney } from "@/lib/journal/page-context";
 import { isValidTimeZone } from "@/lib/finance/dates";
 import { TZ_COOKIE } from "@/lib/journal/timezone";
 
@@ -86,7 +86,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
           <Link href={qs({ month: next })} className="font-medium text-navy-950 underline underline-offset-4">Next month</Link>
         </nav>
         <p className="text-sm text-slate-700">
-          Month: <span className="font-medium tabular-nums">{cal.net} {account.currency}</span> · {cal.trades} trades · {cal.profitableDays} profitable, {cal.losingDays} losing, {cal.breakevenDays} breakeven days
+          Month: <span className="font-medium tabular-nums">{displayMoney(cal.net)} {account.currency}</span> · {cal.trades} trades · {cal.profitableDays} profitable, {cal.losingDays} losing, {cal.breakevenDays} breakeven days
         </p>
       </div>
 
@@ -115,7 +115,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
                       <span className="block text-xs text-slate-600">{dayNum}</span>
                       {d.trades > 0 ? (
                         <>
-                          <span className="block font-medium tabular-nums">{d.net}</span>
+                          <span className="block font-medium tabular-nums">{displayMoney(d.net)}</span>
                           <span className="block text-xs">{d.trades} {d.trades === 1 ? "trade" : "trades"}</span>
                         </>
                       ) : null}
@@ -132,7 +132,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
                   );
                 })}
                 <td className="px-2 py-1 align-top text-sm tabular-nums text-navy-950">
-                  <span className="block font-medium">{w.net}</span>
+                  <span className="block font-medium">{displayMoney(w.net)}</span>
                   <span className="block text-xs text-slate-700">{w.trades} trades</span>
                 </td>
               </tr>
