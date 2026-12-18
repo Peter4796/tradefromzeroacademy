@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import { boolean, check, date, index, integer, numeric, pgTable, text, timestamp, uniqueIndex, uuid, char } from "drizzle-orm/pg-core";
 import { users } from "./identity";
+export { SESSIONS, EMOTIONAL_STATES };
 
 /**
  * Money is stored as NUMERIC with fixed scale. Values are read as strings and handled with decimal.js.
@@ -94,6 +95,11 @@ export const strategyChecklistItems = pgTable(
   (t) => [uniqueIndex("checklist_position_unique").on(t.strategyVersionId, t.position)],
 );
 
+import { EMOTIONAL_STATES, SESSIONS } from "@/lib/journal/vocab";
+
+const sessionList = SESSIONS.map((x) => `'${x}'`).join(",");
+const emotionList = EMOTIONAL_STATES.map((x) => `'${x}'`).join(",");
+
 export const trades = pgTable(
   "trades",
   {
@@ -104,41 +110,73 @@ export const trades = pgTable(
     instrument: text("instrument").notNull(),
     direction: text("direction").notNull(),
     status: text("status").notNull(),
-    openedAt: timestamp("opened_at", { withTimezone: true }).notNull(),
+    /** Optional. Null means the entry time was not recorded. */
+    openedAt: timestamp("opened_at", { withTimezone: true }),
     closedAt: timestamp("closed_at", { withTimezone: true }),
-    quantity: numeric("quantity", { precision: 20, scale: 8 }).notNull(),
-    entryPrice: numeric("entry_price", { precision: 20, scale: 8 }).notNull(),
+    /** Optional position size. Null means not recorded. */
+    quantity: numeric("quantity", { precision: 20, scale: 8 }),
+    entryPrice: numeric("entry_price", { precision: 20, scale: 8 }),
     exitPrice: numeric("exit_price", { precision: 20, scale: 8 }),
-    /** Null means the initial risk is unknown. Unknown risk never produces an R-multiple. */
+    stopPrice: numeric("stop_price", { precision: 20, scale: 8 }),
+    takePrice: numeric("take_price", { precision: 20, scale: 8 }),
+    /** Planned monetary risk. Null means unknown. Unknown risk never produces an R-multiple. */
     initialRisk: money("initial_risk"),
     grossPnl: money("gross_pnl"),
-    commission: money("commission").notNull().default("0"),
-    fees: money("fees").notNull().default("0"),
+    commission: money("commission"),
+    /** Signed: a swap can be a credit. */
+    swap: money("swap"),
+    /** Other costs. Non-negative. */
+    fees: money("fees"),
+    /** Net realised P&L in account currency. This is the value used for every result. */
     netPnl: money("net_pnl"),
+    /** 'entered' when the user typed net P&L; 'computed' when net was calculated from gross and costs. */
+    netSource: text("net_source"),
+    session: text("session"),
+    timeframe: text("timeframe"),
+    emotionalState: text("emotional_state"),
+    /** True, false or null (not assessed). */
+    planFollowed: boolean("plan_followed"),
+    fomo: boolean("fomo"),
+    revengeTrading: boolean("revenge_trading"),
+    overtrading: boolean("overtrading"),
+    prematureExit: boolean("premature_exit"),
+    movedStop: boolean("moved_stop"),
+    riskViolation: boolean("risk_violation"),
     notes: text("notes"),
+    mistakes: text("mistakes"),
+    lessons: text("lessons"),
+    /** Per-form idempotency key. A repeated submission with the same key creates nothing new. */
+    clientRequestId: text("client_request_id"),
     version: integer("version").notNull().default(1),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [
-    index("trades_account_opened_idx").on(t.accountId, t.openedAt, t.id),
+    index("trades_account_closed_idx").on(t.accountId, t.closedAt, t.id),
     index("trades_user_idx").on(t.userId),
+    uniqueIndex("trades_user_request_unique").on(t.userId, t.clientRequestId).where(sql`${t.clientRequestId} is not null`),
     check("trades_direction_valid", sql`${t.direction} in ('long','short')`),
     check("trades_status_valid", sql`${t.status} in ('open','closed','cancelled')`),
-    check("trades_quantity_positive", sql`${t.quantity} > 0`),
-    check("trades_entry_positive", sql`${t.entryPrice} > 0`),
+    check("trades_net_source_valid", sql`${t.netSource} is null or ${t.netSource} in ('entered','computed')`),
+    check("trades_session_valid", sql`${t.session} is null or ${t.session} in (${sql.raw(sessionList)})`),
+    check("trades_emotion_valid", sql`${t.emotionalState} is null or ${t.emotionalState} in (${sql.raw(emotionList)})`),
+    check("trades_timeframe_length", sql`${t.timeframe} is null or char_length(${t.timeframe}) between 1 and 20`),
+    check("trades_quantity_positive", sql`${t.quantity} is null or ${t.quantity} > 0`),
+    check("trades_entry_positive", sql`${t.entryPrice} is null or ${t.entryPrice} > 0`),
     check("trades_exit_positive", sql`${t.exitPrice} is null or ${t.exitPrice} > 0`),
+    check("trades_stop_positive", sql`${t.stopPrice} is null or ${t.stopPrice} > 0`),
+    check("trades_take_positive", sql`${t.takePrice} is null or ${t.takePrice} > 0`),
     check("trades_risk_positive_when_known", sql`${t.initialRisk} is null or ${t.initialRisk} > 0`),
-    check("trades_costs_nonneg", sql`${t.commission} >= 0 and ${t.fees} >= 0`),
-    check("trades_close_after_open", sql`${t.closedAt} is null or ${t.closedAt} >= ${t.openedAt}`),
-    // An open trade has no close. A closed trade has a close, an exit price and realised P&L.
-    // A cancelled trade has no P&L.
+    check("trades_costs_nonneg", sql`(${t.commission} is null or ${t.commission} >= 0) and (${t.fees} is null or ${t.fees} >= 0)`),
+    check("trades_close_after_open", sql`${t.closedAt} is null or ${t.openedAt} is null or ${t.closedAt} >= ${t.openedAt}`),
+    // An open trade has no close and no result. A closed trade has a close time and a net result.
+    // A cancelled trade has no result.
     check(
       "trades_state_consistent",
       sql`(
-        (${t.status} = 'open' and ${t.closedAt} is null and ${t.exitPrice} is null and ${t.netPnl} is null)
-        or (${t.status} = 'closed' and ${t.closedAt} is not null and ${t.exitPrice} is not null and ${t.netPnl} is not null and ${t.grossPnl} is not null)
-        or (${t.status} = 'cancelled' and ${t.closedAt} is null and ${t.netPnl} is null and ${t.grossPnl} is null)
+        (${t.status} = 'open' and ${t.closedAt} is null and ${t.netPnl} is null and ${t.netSource} is null)
+        or (${t.status} = 'closed' and ${t.closedAt} is not null and ${t.netPnl} is not null and ${t.netSource} is not null)
+        or (${t.status} = 'cancelled' and ${t.closedAt} is null and ${t.netPnl} is null)
       )`,
     ),
   ],
@@ -178,13 +216,37 @@ export const tradeAttachments = pgTable(
     id: uuid("id").primaryKey().defaultRandom(),
     tradeId: uuid("trade_id").notNull().references(() => trades.id, { onDelete: "cascade" }),
     userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-    /** Private storage key. Files are never publicly addressable. Storage is implemented in P4. */
+    /** Private storage key. Files are never publicly addressable. */
     storageKey: text("storage_key").notNull(),
+    kind: text("kind").notNull().default("other"),
+    /** Display text only. Never used to build a path or choose a type. */
+    displayName: text("display_name"),
     mimeType: text("mime_type").notNull(),
     byteSize: integer("byte_size").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [check("attachments_size_positive", sql`${t.byteSize} > 0`)],
+  (t) => [
+    index("attachments_trade_idx").on(t.tradeId),
+    check("attachments_size_positive", sql`${t.byteSize} > 0 and ${t.byteSize} <= 5242880`),
+    check("attachments_kind_valid", sql`${t.kind} in ('before','after','other')`),
+    check("attachments_mime_valid", sql`${t.mimeType} in ('image/png','image/jpeg','image/webp')`),
+  ],
+);
+
+/** Optional daily reflection. One per user per calendar day in the user's display timezone. */
+export const dailyReflections = pgTable(
+  "daily_reflections",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    day: date("day").notNull(),
+    body: text("body").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("daily_reflections_unique").on(t.userId, t.day),
+    check("daily_reflection_length", sql`char_length(${t.body}) between 1 and 4000`),
+  ],
 );
 
 export const weeklyReviews = pgTable(

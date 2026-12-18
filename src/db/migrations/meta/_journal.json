@@ -8,6 +8,13 @@
       "when": 1797282460389,
       "tag": "0000_p3_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797552396536,
+      "tag": "0001_p4_journal",
+      "breakpoints": true
     }
   ]
 }

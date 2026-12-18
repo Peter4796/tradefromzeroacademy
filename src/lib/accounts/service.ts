@@ -169,6 +169,8 @@ export function cashBalance(startingBalance: string, flows: { kind: string; amou
 export type PreferenceInput = {
   displayName?: string | null;
   timezone?: string;
+  /** Set true when the user chooses a timezone in Settings; false to follow the browser again. */
+  timezoneManual?: boolean;
   preferredCurrency?: string;
   preferredAccountId?: string | null;
   defaultInstrument?: string | null;
@@ -222,8 +224,11 @@ export async function updatePreferences(db: AppDatabase, userId: string, input: 
     if (displayName !== undefined) {
       await tx.insert(s.profiles).values({ userId, displayName }).onConflictDoUpdate({ target: s.profiles.userId, set: { displayName, updatedAt: new Date() } });
     }
+    // Choosing a timezone is a manual override unless the caller says otherwise. Following the browser clears it.
+    const manual = input.timezoneManual ?? (input.timezone !== undefined ? true : undefined);
     const prefValues = {
       timezone: input.timezone,
+      timezoneManual: manual,
       preferredCurrency: input.preferredCurrency,
       preferredAccountId: input.preferredAccountId,
       defaultInstrument: input.defaultInstrument === undefined ? undefined : input.defaultInstrument?.trim().toUpperCase() || null,

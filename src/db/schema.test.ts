@@ -151,7 +151,7 @@ describe("trade state and risk constraints", () => {
   it("accepts a closed trade with exit and P&L, and rejects one missing its P&L", async () => {
     const u = await makeUser();
     const a = await makeAccount(u.id);
-    const closed = { status: "closed", closedAt: new Date("2026-12-01T12:00:00Z"), exitPrice: "2010", grossPnl: "10", netPnl: "9.5" };
+    const closed = { status: "closed", closedAt: new Date("2026-12-01T12:00:00Z"), exitPrice: "2010", grossPnl: "10", netPnl: "9.5", netSource: "entered" };
     await expect(ctx.db.insert(s.trades).values(openTrade(u.id, a.id, closed))).resolves.toBeTruthy();
     await expectRejectedBy(ctx.db.insert(s.trades).values(openTrade(u.id, a.id, { ...closed, netPnl: null })), "trades_state_consistent");
   });

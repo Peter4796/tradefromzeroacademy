@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { check, index, integer, pgTable, text, timestamp, uniqueIndex, uuid, numeric, char, primaryKey } from "drizzle-orm/pg-core";
+import { boolean, check, index, integer, pgTable, text, timestamp, uniqueIndex, uuid, numeric, char, primaryKey } from "drizzle-orm/pg-core";
 
 export const users = pgTable(
   "users",
@@ -67,6 +67,8 @@ export const userPreferences = pgTable(
     userId: uuid("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
     /** IANA timezone name. Defaults to UTC until the browser's zone is saved. */
     timezone: text("timezone").notNull().default("UTC"),
+    /** False: follow the browser's timezone. True: the user chose the timezone in Settings. */
+    timezoneManual: boolean("timezone_manual").notNull().default(false),
     preferredCurrency: char("preferred_currency", { length: 3 }).notNull().default("USD"),
     preferredAccountId: uuid("preferred_account_id"),
     defaultInstrument: text("default_instrument"),
