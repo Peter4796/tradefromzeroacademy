@@ -17,6 +17,7 @@ import {
   verifyEmailToken,
 } from "@/lib/auth/service";
 import { clearSessionCookie, currentUser, readSessionToken, setSessionCookie } from "@/lib/auth/session-cookie";
+import { registrationOpen, REGISTRATION_CLOSED_MESSAGE } from "@/lib/auth/registration-policy";
 import { purgeUserAttachments } from "@/lib/journal/attachments-service";
 import { getAttachmentStore } from "@/lib/storage/attachment-store";
 import { fail, safeNextPath, succeed, type FormState } from "@/lib/form-state";
@@ -27,6 +28,7 @@ function text(formData: FormData, key: string): string {
 }
 
 export async function signUpAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (!registrationOpen()) return fail(REGISTRATION_CLOSED_MESSAGE);
   const email = text(formData, "email");
   const password = text(formData, "password");
   const db = await getDb();
