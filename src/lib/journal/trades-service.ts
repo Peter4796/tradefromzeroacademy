@@ -280,7 +280,7 @@ export async function listTrades(db: AppDatabase, userId: string, filters: Trade
 }
 
 /** Every closed trade for one account, in closing order. Used for analytics; the caller decides the period. */
-export async function closedTradesForAccount(db: AppDatabase, userId: string, accountId: string): Promise<JournalTrade[]> {
+export async function closedTradesForAccount(db: AppDatabase, userId: string, accountId: string, range?: { from?: Date; to?: Date }): Promise<JournalTrade[]> {
   if (!isUuid(accountId)) return [];
   const rows = await db
     .select({
@@ -290,7 +290,16 @@ export async function closedTradesForAccount(db: AppDatabase, userId: string, ac
     .from(s.trades)
     .leftJoin(s.strategyVersions, eq(s.strategyVersions.id, s.trades.strategyVersionId))
     .leftJoin(s.strategies, eq(s.strategies.id, s.strategyVersions.strategyId))
-    .where(and(eq(s.trades.userId, userId), eq(s.trades.accountId, accountId), eq(s.trades.status, "closed"), isNotNull(s.trades.closedAt)))
+    .where(
+      and(
+        eq(s.trades.userId, userId),
+        eq(s.trades.accountId, accountId),
+        eq(s.trades.status, "closed"),
+        isNotNull(s.trades.closedAt),
+        ...(range?.from ? [gte(s.trades.closedAt, range.from)] : []),
+        ...(range?.to ? [lt(s.trades.closedAt, range.to)] : []),
+      ),
+    )
     .orderBy(asc(s.trades.closedAt), asc(s.trades.id));
   return rows.map((r) => ({
     id: r.trade.id,

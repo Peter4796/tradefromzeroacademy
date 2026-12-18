@@ -7,11 +7,18 @@ import { Container } from "@/components/layout/container";
 import { INPUT, LABEL, HINT } from "@/components/auth/styles";
 import { closedTradesForAccount } from "@/lib/journal/trades-service";
 import { calendarMonth } from "@/lib/journal/stats";
-import { journalContext, displayMoney } from "@/lib/journal/page-context";
+import { journalContext, displayMoney, dayRangeUtc } from "@/lib/journal/page-context";
 import { isValidTimeZone } from "@/lib/finance/dates";
 import { TZ_COOKIE } from "@/lib/journal/timezone";
 
 export const metadata = { title: "Trading calendar", robots: { index: false, follow: false } };
+
+/** Adds days to a YYYY-MM-DD date (UTC arithmetic, no timezone involved). */
+function shiftDay(day: string, days: number): string {
+  const d = new Date(`${day}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
 
 const WEEKDAY_HEADS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -49,7 +56,11 @@ export default async function CalendarPage({ searchParams }: { searchParams: Pro
     );
   }
 
-  const trades = await closedTradesForAccount(db, user.userId, account.id);
+  // Load only this month plus a day either side, so timezone offsets at the edges are included. calendarMonth
+  // then counts only the days that belong to the displayed month.
+  const monthStart = `${year}-${String(month).padStart(2, "0")}-01`;
+  const range = dayRangeUtc(shiftDay(monthStart, -1), shiftDay(monthStart, 33), tz);
+  const trades = await closedTradesForAccount(db, user.userId, account.id, range);
   const cal = calendarMonth(trades, tz, year, month);
   const qs = (extra: Record<string, string>) => "?" + new URLSearchParams({ account: account.id, tz, ...extra }).toString();
 

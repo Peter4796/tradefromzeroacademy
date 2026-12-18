@@ -8,7 +8,7 @@
 import Decimal from "decimal.js";
 import { summarizeClosedTrades, maxRealizedDrawdown, parseMoney, type TradeSummary, type DrawdownResult } from "@/lib/finance/trade-metrics";
 import { buildAccountTimeline, type AccountTimeline, type CashFlow } from "@/lib/finance/account-timeline";
-import { localDateKey } from "@/lib/finance/dates";
+import { localDateOfInstant } from "@/lib/finance/dates";
 import type { FlagKey } from "./trade-input";
 
 export const MIN_SAMPLE = 30;
@@ -121,7 +121,7 @@ const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frida
 
 /** Weekday of a trade's close in the display timezone. Null when the instant or zone is invalid. */
 export function weekdayName(t: JournalTrade, timeZone: string): string | null {
-  const key = localDateKey(t.closedAt.toISOString(), timeZone);
+  const key = localDateOfInstant(t.closedAt, timeZone);
   if (!key) return null;
   return WEEKDAYS[new Date(`${key}T12:00:00Z`).getUTCDay()];
 }
@@ -179,7 +179,7 @@ export interface CalendarMonth {
 export function calendarMonth(trades: JournalTrade[], timeZone: string, year: number, month: number): CalendarMonth {
   const byDay = new Map<string, JournalTrade[]>();
   for (const t of trades) {
-    const key = localDateKey(t.closedAt.toISOString(), timeZone);
+    const key = localDateOfInstant(t.closedAt, timeZone);
     if (key) byDay.set(key, [...(byDay.get(key) ?? []), t]);
   }
 
