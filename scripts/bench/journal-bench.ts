@@ -5,6 +5,7 @@
  * are not predictions for production.
  */
 import { createTestDb } from "@/db/test-db";
+import type { AppDatabase } from "@/db/types";
 import * as s from "@/db/schema";
 import { sql } from "drizzle-orm";
 import { createAccount } from "@/lib/accounts/service";
@@ -24,10 +25,10 @@ async function time<T>(fn: () => Promise<T>): Promise<{ ms: number; value: T }> 
 }
 function median(xs: number[]) { const a = [...xs].sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; }
 
-async function seed(db: any, userId: string, accountIds: string[], n: number) {
+async function seed(db: AppDatabase, userId: string, accountIds: string[], n: number) {
   const instruments = ["XAUUSD", "EURUSD", "GBPUSD", "NASDAQ", "USDJPY", "AUDUSD", "BTCUSD", "US30"];
   const base = Date.UTC(2025, 0, 1);
-  const rows: any[] = [];
+  const rows: (typeof s.trades.$inferInsert)[] = [];
   for (let i = 0; i < n; i++) {
     const pnl = ((i * 37) % 201) - 100; // deterministic synthetic results, -100..100
     const closed = new Date(base + i * 47 * 60 * 1000);
@@ -48,7 +49,7 @@ async function main() {
   for (const size of SIZES) {
     const ctx = await createTestDb();
     try {
-      const db = ctx.db;
+      const db: AppDatabase = ctx.db;
       const [u] = await db.insert(s.users).values({ email: `bench-${size}@example.com` }).returning();
       await db.insert(s.userPreferences).values({ userId: u.id });
       const accountIds: string[] = [];
@@ -81,7 +82,8 @@ async function main() {
 
       // Query plan for the default history query, to check index use.
       const plan = await db.execute(sql`explain select t.id from trades t where t.user_id = ${u.id} and t.status = 'closed' order by t.closed_at desc, t.id desc limit 50`);
-      const planText = (plan as any).rows?.map((x: any) => x["QUERY PLAN"]).join("\n") ?? JSON.stringify(plan);
+      const planRows = (plan as unknown as { rows?: Record<string, string>[] }).rows ?? [];
+      const planText = planRows.map((x) => x["QUERY PLAN"]).join("\n");
       r.plan_uses_index = /Index/.test(planText) ? 1 : 0;
       out[String(size)] = r;
       console.log(`size=${size}`, JSON.stringify(r));

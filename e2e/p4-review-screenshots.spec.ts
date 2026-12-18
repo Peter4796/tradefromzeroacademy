@@ -7,7 +7,6 @@ import path from "node:path";
  */
 const PASSWORD = "a long test passphrase";
 const OUT = process.env.P4_SCREENSHOT_DIR ?? path.join(process.cwd(), ".local", "p4-screens");
-const PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=", "base64");
 
 async function tokenFor(request: APIRequestContext, to: string): Promise<string> {
   const res = await request.get("/api/test/outbox");
@@ -44,7 +43,7 @@ async function logTrade(page: Page, instrument: string, pnl: string, closed: str
   await expect(page.getByRole("status")).toContainText("Trade saved.");
 }
 
-test("capture journal pages with synthetic test trades", async ({ page, browserName }, testInfo) => {
+test("capture journal pages with synthetic test trades", async ({ page }, testInfo) => {
   test.setTimeout(180_000);
   const tag = testInfo.project.name;
   const email = `review-${tag}-${Date.now()}@example.com`;
