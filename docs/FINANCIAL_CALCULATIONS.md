@@ -99,3 +99,11 @@ All money uses decimal.js. Stored money is numeric(20,4). Unknown values are nul
 - **Account balance** = starting balance + closed net P&L + deposits − withdrawals, in order of time. Cash flows are never counted as trading profit.
 - **Calendar.** Trades are grouped by closing date in the display timezone. Monday-first weeks. Days outside the month are not counted.
 - **Sample size.** A breakdown group with fewer than 30 trades is marked as a small sample. Small samples are never presented as evidence of an edge.
+
+## Audit notes (P5, 2026-12-18)
+
+An independent audit (`src/lib/journal/financial-audit.test.ts`, 24 tests) checks every formula above against values derived by hand, including winners and losers, breakevens, empty and one-sided accounts, cash flows, negative balances, costs, R-multiples, both drawdown measures, calendar boundaries across timezones, streaks, decimal precision, and small samples. All pass.
+
+**Tie ordering.** Trades that close at the same instant are ordered by identifier, which is deterministic but arbitrary. Totals, win rate, expectancy and profit factor do not depend on the order. Path-dependent results (drawdown and streaks) can differ for same-instant closes. Avoid entering such trades as identical times; the importer and the form do not guard against it.
+
+**Percentage drawdown** is measured on the balance (starting balance plus closed P&L), so it depends on the starting balance. Without one it is unknown.
