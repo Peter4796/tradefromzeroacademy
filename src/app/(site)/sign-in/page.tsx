@@ -6,6 +6,7 @@ import { StateForm } from "@/components/auth/state-form";
 import { signInAction } from "@/app/actions/auth";
 import { INPUT, LABEL } from "@/components/auth/styles";
 import { safeNextPath } from "@/lib/form-state";
+import { databaseConfigured, ACCOUNTS_UNAVAILABLE_MESSAGE } from "@/lib/db-status";
 
 export const metadata: Metadata = buildMetadata({
   title: "Sign in",
@@ -19,6 +20,14 @@ type SearchParams = Promise<{ next?: string; verified?: string }>;
 export default async function SignInPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
   const next = safeNextPath(params.next ?? null);
+  if (!databaseConfigured()) {
+    return (
+      <Container className="max-w-xl py-12 sm:py-16">
+        <h1 className="font-serif text-3xl text-navy-950 sm:text-4xl">Sign in</h1>
+        <p className="mt-4 text-base leading-relaxed text-slate-700">{ACCOUNTS_UNAVAILABLE_MESSAGE}</p>
+      </Container>
+    );
+  }
   return (
     <Container className="max-w-xl py-12 sm:py-16">
       <h1 className="font-serif text-3xl text-navy-950 sm:text-4xl">Sign in</h1>

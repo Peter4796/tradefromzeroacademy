@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/container";
 import { StateForm } from "@/components/auth/state-form";
 import { confirmEmailAction, resendVerificationAction, signOutAction } from "@/app/actions/auth";
 import { currentUser } from "@/lib/auth/session-cookie";
+import { databaseConfigured, ACCOUNTS_UNAVAILABLE_MESSAGE } from "@/lib/db-status";
 
 export const metadata: Metadata = buildMetadata({
   title: "Confirm your email",
@@ -16,6 +17,14 @@ export const metadata: Metadata = buildMetadata({
 type SearchParams = Promise<{ token?: string; status?: string }>;
 
 export default async function VerifyEmailPage({ searchParams }: { searchParams: SearchParams }) {
+  if (!databaseConfigured()) {
+    return (
+      <Container className="max-w-xl py-12 sm:py-16">
+        <h1 className="font-serif text-3xl text-navy-950 sm:text-4xl">Confirm your email</h1>
+        <p className="mt-4 text-base leading-relaxed text-slate-700">{ACCOUNTS_UNAVAILABLE_MESSAGE}</p>
+      </Container>
+    );
+  }
   const { token, status } = await searchParams;
   const user = await currentUser();
   return (

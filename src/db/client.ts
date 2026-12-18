@@ -38,6 +38,18 @@ export function getDb(): Promise<AppDatabase> {
   return globalForDb.__tfzDb;
 }
 
+/** Production: every migration file must have been recorded by the migrator, or the site refuses database work. */
+async function assertSchemaCurrent(db: AppDatabase): Promise<void> {
+  const journal = JSON.parse(fs.readFileSync(path.join(MIGRATIONS, "meta", "_journal.json"), "utf8")) as { entries: unknown[] };
+  const rows = (await (db as unknown as { execute: (q: unknown) => Promise<{ rows: { n: number }[] }> }).execute(
+    `select count(*)::int as n from drizzle.__drizzle_migrations`,
+  )) as unknown as { rows: { n: number }[] };
+  const applied = rows.rows?.[0]?.n ?? 0;
+  if (applied < journal.entries.length) {
+    throw new EnvError("The production database schema is not current. Apply the migrations through the guarded procedure first.");
+  }
+}
+
 async function connect(): Promise<AppDatabase> {
   const env = parseEnv(process.env);
 
@@ -46,6 +58,12 @@ async function connect(): Promise<AppDatabase> {
   if (url) {
     const pool = new Pool({ connectionString: url });
     const db = drizzleNeon(pool, { schema });
+    if (env.APP_ENV === "production") {
+      // Production never migrates on connect. Migrations are applied only by the guarded, read-first production
+      // procedure in docs/PRODUCTION_DEPLOYMENT.md. Here we only refuse to serve an out-of-date schema.
+      await assertSchemaCurrent(db);
+      return db as unknown as AppDatabase;
+    }
     await migrateNeon(db, { migrationsFolder: MIGRATIONS });
     return db as unknown as AppDatabase;
   }

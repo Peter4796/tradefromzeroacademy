@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireVerifiedUser } from "@/lib/auth/session-cookie";
+import { databaseConfigured, ACCOUNTS_UNAVAILABLE_MESSAGE } from "@/lib/db-status";
 import { signOutAction } from "@/app/actions/auth";
 import { Container } from "@/components/layout/container";
 import { WORKSPACE_NAV } from "@/components/workspace/nav";
@@ -13,6 +14,15 @@ import { BrowserZoneCookie } from "@/components/workspace/browser-zone-cookie";
 export const dynamic = "force-dynamic";
 
 export default async function DashboardLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  if (!databaseConfigured()) {
+    return (
+      <Container className="max-w-xl py-16">
+        <h1 className="font-serif text-3xl text-navy-950">Accounts are not open yet</h1>
+        <p className="mt-4 text-base leading-relaxed text-slate-700">{ACCOUNTS_UNAVAILABLE_MESSAGE}</p>
+        <p className="mt-6 text-sm"><Link href="/learn" className="font-medium text-navy-950 underline underline-offset-4">Go to the Academy</Link></p>
+      </Container>
+    );
+  }
   const user = await requireVerifiedUser();
   return (
     <div className="bg-ivory-100">
