@@ -9,7 +9,6 @@ const DRAFT_SLUGS = [
   "what-is-trading",
   "how-prices-form",
   "bid-ask-spread-order-types",
-  "leverage-margin-liquidation-risk",
   "position-size-risk-management",
   "trading-journal-why-keep-one",
   "costs-spread-commission-slippage",
@@ -18,7 +17,6 @@ const DRAFT_TITLES = [
   "What is trading, and how do financial markets work?",
   "How are prices formed in financial markets?",
   "Understanding bid, ask, spread and order types",
-  "Understanding leverage, margin and liquidation risk",
   "How to calculate position size and manage trading risk",
   "Why every trader should maintain a trading journal",
   "Costs: spread, commission, financing and slippage",
@@ -41,7 +39,7 @@ test.describe("draft content is invisible on the production build", () => {
     for (const path of pages) {
       const html = await (await request.get(path)).text();
       for (const title of DRAFT_TITLES) expect(html, `${path} must not show "${title}"`).not.toContain(title);
-      expect(html, `${path} must not link to draft articles`).not.toContain("/learn/articles/");
+      for (const slug of DRAFT_SLUGS) expect(html, `${path} must not link to draft ${slug}`).not.toContain(`/learn/articles/${slug}`);
       expect(html, `${path} must not link to the review preview`).not.toContain("/review/");
     }
   });
@@ -52,9 +50,10 @@ test.describe("draft content is invisible on the production build", () => {
     for (const title of DRAFT_TITLES) await expect(page.getByText(title, { exact: true })).toHaveCount(0);
   });
 
-  test("the Free Academy says no approved articles are published yet", async ({ page }) => {
+  test("the Free Academy lists the published leverage article and no draft", async ({ page }) => {
     await page.goto("/learn");
-    await expect(page.getByRole("status").filter({ hasText: "No approved articles are published yet." })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Understanding leverage, margin and liquidation risk" }).first()).toBeVisible();
+    for (const title of DRAFT_TITLES) await expect(page.getByText(title, { exact: true })).toHaveCount(0);
   });
 });
 
@@ -174,7 +173,8 @@ test.describe("SEO: canonical, Open Graph and indexing", () => {
     const xml = await (await request.get("/sitemap.xml")).text();
     expect(xml).toContain("<loc>https://tradefromzeroacademy.com/journal</loc>");
     expect(xml).not.toContain("/review");
-    expect(xml).not.toContain("/learn/articles/");
+    for (const slug of DRAFT_SLUGS) expect(xml).not.toContain(`/learn/articles/${slug}`);
+    expect(xml).toContain("<loc>https://tradefromzeroacademy.com/learn/articles/leverage-margin-liquidation-risk</loc>");
     expect(xml).not.toContain("localhost");
   });
 

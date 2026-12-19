@@ -51,9 +51,14 @@ describe("all draft articles pass validation (hand-checked metadata)", () => {
     it(`${file} has no validation issues`, () => {
       expect(validateArticle(meta, file, ctx)).toEqual([]);
     });
-    it(`${file} is not published, so it cannot appear publicly`, () => {
-      expect(meta.status).not.toBe("published");
-      expect(meta.publishedAt).toBeNull();
+    it(`${file} is consistent with its status`, () => {
+      if (meta.status === "published") {
+        expect(meta.publishedAt).not.toBeNull();
+        expect(meta.reviewedBy).not.toBeNull();
+        expect(meta.sources.every((s) => s.url !== null && s.year !== null)).toBe(true);
+      } else {
+        expect(meta.publishedAt).toBeNull();
+      }
     });
   }
   it("cites at least one source for every article and states its verification need", () => {
