@@ -8,6 +8,7 @@ export const meta: ArticleMeta = {
   categorySlug: "market-microstructure",
   level: "Beginner",
   status: "draft",
+  basis: "sourced",
   learningObjectives: [
     "Explain that a trade price is the price at which a buyer and a seller agree, not a value the market 'knows'.",
     "Describe how bids and offers meet in an order book, and when a trade happens.",

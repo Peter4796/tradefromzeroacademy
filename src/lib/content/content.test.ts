@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { validateArticle, type ValidationContext } from "./validate";
 import { analyseText } from "./source";
-import type { ArticleMeta } from "./types";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { EVIDENCE_DEPENDENT, type ArticleMeta, type ClaimType } from "./types";
 import { CATEGORIES } from "@/content/categories";
 import { PATHWAYS } from "@/content/pathways";
 import { LESSONS, lessonsForModule, moduleMinutes } from "@/content/curriculum";
@@ -30,6 +32,7 @@ const ctx: ValidationContext = {
 
 /** A complete, valid published article, used as the base for the negative tests below. */
 const publishable = (): ArticleMeta => ({
+  basis: "sourced",
   slug: "sample-article",
   title: "A sample article for validation tests",
   summary: "A sample summary that is long enough to pass the minimum length check in the validator.",
@@ -61,11 +64,33 @@ describe("all draft articles pass validation (hand-checked metadata)", () => {
       }
     });
   }
-  it("cites at least one source for every article and states its verification need", () => {
+  it("gives every sourced article at least one source, and every source states its verification need", () => {
     for (const { meta } of ALL) {
-      expect(meta.sources.length).toBeGreaterThan(0);
+      if (meta.basis === "sourced") expect(meta.sources.length).toBeGreaterThan(0);
       for (const s of meta.sources) expect(s.verification.length).toBeGreaterThan(10);
     }
+  });
+
+  it("scans each article's markup: evidence-dependent claims appear only in sourced articles", () => {
+    for (const { file, meta } of ALL) {
+      const text = readFileSync(path.join(process.cwd(), "src/content/articles", `${file}.mdx`), "utf8");
+      const types = [...text.matchAll(/<Claim type="([a-z]+)"/g)].map((m) => m[1] as ClaimType);
+      for (const t of types) expect(["mechanic", "definition", "calculation", "example", "evidence", "regulation", "convention", "theory", "hypothesis", "opinion"]).toContain(t);
+      const dependent = types.filter((t) => EVIDENCE_DEPENDENT.includes(t));
+      if (dependent.length > 0) expect(meta.basis, `${file} has evidence-dependent claims ${dependent.join(", ")}`).toBe("sourced");
+    }
+  });
+});
+
+describe("validateArticle: basis and evidence safeguards", () => {
+  it("accepts a published derivation article with no external source", () => {
+    expect(validateArticle({ ...publishable(), basis: "derivation", sources: [] }, "sample-article", ctx)).toEqual([]);
+  });
+  it("rejects a published sourced article with no source", () => {
+    expect(validateArticle({ ...publishable(), basis: "sourced", sources: [] }, "sample-article", ctx).join(" ")).toMatch(/at least one source/);
+  });
+  it("rejects an unknown basis", () => {
+    expect(validateArticle({ ...publishable(), basis: "guess" as never }, "sample-article", ctx).join(" ")).toMatch(/basis must be/);
   });
 });
 
@@ -75,7 +100,7 @@ describe("validateArticle: publication rules", () => {
     expect(validateArticle(publishable(), file, ctx)).toEqual([]);
   });
   it("rejects a published article with no source", () => {
-    expect(validateArticle({ ...publishable(), sources: [] }, file, ctx)).toContain("a published article needs at least one source");
+    expect(validateArticle({ ...publishable(), sources: [] }, file, ctx)).toContain("a sourced article needs at least one source");
   });
   it("rejects a published source that has no verified address", () => {
     const m = publishable();

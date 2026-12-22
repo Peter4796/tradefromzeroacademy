@@ -8,6 +8,7 @@ export const meta: ArticleMeta = {
   categorySlug: "trading-mathematics",
   level: "Beginner",
   status: "published",
+  basis: "sourced",
   learningObjectives: [
     "Define leverage, margin, equity and notional value, and calculate them for a position.",
     "Show how leverage multiplies a percentage move in both directions.",

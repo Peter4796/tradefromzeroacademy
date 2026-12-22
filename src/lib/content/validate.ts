@@ -3,7 +3,9 @@
  * A published article with any issue is treated as unpublished by the registry, so a broken record can
  * never reach a public page, search results or the sitemap.
  */
-import type { ArticleMeta, ArticleStatus, Level } from "./types";
+import type { ArticleBasis, ArticleMeta, ArticleStatus, Level } from "./types";
+
+const BASES: ArticleBasis[] = ["derivation", "sourced"];
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -35,6 +37,7 @@ export function validateArticle(meta: Partial<ArticleMeta>, fileSlug: string, ct
   if (!meta.categorySlug || !ctx.categorySlugs.includes(meta.categorySlug)) add(`category "${meta.categorySlug}" does not exist`);
   if (!meta.level || !LEVELS.includes(meta.level)) add("level must be Beginner, Intermediate or Advanced");
   if (!meta.status || !STATUSES.includes(meta.status)) add("status must be draft, review, approved or published");
+  if (!meta.basis || !BASES.includes(meta.basis)) add("basis must be derivation or sourced");
 
   if (!Array.isArray(meta.learningObjectives) || meta.learningObjectives.length < 2) add("at least two learning objectives are required");
   for (const ref of [...(meta.prerequisites ?? []), ...(meta.related ?? [])]) {
@@ -57,7 +60,8 @@ export function validateArticle(meta: Partial<ArticleMeta>, fileSlug: string, ct
 
   if (meta.status === "published") {
     if (!meta.publishedAt) add("a published article needs a publication date");
-    if (sources.length === 0) add("a published article needs at least one source");
+    // A derivation article needs no external source. A sourced article needs at least one, with its address.
+    if (meta.basis === "sourced" && sources.length === 0) add("a sourced article needs at least one source");
     if (sources.some((s) => !s.url)) add("every source of a published article needs a verified address");
     if (sources.some((s) => s.year === null)) add("every source of a published article needs its year confirmed");
     if (!meta.reviewedBy) add("a published article needs a named reviewer");

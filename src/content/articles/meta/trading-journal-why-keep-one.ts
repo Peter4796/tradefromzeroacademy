@@ -8,6 +8,7 @@ export const meta: ArticleMeta = {
   categorySlug: "trading-psychology",
   level: "Beginner",
   status: "draft",
+  basis: "sourced",
   learningObjectives: [
     "Explain why memory and recall make informal judgement of trading results unreliable.",
     "Calculate expectancy from a set of trades, and explain why a small sample is uncertain.",

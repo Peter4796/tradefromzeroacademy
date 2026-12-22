@@ -8,6 +8,7 @@ export const meta: ArticleMeta = {
   categorySlug: "trading-platforms-and-execution",
   level: "Beginner",
   status: "draft",
+  basis: "sourced",
   learningObjectives: [
     "List the main costs of a trade and calculate each for a worked example.",
     "Calculate the net result of a trade after all costs.",

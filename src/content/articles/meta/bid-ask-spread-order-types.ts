@@ -8,6 +8,7 @@ export const meta: ArticleMeta = {
   categorySlug: "trading-platforms-and-execution",
   level: "Beginner",
   status: "draft",
+  basis: "sourced",
   learningObjectives: [
     "Define bid, ask, spread and mid-price, and calculate the cost of crossing the spread.",
     "Explain how market, limit, stop and stop-limit orders behave when filled.",

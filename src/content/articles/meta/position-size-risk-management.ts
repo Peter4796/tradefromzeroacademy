@@ -8,6 +8,7 @@ export const meta: ArticleMeta = {
   categorySlug: "risk-management",
   level: "Intermediate",
   status: "draft",
+  basis: "sourced",
   learningObjectives: [
     "Calculate a position size from an account balance, a risk percentage and a stop distance.",
     "Explain why the size must be rounded down to the permitted increment, and what happens when the minimum size is too large.",

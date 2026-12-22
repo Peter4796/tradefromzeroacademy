@@ -8,6 +8,7 @@ export const meta: ArticleMeta = {
   categorySlug: "trading-fundamentals",
   level: "Beginner",
   status: "draft",
+  basis: "sourced",
   learningObjectives: [
     "Define a financial market, a financial instrument and a trade.",
     "Explain where profit and loss come from for a long and a short position, including costs.",
