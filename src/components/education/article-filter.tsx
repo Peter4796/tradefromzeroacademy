@@ -60,7 +60,7 @@ export function ArticleFilter({ articles }: { articles: ArticleSummary[] }) {
 
       <p role="status" className="mt-6 text-sm text-slate-500">
         {articles.length === 0
-          ? "No approved articles are published yet."
+          ? "No articles are published in this category yet."
           : `${results.length} of ${articles.length} article${articles.length === 1 ? "" : "s"} shown.`}
       </p>
 

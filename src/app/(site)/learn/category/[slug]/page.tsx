@@ -43,7 +43,7 @@ export default async function CategoryPage({ params }: Props) {
         ]}
       />
       <PageHero eyebrow={`${category.level} · Free Academy`} title={category.title} description={category.summary}>
-        <Badge tone="caution">Articles in editorial review</Badge>
+        <Badge tone="caution">Articles being published</Badge>
       </PageHero>
       <Section>
         <Container className="max-w-3xl">
@@ -53,7 +53,7 @@ export default async function CategoryPage({ params }: Props) {
           </div>
           <p className="mt-8 text-base leading-relaxed text-slate-700">
             Articles in this category explain mechanisms and evidence first, distinguish established facts from conventions and opinion, and
-            link to the calculators and journal where they help you apply the ideas. Unapproved articles are not listed.
+            link to the calculators and journal where they help you apply the ideas. Articles appear here once they are published.
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <ButtonLink href="/learn" variant="outline">Back to the Free Academy</ButtonLink>

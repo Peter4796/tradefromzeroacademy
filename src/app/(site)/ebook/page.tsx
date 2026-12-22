@@ -18,7 +18,7 @@ export default function EbookPage() {
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "E-book", path: "/ebook" }]} />
       <PageHero eyebrow="Digital e-book" title="The Trading E-book" description={`A focused digital guide for USD ${SITE.ebookPriceUsd}.`}>
         <div className="flex flex-wrap items-center gap-3">
-          <Badge tone="caution">Not yet on sale</Badge>
+          <Badge tone="caution">Not yet available</Badge>
           <span className="text-sm text-slate-500">The title, cover and final text are being finalised.</span>
         </div>
       </PageHero>
@@ -72,7 +72,7 @@ export default function EbookPage() {
             <p className="text-sm font-medium uppercase tracking-wider text-slate-500">Price</p>
             <p className="num mt-2 font-serif text-4xl text-navy-950">USD {SITE.ebookPriceUsd}</p>
             <p className="mt-4 text-sm leading-relaxed text-slate-500">
-              Checkout is not active. Purchasing opens once the approved file is in place and the payment workflow has been tested.
+              The e-book is not yet available to buy. There is no checkout on this site yet.
             </p>
             <div className="mt-6">
               <ButtonLink href="/learn" variant="outline">Read the free Academy first</ButtonLink>

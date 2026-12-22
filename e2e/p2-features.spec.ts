@@ -46,7 +46,7 @@ test.describe("draft content is invisible on the production build", () => {
 
   test("pathway steps say they await review instead of naming draft articles", async ({ page }) => {
     await page.goto("/learn/pathways/foundations");
-    await expect(page.getByText("awaiting editorial review").first()).toBeVisible();
+    await expect(page.getByText("not yet published").first()).toBeVisible();
     for (const title of DRAFT_TITLES) await expect(page.getByText(title, { exact: true })).toHaveCount(0);
   });
 

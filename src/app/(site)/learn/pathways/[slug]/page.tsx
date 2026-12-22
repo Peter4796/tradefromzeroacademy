@@ -34,7 +34,7 @@ export default async function PathwayPage({ params }: Props) {
     <>
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Free Academy", path: "/learn" }, { name: "Pathways", path: "/learn/pathways" }, { name: pathway.title, path: `/learn/pathways/${pathway.slug}` }]} />
       <PageHero eyebrow={`${pathway.level} pathway`} title={pathway.title} description={pathway.summary}>
-        <Badge tone={anyPublished ? "positive" : "caution"}>{anyPublished ? "Some steps published" : "Steps awaiting editorial review"}</Badge>
+        <Badge tone={anyPublished ? "positive" : "caution"}>{anyPublished ? "Some steps published" : "Steps not yet published"}</Badge>
       </PageHero>
       <Section>
         <Container className="max-w-3xl">
@@ -46,7 +46,7 @@ export default async function PathwayPage({ params }: Props) {
                   {s.article ? (
                     <Link href={`/learn/articles/${s.article.slug}`} className="font-serif text-xl text-navy-950 underline-offset-4 hover:underline">{s.article.title}</Link>
                   ) : (
-                    <p className="font-serif text-xl text-slate-500">Step {s.index}: awaiting editorial review</p>
+                    <p className="font-serif text-xl text-slate-500">Step {s.index}: not yet published</p>
                   )}
                   <p className="mt-1 text-sm text-slate-500">{s.article ? `About ${s.article.readingMinutes} min read` : "Not yet published."}</p>
                 </div>

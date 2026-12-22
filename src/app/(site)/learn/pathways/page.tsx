@@ -8,7 +8,7 @@ import { publicArticles } from "@/lib/content/registry";
 
 export const metadata = buildMetadata({
   title: "Learning pathways",
-  description: "Ordered routes through the Free Academy, showing which steps are published and which are awaiting review.",
+  description: "Ordered routes through the Free Academy, showing which steps are published and which are not yet published.",
   path: "/learn/pathways",
 });
 
@@ -17,7 +17,7 @@ export default function PathwaysPage() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "Free Academy", path: "/learn" }, { name: "Pathways", path: "/learn/pathways" }]} />
-      <PageHero eyebrow="Free Academy" title="Learning pathways" description="Each pathway is an ordered set of articles. Steps that are not yet published are marked as awaiting review." />
+      <PageHero eyebrow="Free Academy" title="Learning pathways" description="Each pathway is an ordered set of articles. Steps that are not yet published are marked as such." />
       <Section>
         <Container className="grid gap-6 md:grid-cols-2">
           {PATHWAYS.map((p) => {

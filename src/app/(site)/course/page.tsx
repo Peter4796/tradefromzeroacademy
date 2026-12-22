@@ -25,7 +25,7 @@ export default function CoursePage() {
       >
         <div className="flex flex-wrap items-center gap-3">
           <Badge tone="caution">Not yet on sale</Badge>
-          <span className="text-sm text-slate-500">Price to be announced. The curriculum is subject to founder review.</span>
+          <span className="text-sm text-slate-500">Not yet available. Price to be announced; there is no enrolment or checkout on this site yet.</span>
         </div>
       </PageHero>
 

@@ -73,14 +73,14 @@ export default function HomePage() {
               tag="Free"
               title="Free Academy"
               body="A structured public library from first principles to advanced topics. Categories, difficulty levels and sources on every article."
-              status="Articles are in editorial review. The first publications follow founder approval."
+              status="Free articles are being published now. Start with the published articles in the Academy."
             />
             <PathwayCard
               href="/course"
               tag="Paid course"
               title="Complete Trading Course"
               body={`A twelve-module programme with lessons, exercises, quizzes and progress tracking. ${COURSE_MODULES.length} modules.`}
-              status="Price to be announced. Enrolment opens once the curriculum is approved."
+              status="Not yet available. Price to be announced; there is no enrolment or checkout on this site yet."
             />
             <PathwayCard
               href="/ebook"
@@ -140,14 +140,14 @@ export default function HomePage() {
       {/* Featured content: honest empty state */}
       <Section>
         <Container>
-          <SectionHeading eyebrow="Featured" title="Featured articles" description="Articles appear here after they pass editorial review, with their sources and revision dates." />
+          <SectionHeading eyebrow="Featured" title="Featured articles" description="Published articles, each with its sources and revision date." />
           <Card className="mt-10 border-dashed bg-transparent">
             <CardContent className="flex flex-col gap-3 p-8 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-2xl text-base leading-relaxed text-slate-700">
                 No articles are published yet. We would rather publish fewer articles that are accurate and useful than fill the library
-                with filler. The first set is in editorial review.
+                with filler. Each one is listed here once it is published.
               </p>
-              <Badge tone="caution" className="self-start sm:self-auto">Editorial review in progress</Badge>
+              <Badge tone="caution" className="self-start sm:self-auto">Being published</Badge>
             </CardContent>
           </Card>
         </Container>
