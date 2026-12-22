@@ -4,12 +4,12 @@ export { meta };
 
 # How to calculate position size and manage trading risk
 
-Position size is the quantity you trade. It should be decided before entry, from two things: the money you accept losing if the trade fails, and the distance between your entry and your stop. Most of the damage traders do to their accounts comes from getting this wrong, not from choosing the wrong direction.
+Position size is the quantity you trade. It should be decided before entry, from two things: the money you accept losing if the trade fails, and the distance between your entry and your stop. Sizing decides how much a single wrong decision costs, so it is worth calculating before every trade.
 
 ## The risk budget
 
-<Claim type="convention">
-A **risk budget** is the amount you are willing to lose on one trade if the stop is hit. Many traders express it as a percentage of their account, such as 0.5% or 1%. No percentage is established as correct. The right figure depends on your edge, your costs, your capital and your ability to tolerate losses.
+<Claim type="definition">
+A **risk budget** is the amount you are willing to lose on one trade if the stop is hit. It is often expressed as a percentage of the account, such as 0.5% or 1%, for illustration. No single percentage suits every plan. The right figure depends on your edge, your costs, your capital and your ability to tolerate losses.
 </Claim>
 
 <RiskBudgetBar balance="10000" riskPercent="1" />
@@ -33,7 +33,7 @@ If the per-lot cost is 5, the loss per lot is 1,005. The raw size is 100 ÷ 1,00
 
 ## When the minimum size is too large
 
-Brokers set a minimum size and an increment. If the smallest permitted position would risk more than your budget, the trade is not allowed under your plan. In the example above, a risk budget of 5 would give a raw size of 5 ÷ 1,000 = 0.005 lots, which rounds to zero, below a minimum of 0.01 lots. The smallest permitted position would risk 0.01 × 1,000 = 10, which is double the budget. The correct action is to skip the trade or to accept a wider stop with a different size, not to trade the minimum anyway.
+A broker or venue may set a minimum size and an increment. If the smallest permitted position would risk more than your budget, the trade is not allowed under your plan. In the example above, a risk budget of 5 would give a raw size of 5 ÷ 1,000 = 0.005 lots, which rounds to zero, below a minimum of 0.01 lots. The smallest permitted position would risk 0.01 × 1,000 = 10, which is double the budget. The correct action is to skip the trade or to accept a wider stop with a different size, not to trade the minimum anyway.
 
 ## Losses can exceed the plan
 
@@ -49,10 +49,10 @@ A **drawdown** is a decline from a previous peak in your balance. The loss and t
 A 20% loss needs a 25% gain to recover: 0.80 × 1.25 = 1.00. A 50% loss needs a 100% gain. A 60% loss needs a 150% gain. The required gain for a loss d is d ÷ (1 − d).
 </Claim>
 
-A streak of losses compounds the same way. With a fixed risk of 1% per trade, ten consecutive losses take the balance to 0.99¹⁰ = 0.9044 of its starting value, a loss of about 9.6%. A streak of ten losses is not unusual in a long enough sample, which is why sizing matters more than the next trade.
+A streak of losses compounds the same way. With a fixed risk of 1% per trade, ten consecutive losses take the balance to 0.99¹⁰ = 0.9044 of its starting value, a loss of about 9.6%. In a long enough sequence of trades, a run of ten losses is possible, which is why the size of each loss matters. The [losing streak simulator](/tools/losing-streak-simulator) shows the probabilities under a stated model.
 
 <Claim type="hypothesis">
-Some traders reduce size after losses or increase size after wins. The effect of such rules on long-run results depends on the strategy and on whether the rule adds any edge. It is not established that it helps, and it should be tested before use.
+A rule that reduces size after losses, or increases it after wins, is a hypothesis. Its effect depends on the strategy and on whether the rule adds any edge, so it should be tested before use.
 </Claim>
 
 ## Common misconceptions
@@ -91,9 +91,10 @@ Some traders reduce size after losses or increase size after wins. The effect of
 
 ## Risks and limitations
 
-This article teaches a calculation. It does not recommend a risk percentage, a strategy or a leverage level. The examples use illustrative contract specifications. Replace them with your broker's published values, and use the position size calculator in the Free Academy tools to check your own numbers.
+This article teaches a calculation. It does not recommend a risk percentage, a strategy or a leverage level. The examples use illustrative contract specifications. Replace them with your broker's published values, and use the [position size calculator](/tools/position-size) to check your own numbers.
 
 ## Related learning
 
-- Why every trader should keep a trading journal
-- Leverage, margin and liquidation risk
+- [Why every trader should maintain a trading journal](/learn/articles/trading-journal-why-keep-one)
+- [Leverage, margin and liquidation risk](/learn/articles/leverage-margin-liquidation-risk)
+- [Drawdowns and recovery](/learn/articles/drawdowns-and-recovery)

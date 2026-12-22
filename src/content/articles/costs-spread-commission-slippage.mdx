@@ -4,7 +4,7 @@ export { meta };
 
 # Costs: spread, commission, financing and slippage
 
-A trade has to earn back its costs before it makes a profit. Many beginners judge a trade by the price move alone, and then wonder why the account is smaller than their records suggest. This article sets out the main costs and how each is calculated.
+A trade has to earn back its costs before it makes a profit. A trade judged only by its price move ignores costs, which can be a large part of the result on short holds. This article sets out the main costs and how each is calculated.
 
 ## The main costs
 
@@ -37,7 +37,7 @@ Financing: 0.50.
 Net result: 95.00 − 2.00 − 0.50 = 92.50.
 </Claim>
 
-The chart showed a rise of 1.00 per unit, which is 100.00 on 100 units. The actual net result was 92.50. The difference is the costs and the slippage. In this example the costs are small, but they never disappear. On shorter holding periods and smaller moves, they can be most of the result.
+The price rose from 100.00 to 101.00, a move of 1.00 per unit, or 100.00 on 100 units. The actual net result was 92.50. The difference is the costs and the slippage. In this example the costs are small, but they never disappear. On shorter holding periods and smaller moves, they can be most of the result.
 
 <Claim type="calculation">
 Break-even price move for a long position, ignoring financing and taking the spread and commission into account: the trade must rise above entry by the round-trip cost. With a spread of 0.10 and commissions of 2.00 on 100 units (0.02 per unit), the price must rise at least 0.12 per unit before the trade breaks even.
@@ -46,10 +46,10 @@ Break-even price move for a long position, ignoring financing and taking the spr
 ## Slippage is uncontrolled and asymmetric
 
 <Claim type="mechanic">
-Slippage depends on how much liquidity is available when your order is filled. A small order in a deep market may have none. A large order in a thin market, or a stop order during a fast move, can fill well away from the trigger. Slippage is usually adverse, because orders tend to execute when the market is moving against them.
+Slippage depends on how much liquidity is available when your order is filled. A small order in a deep market may have none. A large order in a thin market, or a stop order during a fast move, can fill well away from the trigger. Slippage can be adverse: a stop or a market order often executes while the price is moving away from the level you expected.
 </Claim>
 
-<Claim type="convention">
+<Claim type="mechanic">
 Some venues and brokers report slippage, and some allow a maximum slippage tolerance on market orders. These are features of particular platforms. They do not remove slippage.
 </Claim>
 
@@ -97,5 +97,6 @@ Costs vary by broker, instrument, account type and time. The figures here are il
 
 ## Related learning
 
-- Bid, ask, spread and order types
-- Position size and risk management
+- [Understanding bid, ask, spread and order types](/learn/articles/bid-ask-spread-order-types)
+- [Leverage, margin and liquidation risk](/learn/articles/leverage-margin-liquidation-risk)
+- [Expectancy and the trading plan](/learn/articles/expectancy-and-the-trading-plan), where costs are subtracted from each trade

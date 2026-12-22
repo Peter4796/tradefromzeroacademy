@@ -8,7 +8,7 @@ A price is not a measurement of value that the market reads off. It is the price
 
 ## Buyers, sellers and the best prices
 
-Most exchange-traded markets work as a continuous auction. Participants submit orders: a **bid** to buy at or below a stated price, and an **offer** (or ask) to sell at or above a stated price. The highest bid and the lowest offer are the **best bid** and **best ask**.
+Many exchange-traded markets use a continuous auction, in which orders are matched as they arrive. Participants submit orders: a **bid** to buy at or below a stated price, and an **offer** (or ask) to sell at or above a stated price. The highest bid and the lowest offer are the **best bid** and **best ask**.
 
 <Claim type="mechanic">
 A trade happens when someone is willing to accept the other side's price. A buyer who submits a bid at or above the best ask trades immediately. A seller who submits an offer at or below the best bid trades immediately. If the best bid is below the best ask, nobody has agreed to trade yet, and no trade occurs.
@@ -24,7 +24,7 @@ If a buyer submits an order to buy 14 units at the market, it takes the best off
 The average price paid for 14 units is (10 × 100.00 + 4 × 100.50) ÷ 14 = (1000.00 + 402.00) ÷ 14 = 1402.00 ÷ 14 = 100.14, rounded to two places. The buyer paid more than the best offer at the time of the order, because the best offer had only 10 units.
 </Claim>
 
-This is the mechanism behind price impact. A small order at a deep level has almost no effect. A large order that uses up several levels moves the price, and the move can be sudden if the book is thin. The simulator in this section lets you compare a thin book and a deep book with the same best prices.
+This is the mechanism behind price impact. A small order at a deep level has almost no effect. A large order that uses up several levels moves the price, and the move can be sudden if the book is thin. If the best offer had only 2 units instead of 10, the same buy would need more price levels, and its average price would be higher. The [order book simulator](/tools/order-book-simulator) lets you test this.
 
 <Claim type="mechanic">
 Prices move for many reasons: new information, changes in the willingness of participants to trade, forced selling, and orders that are cancelled or reduced. The order book shows only the interest that is currently visible, and some of it can disappear before it is used.
@@ -39,7 +39,7 @@ Prices move for many reasons: new information, changes in the willingness of par
 The idea is useful, but it has limits. The price reflects the interest that was present and the constraints of the people who traded: their capital, their mandates, their costs and their time. It does not show what anything is "really" worth. Two markets for the same asset can show different prices at the same moment when there are barriers to moving capital between them.
 
 <Claim type="hypothesis">
-Some traders believe that prices gravitate to round numbers, or that large orders are placed at particular levels for hidden reasons. Evidence for these ideas is limited and contested. Treat them as hypotheses to test, not as established mechanisms.
+The idea that prices gravitate to round numbers, or that large orders sit at particular levels for hidden reasons, is a hypothesis, not an established mechanism. Test it against data before relying on it.
 </Claim>
 
 ## Common misconceptions
@@ -82,9 +82,9 @@ Some traders believe that prices gravitate to round numbers, or that large order
 
 ## Risks and limitations
 
-The examples here are illustrative. Real order books are larger, faster and more complicated, and many venues do not show a full book to the public. The simulator simplifies the model on purpose. Nothing here describes how any particular market, broker or venue sets its prices.
+The examples here are illustrative. Real order books are larger and faster, and what is shown publicly can be only part of the interest in the market. The simulator simplifies the model on purpose. Nothing here describes how any particular market, broker or venue sets its prices.
 
 ## Related learning
 
-- Bid, ask, spread and order types
-- Market depth and price impact (course Module 6, microstructure)
+- [Understanding bid, ask, spread and order types](/learn/articles/bid-ask-spread-order-types)
+- [Order book simulator](/tools/order-book-simulator), for depth and price impact

@@ -24,7 +24,7 @@ If the bid is 99.90 and the ask is 100.00, the spread is 0.10. Buy 100 units at 
 The round-trip cost of a spread is spread × quantity. Here, 0.10 × 100 = 10.00. This loss occurs before any price movement, and it is paid whenever you enter and leave a position.
 </Claim>
 
-Spreads differ by instrument, time of day and market conditions. Quoted spreads can widen sharply during news releases and thin trading, which is when fills are also most likely to be worse than expected.
+Spreads differ by instrument, time of day and market conditions. Quoted spreads can widen when liquidity is thin or during news, and a fill is then more likely to differ from the quote.
 
 ## Order types
 
@@ -48,7 +48,7 @@ A **stop-limit order** becomes a limit order once the stop level is reached. It 
 
 Suppose you hold a long position at 100.00 with a sell stop at 95.00. If the price trades down to 95.00, the stop becomes a market order. The fill is then the best available price at that moment. In a fast market, or if the price gaps below 95.00 overnight, the fill could be 92.00. The loss per unit is then 8.00, not 5.00.
 
-<Claim type="convention">
+<Claim type="mechanic">
 Some brokers offer a guaranteed stop, which fills at the stated level for an additional charge, under stated conditions. Such guarantees are a product feature with terms that differ between brokers. They are not a property of stop orders in general.
 </Claim>
 
@@ -96,5 +96,5 @@ Order behaviour depends on the venue, the broker and the instrument. Check the o
 
 ## Related learning
 
-- Costs: spread, commission, financing and slippage
-- Leverage, margin and liquidation risk
+- [Costs: spread, commission, financing and slippage](/learn/articles/costs-spread-commission-slippage)
+- [Leverage, margin and liquidation risk](/learn/articles/leverage-margin-liquidation-risk)
