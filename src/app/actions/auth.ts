@@ -45,11 +45,9 @@ export async function signUpAction(_prev: FormState, formData: FormData): Promis
         return fail("Too many attempts for this address. Wait before trying again.");
     }
   }
-  if (!result.verificationEmailSent) {
-    // Same message whether the account is new or already exists, so the form does not reveal registration.
-    return succeed("If this address can be used to register, a confirmation email is on its way. Check your inbox. Email delivery may be unavailable in this environment.");
-  }
-  return succeed("Check your inbox for a confirmation link. You need to confirm your email before using the workspace.");
+  // One message for every outcome: a new account, an existing account, or a failed send. Showing a different
+  // message when the email is sent would reveal which addresses are registered.
+  return succeed("If this address can be used to register, a confirmation email is on its way. Check your inbox, and the spam folder if it does not arrive.");
 }
 
 export async function signInAction(_prev: FormState, formData: FormData): Promise<FormState> {
@@ -62,6 +60,8 @@ export async function signInAction(_prev: FormState, formData: FormData): Promis
     if (result.reason === "rate_limited") return fail("Too many sign-in attempts. Wait 15 minutes and try again.");
     return fail("Email or password is not correct.");
   }
+  // Revoke any session the visitor already held, so a token obtained before sign-in cannot survive it.
+  await destroySession(db, await readSessionToken());
   const session = await createSession(db, result.userId);
   await setSessionCookie(session.token, session.expiresAt);
   redirect(result.emailVerified ? next : "/verify-email");
@@ -119,19 +119,33 @@ export async function deleteAccountAction(_prev: FormState, formData: FormData):
   if (!user) return fail("Sign in to delete your account.");
   if (text(formData, "confirm") !== "DELETE") return fail("Type DELETE exactly to confirm.", { confirm: "Type DELETE to confirm." });
   const db = await getDb();
+  let storageFailed = false;
   let result: Awaited<ReturnType<typeof deleteUserAccount>>;
   try {
     result = await deleteUserAccount(db, {
       userId: user.userId,
       password: text(formData, "password"),
       beforeDelete: async (userId) => {
-        await purgeUserAttachments(db, getAttachmentStore(), userId);
+        try {
+          await purgeUserAttachments(db, getAttachmentStore(), userId);
+        } catch (err) {
+          storageFailed = true;
+          throw err;
+        }
       },
     });
   } catch {
-    return fail("Your screenshots could not all be removed, so your account has not been deleted. Try again in a few minutes.");
+    // Only a storage failure can leave screenshots partly removed. Any other failure removes nothing.
+    if (storageFailed) {
+      return fail("Some stored screenshots could not be removed, and some may already have been. Your account has not been deleted. Try again in a few minutes.");
+    }
+    return fail("Your account could not be deleted right now. Nothing was removed. Try again later.");
   }
-  if (!result.ok) return fail("The password is not correct, so nothing was deleted.", { password: "Password not correct." });
+  if (!result.ok) {
+    if (result.reason === "rate_limited") return fail("Too many password attempts. Wait 15 minutes, then try again.");
+    if (result.reason === "has_orders") return fail("This account has order records, so it cannot be deleted here. Contact support.");
+    return fail("The password is not correct, so nothing was deleted.", { password: "Password not correct." });
+  }
   await clearSessionCookie();
   redirect("/?deleted=1");
 }

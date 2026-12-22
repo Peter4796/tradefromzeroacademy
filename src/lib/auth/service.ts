@@ -202,14 +202,29 @@ export async function resetPassword(db: AppDatabase, token: string, newPassword:
 export async function deleteUserAccount(
   db: AppDatabase,
   input: { userId: string; password: string; beforeDelete?: (userId: string) => Promise<void> },
-): Promise<{ ok: true } | { ok: false; reason: "invalid_password" }> {
+): Promise<{ ok: true } | { ok: false; reason: "invalid_password" | "rate_limited" | "has_orders" }> {
   const [user] = await db.select().from(s.users).where(eq(s.users.id, input.userId)).limit(1);
   if (!user) return { ok: false, reason: "invalid_password" };
+  // Password guesses are limited per account, so a stolen session cannot test passwords without limit.
+  const attempt = await consumeAttempt(db, `delete:${input.userId}`, SIGN_IN_LIMIT);
+  if (!attempt.allowed) return { ok: false, reason: "rate_limited" };
   const valid = await verifyPassword(input.password, user.passwordHash);
   if (!valid) return { ok: false, reason: "invalid_password" };
-  // Runs only after the password is confirmed. If it throws, the account is left in place and nothing is deleted.
+  // Order and payment records are kept under a restrict rule, so an account that has any cannot be deleted here.
+  // Checked before any file is removed, so a refusal leaves everything in place.
+  const [order] = await db.select({ id: s.orders.id }).from(s.orders).where(eq(s.orders.userId, input.userId)).limit(1);
+  if (order) return { ok: false, reason: "has_orders" };
+  // Runs only after the password is confirmed. If it throws, the account is left in place.
   if (input.beforeDelete) await input.beforeDelete(input.userId);
-  await db.delete(s.users).where(eq(s.users.id, input.userId));
+  const email = user.email.trim().toLowerCase();
+  await db.transaction(async (tx) => {
+    // Rate-limit keys and the newsletter list hold the email address, and have no link to the account.
+    await tx.delete(s.rateLimitBuckets).where(
+      sql`${s.rateLimitBuckets.key} in (${`register:${email}`}, ${`signin:${email}`}, ${`reset:${email}`})`,
+    );
+    await tx.delete(s.newsletterSubscribers).where(sql`lower(${s.newsletterSubscribers.email}) = ${email}`);
+    await tx.delete(s.users).where(eq(s.users.id, input.userId));
+  });
   return { ok: true };
 }
 

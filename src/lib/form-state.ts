@@ -18,6 +18,8 @@ export function succeed(message: string): FormState {
 /** Only same-site relative paths. Prevents open redirects after sign-in. */
 export function safeNextPath(raw: FormDataEntryValue | null, fallback = "/dashboard"): string {
   if (typeof raw !== "string") return fallback;
-  if (!raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\")) return fallback;
+  // An allow-list of path characters. Browsers strip tabs and newlines from URLs, so a value such as "/\t/host"
+  // would become "//host" after the redirect. Rejecting everything outside the allow-list closes that route.
+  if (!/^\/(?!\/)[A-Za-z0-9\-._~/?=&%#]*$/.test(raw)) return fallback;
   return raw;
 }

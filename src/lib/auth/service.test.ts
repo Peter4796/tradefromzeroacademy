@@ -220,6 +220,30 @@ describe("password reset", () => {
 });
 
 describe("account deletion", () => {
+  it("removes email-keyed rate-limit rows and newsletter entries with the account", async () => {
+    const email = uniqueEmail();
+    await registerUser(ctx.db, { email, password: GOOD_PASSWORD });
+    await ctx.db.insert(s.newsletterSubscribers).values({ email, status: "subscribed" });
+    const [user] = await ctx.db.select().from(s.users).where(eq(s.users.email, email));
+    expect(await deleteUserAccount(ctx.db, { userId: user.id, password: GOOD_PASSWORD })).toEqual({ ok: true });
+    const left = await ctx.db.execute<{ n: number }>(
+      sql`select (select count(*) from rate_limit_buckets where key in (${`register:${email}`}, ${`signin:${email}`}, ${`reset:${email}`}))::int as n,
+                 (select count(*) from newsletter_subscribers where lower(email) = ${email})::int as n2`,
+    );
+    expect(left.rows[0]).toEqual({ n: 0, n2: 0 });
+  });
+
+  it("limits password guesses for deletion, so a stolen session cannot test passwords without limit", async () => {
+    const email = uniqueEmail();
+    await registerUser(ctx.db, { email, password: GOOD_PASSWORD });
+    const [user] = await ctx.db.select().from(s.users).where(eq(s.users.email, email));
+    for (let i = 0; i < 5; i++) {
+      expect(await deleteUserAccount(ctx.db, { userId: user.id, password: "wrong password here" })).toEqual({ ok: false, reason: "invalid_password" });
+    }
+    expect(await deleteUserAccount(ctx.db, { userId: user.id, password: GOOD_PASSWORD })).toEqual({ ok: false, reason: "rate_limited" });
+    expect(await ctx.db.select().from(s.users).where(eq(s.users.id, user.id))).toHaveLength(1);
+  });
+
   it("refuses deletion with the wrong password and keeps the account", async () => {
     const email = uniqueEmail();
     await registerUser(ctx.db, { email, password: GOOD_PASSWORD });
