@@ -2,12 +2,13 @@ import { meta } from "@/content/articles/meta/losing-streaks-under-a-fair-coin-m
 
 export { meta };
 
-# Losing streaks: how common they are under a fair-coin model
 
 A string of losing trades is one of the most stressful experiences in trading, and one of the most misread. This article asks a precise question: if a method had no edge at all, how often would long losing runs appear? The answer comes from a fair-coin model, in which each trade is a loss with probability one half. The model is simple, and it is explicitly a model.
 
 <Claim type="definition">
+
 A **losing streak of length k** is a run of at least k consecutive losing trades. Under the fair-coin model each trade is independent and loses with probability 0.5, the same as a coin landing on a specified face.
+
 </Claim>
 
 ## Exact probabilities
@@ -15,6 +16,7 @@ A **losing streak of length k** is a run of at least k consecutive losing trades
 The probabilities below were calculated exactly by tracking the length of the current run through each trade. They are not simulations.
 
 <Claim type="calculation">
+
 Probability of at least one losing streak of length k within n trades:
 
 | Streak length k | In 20 trades | In 100 trades |
@@ -25,6 +27,7 @@ Probability of at least one losing streak of length k within n trades:
 | 10 | 0.6% | 4.4% |
 
 Reading the table: with no edge, a run of five losses appears in a 20-trade sample about one time in four, and in a 100-trade sample about four times in five.
+
 </Claim>
 
 The 20-trade figure for k = 5 is exactly 25.0%, which is worth noticing. A sample of twenty trades with no edge produces a five-loss run a quarter of the time.
@@ -32,7 +35,9 @@ The 20-trade figure for k = 5 is exactly 25.0%, which is worth noticing. A sampl
 ## What a streak costs at a fixed risk
 
 <Claim type="calculation">
+
 Suppose each trade risks 1% of the current balance and every trade in a run of ten loses. The balance after ten losses is 0.99¹⁰ = 0.9044 of the starting balance, a loss of about 9.6%. A run of ten losses at 2% per trade gives 0.98¹⁰ = 0.8170, a loss of about 18.3%. The same streak costs roughly twice as much at twice the risk.
+
 </Claim>
 
 The [losing streak simulator](/tools/losing-streak-simulator) lets you change the length and the number of trades under the same model.
@@ -44,7 +49,9 @@ The [losing streak simulator](/tools/losing-streak-simulator) lets you change th
 - **It is not a prediction.** The probability of a streak in the next trades is the same under the model whether the last trades won or lost, because the model assumes independence.
 
 <Claim type="theory">
+
 Stopping a method after a losing run is a common response to a loss. The table shows that such a run can occur with no change in the method's edge. Whether to change a method should be decided by a rule written in advance and tested on a sample, not by the most recent run.
+
 </Claim>
 
 ## Exercises

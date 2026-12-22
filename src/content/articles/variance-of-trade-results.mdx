@@ -2,12 +2,13 @@ import { meta } from "@/content/articles/meta/variance-of-trade-results";
 
 export { meta };
 
-# The variance of trade results: why the same average can mean very different risk
 
 Expectancy is an average, and an average hides the spread around it. Two plans can have the same expectancy and produce very different outcomes on the way to that average. This article measures that spread with the variance and the standard deviation, and shows how it governs the uncertainty of any sample average. All figures are hypothetical.
 
 <Claim type="definition">
+
 For a set of possible results x with probabilities p, the **mean** is the sum of p × x. The **variance** is the average squared distance from the mean, sum of p × (x − mean)², which can also be written as E[x²] − mean². The **standard deviation** is the square root of the variance, in the same units as the results.
+
 </Claim>
 
 ## Two plans with the same mean
@@ -18,11 +19,13 @@ Measure results in R. Consider two hypothetical plans, both with an expectancy o
 - **Plan Y:** earns +0.6R with probability 0.5, and −0.2R with probability 0.5.
 
 <Claim type="calculation">
+
 **Plan X.** Mean = 0.4 × 2 + 0.6 × (−1) = 0.8 − 0.6 = **0.2R**. E[x²] = 0.4 × 4 + 0.6 × 1 = 2.2. Variance = 2.2 − 0.2² = 2.16. Standard deviation = √2.16 = **1.47R**.
 
 **Plan Y.** Mean = 0.5 × 0.6 + 0.5 × (−0.2) = 0.3 − 0.1 = **0.2R**. E[x²] = 0.5 × 0.36 + 0.5 × 0.04 = 0.20. Variance = 0.20 − 0.2² = 0.16. Standard deviation = √0.16 = **0.40R**.
 
 Both plans have the same expectancy. Plan X's results are spread more widely, with a standard deviation about 3.7 times that of Plan Y.
+
 </Claim>
 
 ## What the spread means for the average
@@ -30,12 +33,14 @@ Both plans have the same expectancy. Plan X's results are spread more widely, wi
 A sample average of n trades has a standard error equal to the standard deviation divided by √n. The wider the spread of results, the wider the range of plausible sample averages, and the more trades are needed to tell the averages apart.
 
 <Claim type="calculation">
+
 Over 100 trades:
 
 - Plan X: standard error = 1.47 ÷ √100 = 0.147R. The approximate 95% range for the average is 0.2 ± 0.29R, which runs from about −0.09R to 0.49R.
 - Plan Y: standard error = 0.40 ÷ √100 = 0.04R. The range is 0.2 ± 0.08R, from about 0.12R to 0.28R.
 
 With the same true expectancy, the sample from Plan X is far less informative about it. A short record of Plan X could show a loss even when its expectancy is positive.
+
 </Claim>
 
 ## Why this matters for risk
@@ -45,7 +50,9 @@ With the same true expectancy, the sample from Plan X is far less informative ab
 - **Measure the spread from your records.** The standard deviation of your results is an estimate, and it needs enough trades to be reliable.
 
 <Claim type="theory">
+
 Ranking plans by expectancy alone ignores the spread of results. The arithmetic here shows that two plans with equal expectancy can differ greatly in uncertainty and in drawdown, so a ranking by expectancy alone can misstate the risk.
+
 </Claim>
 
 ## Exercises

@@ -2,12 +2,13 @@ import { meta } from "@/content/articles/meta/options-payoff-at-expiry";
 
 export { meta };
 
-# Options and their payoff at expiry: what a call and a put are worth
 
 An option gives its holder the right, but not the obligation, to buy or sell an asset at a stated price on or before a date. That asymmetry is what makes options different from forwards and futures. This article derives the payoff of the two basic options at expiry, using hypothetical numbers, and shows how the premium paid for the right enters the result.
 
 <Claim type="definition">
+
 A **call option** gives the holder the right to buy the asset at the **strike price** K. A **put option** gives the right to sell at K. The **premium** is the price paid for the option. **Expiry** is the date after which the right no longer exists. The holder pays the premium and chooses whether to exercise.
+
 </Claim>
 
 ## The payoff of a long call at expiry
@@ -15,6 +16,7 @@ A **call option** gives the holder the right to buy the asset at the **strike pr
 Let S be the asset's price at expiry. A holder of a call will exercise only if S is above K, because buying at K is then cheaper than the market. If S is at or below K, the holder lets the option expire. The payoff before premium is therefore max(S − K, 0).
 
 <Claim type="calculation">
+
 Hypothetical call with strike 100 and premium 3, held to expiry:
 
 | Price at expiry | Payoff before premium | Profit after premium |
@@ -26,6 +28,7 @@ Hypothetical call with strike 100 and premium 3, held to expiry:
 | 110 | 10 | +7 |
 
 The break-even price is K + premium = 100 + 3 = **103**. Below 103 the holder loses money at expiry, and the most that can be lost is the premium.
+
 </Claim>
 
 ## The payoff of a long put at expiry
@@ -33,6 +36,7 @@ The break-even price is K + premium = 100 + 3 = **103**. Below 103 the holder lo
 A holder of a put profits when the price falls below the strike. The payoff before premium is max(K − S, 0), and the break-even price is K − premium.
 
 <Claim type="calculation">
+
 Hypothetical put with strike 100 and premium 2:
 
 - At expiry price 90: payoff 10, profit 10 − 2 = **+8**
@@ -40,6 +44,7 @@ Hypothetical put with strike 100 and premium 2:
 - At expiry price 100 or above: payoff 0, profit **−2**
 
 The break-even price is 100 − 2 = **98**. The loss from a long put is limited to the premium.
+
 </Claim>
 
 ## The asymmetry
@@ -47,7 +52,9 @@ The break-even price is 100 − 2 = **98**. The loss from a long put is limited 
 For the buyer of an option, the loss is limited to the premium and the gain is limited only by the asset's price (for a call) or by the asset falling to zero (for a put). The seller receives the premium and takes the opposite payoff, so the seller's maximum gain is the premium, and the seller's loss can be large. The two sides are a zero-sum exchange before costs, since each payoff is matched by the other side's loss.
 
 <Claim type="mechanic">
+
 A long option position has a payoff that is zero or better, before premium, at expiry. Its premium is paid in advance. A short option position has the reverse payoff, so the premium received is paid back as a payoff whenever the option is exercised against the seller.
+
 </Claim>
 
 ## What this article does not cover

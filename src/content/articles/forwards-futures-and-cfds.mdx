@@ -2,12 +2,13 @@ import { meta } from "@/content/articles/meta/forwards-futures-and-cfds";
 
 export { meta };
 
-# Forwards, futures and CFDs: contracts that give exposure to a price
 
 Many traders never own the thing they trade. They hold a **contract** whose value moves with a price. Three common contracts are the forward, the futures contract and the contract for difference (CFD). Each gives exposure to a price, but they differ in how they are agreed, how they settle and how their risks are managed. All figures in this article are hypothetical.
 
 <Claim type="definition">
+
 A **forward** is a private agreement between two parties to exchange an asset at a set price on a set future date. A **futures contract** is a standardised forward traded on an exchange, with a clearing house between the parties. A **contract for difference (CFD)** is an agreement to exchange the change in a price between opening and closing the contract, with no delivery of the underlying asset.
+
 </Claim>
 
 ## Forwards
@@ -15,7 +16,9 @@ A **forward** is a private agreement between two parties to exchange an asset at
 A forward is agreed privately, so its terms can be tailored. Settlement usually happens at the end, when the agreed price is compared with the market price. Because the contract is private, each party depends on the other to pay, and the arrangement has counterparty risk.
 
 <Claim type="calculation">
+
 Hypothetical forward: two parties agree to buy 1,000 units at 50.00 in three months. If the market price at expiry is 53.00, the buyer gains (53.00 − 50.00) × 1,000 = 3,000 and the seller loses the same amount. Before expiry, the value of the contract changes with the market price and the time remaining.
+
 </Claim>
 
 ## Futures
@@ -23,11 +26,13 @@ Hypothetical forward: two parties agree to buy 1,000 units at 50.00 in three mon
 A futures contract has standard terms: the underlying asset, the contract size, the delivery months and the tick size are fixed by the exchange. The clearing house sits between buyer and seller, so each party's exposure is to the clearing house rather than to the other trader. Many exchange-traded futures are **marked to market** each day, which means gains and losses are settled in cash daily rather than only at the end.
 
 <Claim type="calculation">
+
 Hypothetical futures contract with a multiplier of 50 per point. A long position of 2 contracts is bought at 4,000 and sold at 4,012.
 
 - Gross profit: (4,012 − 4,000) × 50 × 2 = 12 × 100 = **1,200**
 
 A short position of the same size, bought back at 4,012, loses 1,200 before costs. Under daily settlement, the 1,200 would be paid in parts over the days the position was open, and the net total is the same.
+
 </Claim>
 
 A futures position can be closed before delivery, in which case its profit or loss is the difference between the entry and exit prices, times the multiplier.
@@ -37,12 +42,14 @@ A futures position can be closed before delivery, in which case its profit or lo
 A CFD is a contract with a broker or counterparty. The contract pays the difference between the opening and closing prices, times the number of units. Holding a CFD usually involves financing, and a position can be opened with margin. The availability of CFDs and the rules that apply to them vary by jurisdiction, so check the rules that apply to you.
 
 <Claim type="calculation">
+
 Hypothetical CFD: buy 100 units at 50.00 and close at 52.00.
 
 - Gross profit: (52.00 − 50.00) × 100 = **200.00**
 - Financing for the holding period is charged separately and reduces the result.
 
 The CFD exposure matches a cash position in the same asset in this simple example, but the contract is between the trader and the counterparty, not the asset's market.
+
 </Claim>
 
 ## Comparing the three
@@ -56,7 +63,9 @@ The CFD exposure matches a cash position in the same asset in this simple exampl
 | Counterparty exposure | To the other party | To the clearing house | To the provider |
 
 <Claim type="mechanic">
+
 In each case, the profit or loss equals the price change multiplied by the size of the contract, minus costs. The differences lie in who bears the counterparty risk, how the contract is margined, and what costs are attached to holding it.
+
 </Claim>
 
 ## Exercises

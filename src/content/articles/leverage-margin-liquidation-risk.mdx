@@ -2,22 +2,27 @@ import { meta } from "@/content/articles/meta/leverage-margin-liquidation-risk";
 
 export { meta };
 
-# Understanding leverage, margin and liquidation risk
 
 **Leverage** means controlling a position larger than the money you put up. **Margin** is the money the broker requires you to deposit to open and keep that position. The difference is what makes leverage useful and dangerous: the same small deposit can carry large gains and large losses.
 
 ## The definitions
 
 <Claim type="definition">
+
 **Notional value** = quantity × price. It is the size of the position you control.
+
 </Claim>
 
 <Claim type="definition">
+
 **Equity** = account balance + open profit or loss. It is what the account is worth if every position were closed now.
+
 </Claim>
 
 <Claim type="definition">
+
 **Initial margin** is the deposit required to open a position. **Maintenance margin** is the minimum that must be kept while the position is open. Both are usually stated as a percentage of notional value. Brokers set their own percentages, which can change with volatility and market conditions.
+
 </Claim>
 
 <LeverageBars equity="1000" notional="10000" />
@@ -27,11 +32,15 @@ Here, 1,000 of equity controls 10,000 of notional value. The leverage is 10:1. I
 ## Leverage multiplies both directions
 
 <Claim type="calculation">
+
 Take 100 units bought at 100.00, with 1,000 of equity. The notional value is 10,000. If the price rises 5% to 105.00, the open profit is 100 × 5.00 = 500.00, and equity becomes 1,500.00. That is a 50% return on the 1,000 of equity, from a 5% move in price.
+
 </Claim>
 
 <Claim type="calculation">
+
 If the price falls 5% to 95.00, the open loss is 100 × 5.00 = 500.00, and equity becomes 500.00. That is a 50% loss of equity from the same 5% move.
+
 </Claim>
 
 Leverage does not change the price move. It changes how large the move is relative to your equity.
@@ -43,7 +52,9 @@ Equity after a move is equity before the move plus the open profit or loss. In t
 Suppose the maintenance margin is 5% of notional value. At price P, the notional is 100P and the maintenance requirement is 0.05 × 100P = 5P.
 
 <Claim type="calculation">
+
 The position is at risk of liquidation when equity falls below the maintenance requirement: 100P − 9,000 is less than 5P, so 95P is less than 9,000, so P is less than 94.74. A fall of about 5.3% from 100.00 is enough, and the figure depends on the broker's rules, the exact margin percentages, fees and the timing of the close-out.
+
 </Claim>
 
 This is a worked illustration with stated assumptions. It is not a rule that applies to every broker. Read your broker's margin and close-out policy before trading leveraged products.
@@ -51,11 +62,15 @@ This is a worked illustration with stated assumptions. It is not a rule that app
 ## What a close-out can cost
 
 <Claim type="mechanic">
+
 When equity falls to the required level, the broker can close positions to restore it. The close-out is a market order, so it fills at the prevailing price, which can be worse than the level where the close-out was triggered, particularly in fast markets or around gaps.
+
 </Claim>
 
 <Claim type="convention">
+
 In some jurisdictions, such as the European Union under ESMA rules for retail contracts for difference, brokers are required to limit leverage and to protect retail clients from losses beyond their balance. Other jurisdictions and products differ. Whether you have negative balance protection depends on where you are and on your broker. Check before you trade.
+
 </Claim>
 
 ## Common misconceptions

@@ -2,12 +2,13 @@ import { meta } from "@/content/articles/meta/guaranteed-returns-arithmetic";
 
 export { meta };
 
-# Guaranteed returns: what the arithmetic says about promises of certain profit
 
 Some offers promise fixed, high returns with no risk of loss. Many of them are fraudulent, and the arithmetic of the promise often shows the problem before any investigation. This article uses two simple calculations to test such a claim. It does not name any product, and the examples are hypothetical.
 
 <Claim type="definition">
+
 A **guaranteed return** is a promise that a stated amount will be paid regardless of market outcomes. The **risk-free rate** is the rate of return on an asset whose payment is assumed certain. Both terms are used here as defined; a promise of certainty is not the same as certainty.
+
 </Claim>
 
 ## Step one: convert the promise to an annual figure
@@ -15,17 +16,21 @@ A **guaranteed return** is a promise that a stated amount will be paid regardles
 A monthly promise compounds. A promise of 10% a month, repeated for 12 months, is a growth factor of 1.10¹².
 
 <Claim type="calculation">
+
 - 1.10¹² = 3.1384, so 10% a month is **213.8% a year**.
 - 2% a month is 1.02¹² = 1.2682, so about **26.8% a year**.
 - 0.5% a month is 1.005¹² = 1.0617, so about **6.2% a year**.
 
 A promise that looks modest per month can be large per year, and a figure presented as "per month" should always be converted before it is judged.
+
 </Claim>
 
 ## Step two: compare with a risk-free rate
 
 <Claim type="theory">
+
 Under a no-arbitrage assumption, two claims on the same certain payment must have the same price. If a risk-free asset pays 4% a year, an investment that pays 10% a year with certainty would be worth more than the risk-free asset at every date. That difference could be captured by buying the guaranteed investment and funding it by borrowing at the risk-free rate, which the no-arbitrage assumption rules out in a functioning market.
+
 </Claim>
 
 The argument depends on its assumptions: a true risk-free benchmark, no restrictions on borrowing, and no transaction costs that absorb the gain. In practice, an offer can also fail to pay, and its promise can be false. The arithmetic shows only that a certain high return is inconsistent with the rest of the market under those assumptions.
@@ -38,7 +43,9 @@ The argument depends on its assumptions: a true risk-free benchmark, no restrict
 - **Is the return described as certain?** A return that is described as guaranteed while the rest of the market is risky should be tested against the arithmetic above.
 
 <Claim type="calculation">
+
 A promise of 10% a month is a liability that grows by 10% each month. Unless the promiser earns the same return from genuine investments, the gap between the liability and the assets must be covered by new deposits. The calculation shows why such a scheme depends on continuing new money.
+
 </Claim>
 
 ## Exercises

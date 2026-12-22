@@ -2,12 +2,13 @@ import { meta } from "@/content/articles/meta/from-idea-to-testable-rule";
 
 export { meta };
 
-# From an idea to a testable rule: writing a trading hypothesis you can falsify
 
 Many trading ideas are stated as observations: "the market is strong when it breaks out," or "the price tends to return after a sharp move." Such statements sound clear, but they cannot be tested as they stand, because nearly any outcome can be described as consistent with them. This article shows how to turn an informal idea into a rule that could be shown wrong, and how to set the test before running it. The example is hypothetical.
 
 <Claim type="definition">
+
 A **testable hypothesis** is a statement that specifies its inputs, its conditions and its outcome measure precisely enough that a set of observations could contradict it. A statement that no outcome could contradict is not testable, however useful it feels.
+
 </Claim>
 
 ## Step one: state the idea in observable terms
@@ -19,7 +20,9 @@ Start with the informal idea: "a sharp rise in price is often followed by a pull
 - **Often:** a stated proportion, measured against a stated baseline.
 
 <Claim type="theory">
+
 The idea has become a hypothesis only when each term can be measured. The statement "often" is not testable until it is replaced by a number and a comparison, such as "the proportion of pullbacks after sharp rises is higher than the proportion after ordinary moves."
+
 </Claim>
 
 ## Step two: define the rule and the measure
@@ -31,7 +34,9 @@ A rule has an entry condition, an exit condition and a measure of its outcome. I
 - **Measure:** the result in R, where 1R is the planned loss, before and after costs.
 
 <Claim type="calculation">
+
 Suppose the rule is tested on 200 signals and produces a mean result of −0.05R per signal before costs, with a standard deviation of 1.0R. The standard error of the mean is 1.0 ÷ √200 = 0.071R. The 95% range is roughly −0.05 ± 0.14R, which includes zero. The test does not show that the rule has any edge in either direction.
+
 </Claim>
 
 ## Step three: define the success criterion before the test
@@ -45,7 +50,9 @@ This reduces the problem described in [multiple testing and overfitting](/learn/
 A test that is not recorded cannot be reviewed. Record every rule tested, the data used, the sample size and the result, including the failures. A record of failures shows how many attempts were made, which is necessary to interpret a single success.
 
 <Claim type="mechanic">
+
 A rule that was adjusted after seeing its results is a different rule from the one tested. The adjustment should be recorded as a new hypothesis, tested on new data, rather than presented as a refinement of the original.
+
 </Claim>
 
 ## What a passed test does and does not show

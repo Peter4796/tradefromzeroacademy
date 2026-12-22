@@ -2,14 +2,15 @@ import { meta } from "@/content/articles/meta/risk-of-ruin-model";
 
 export { meta };
 
-# Risk of ruin: a gambler's ruin model for trading capital
 
 **Risk of ruin** is the probability that an account falls to zero. Its size depends on three things: how often the trades win, how much each trade risks, and how much capital is available. A classic probability model, gambler's ruin, makes these links exact. Its assumptions are strict, and the model is useful only for understanding how the parts interact. All figures are hypothetical.
 
 ## The model
 
 <Claim type="definition">
+
 Assume that each trade risks exactly one **unit**, and that the account holds N units. A trade wins one unit with probability p, or loses one unit with probability 1 − p. Trades are independent, and the probability p is the same every time. Ruin is the event that the account reaches zero units, and the horizon is unlimited.
+
 </Claim>
 
 In this model N is the capital divided by the risk per trade. If each trade risks 10% of capital, then N = 10. If each trade risks 1%, then N = 100. The unit is the size of the planned loss.
@@ -17,12 +18,14 @@ In this model N is the capital divided by the risk per trade. If each trade risk
 ## The ruin formula
 
 <Claim type="calculation">
+
 Let q = 1 − p.
 
 - If p ≤ 0.5 (no positive edge), ruin is certain: the probability is 1, whatever N is.
 - If p > 0.5, the probability of ruin is **(q ÷ p)^N**.
 
 The formula shows that ruin falls quickly as N grows, and that it depends heavily on p.
+
 </Claim>
 
 ## Worked examples
@@ -40,7 +43,9 @@ Calculation for N = 10: q ÷ p = 0.45 ÷ 0.55 = 0.8182, and 0.8182¹⁰ = 0.1344
 Now hold the risk at 10% and change the edge. With p = 0.52 and N = 10, the ratio is 0.48 ÷ 0.52 = 0.9231, and 0.9231¹⁰ = 0.4490, so about 45%. A small change in the win probability changes the answer a great deal.
 
 <Claim type="theory">
+
 The table shows that the same edge can carry very different ruin risks depending on how much is risked per trade. Reducing the risk per trade is one way to lower ruin risk within this model. The model does not say what risk per trade is appropriate for any person or plan.
+
 </Claim>
 
 ## Why the model needs care
@@ -51,7 +56,9 @@ The table shows that the same edge can carry very different ruin risks depending
 - **The horizon is unlimited.** A trader with a fixed time horizon may not reach ruin even when the formula gives a high probability, and may never reach it at all.
 
 <Claim type="hypothesis">
+
 Whether a particular trading plan has a positive edge is an open question for that plan. The model can say what follows if the edge is p. It cannot say whether p is above 0.5 for any method.
+
 </Claim>
 
 ## Exercises

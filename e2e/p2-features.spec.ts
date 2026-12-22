@@ -26,7 +26,7 @@ test.describe("published articles and review routes", () => {
     test(`/learn/articles/${slug} is public and states its review`, async ({ request }) => {
       const res = await request.get(`/learn/articles/${slug}`);
       expect(res.status()).toBe(200);
-      expect(await res.text()).toContain("Reviewed by:");
+      expect(await res.text()).toContain("Verification:");
     });
   }
 

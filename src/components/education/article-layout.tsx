@@ -52,7 +52,7 @@ export function ArticleLayout({
           <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm text-slate-500">
             <div><dt className="inline">Published: </dt><dd className="inline">{article.publishedAt ?? "not yet published"}</dd></div>
             <div><dt className="inline">Last revised: </dt><dd className="inline">{article.revisedAt ?? "not revised"}</dd></div>
-            <div><dt className="inline">Reviewed by: </dt><dd className="inline">{article.reviewedBy ?? "not yet reviewed"}</dd></div>
+            <div><dt className="inline">Verification: </dt><dd className="inline">{article.reviewedBy ?? "not yet verified"}</dd></div>
           </dl>
           {pathway && (
             <p className="mt-4 text-sm">
@@ -86,9 +86,13 @@ export function ArticleLayout({
           <article className="prose-editorial lg:col-span-9">
             <Content />
 
-            <h2 id="sources">Sources</h2>
-            <p>Each source is listed with what it supports. Where an address or edition is not yet confirmed, this is stated.</p>
-            <ol className="not-prose mt-4 space-y-4 text-sm">
+            <h2 id="sources">{article.sources.length > 0 ? "Sources" : "Basis"}</h2>
+            {article.sources.length > 0 ? (
+              <p>Each source is listed with what it supports. Where an address or edition is not yet confirmed, this is stated.</p>
+            ) : (
+              <p>This article cites no external source. Its claims are definitions, arithmetic and stated models with hypothetical numbers, and each assumption is written out in the text. It makes no claim about market data or research findings.</p>
+            )}
+            {article.sources.length > 0 && <ol className="not-prose mt-4 space-y-4 text-sm">
               {article.sources.map((s) => (
                 <li key={s.title} className="rounded-md border border-ivory-300 bg-ivory-50 p-4">
                   <p className="font-medium text-navy-950">{s.title}</p>
@@ -101,7 +105,7 @@ export function ArticleLayout({
                   )}
                 </li>
               ))}
-            </ol>
+            </ol>}
 
             {related.length > 0 && (
               <>

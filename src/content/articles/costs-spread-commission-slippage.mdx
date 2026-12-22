@@ -2,26 +2,33 @@ import { meta } from "@/content/articles/meta/costs-spread-commission-slippage";
 
 export { meta };
 
-# Costs: spread, commission, financing and slippage
 
 A trade has to earn back its costs before it makes a profit. A trade judged only by its price move ignores costs, which can be a large part of the result on short holds. This article sets out the main costs and how each is calculated.
 
 ## The main costs
 
 <Claim type="definition">
+
 **Spread** is the difference between the bid and the ask. You pay half of it on entry and half on exit, measured from the mid-price.
+
 </Claim>
 
 <Claim type="definition">
+
 **Commission** is a fee charged per trade, often per unit or per contract, or as a percentage of value. Some brokers include the cost in the spread and charge none separately. Check which applies.
+
 </Claim>
 
 <Claim type="definition">
+
 **Financing** (also called swap or rollover) is a charge or credit for holding a leveraged position overnight, based on the interest differential or the funding rate. It can be positive or negative and depends on the direction of the position.
+
 </Claim>
 
 <Claim type="definition">
+
 **Slippage** is the difference between the price you expected and the price you received. It is not a fee. It arises from market conditions, order size and timing.
+
 </Claim>
 
 ## A worked example
@@ -29,28 +36,36 @@ A trade has to earn back its costs before it makes a profit. A trade judged only
 Take a long position of 100 units. The quoted bid is 99.90 and the ask is 100.00. The commission is 1.00 per side. The position is held overnight at a financing charge of 0.50. The price rises to 101.00, and the exit fills at 100.95 because of slippage.
 
 <Claim type="calculation">
+
 Entry cost: 100 × 100.00 = 10,000.00 at the ask.
 Exit proceeds: 100 × 100.95 = 10,095.00, the price actually received after slippage. Illustrative.
 Gross result before costs: 10,095.00 − 10,000.00 = 95.00.
 Commissions: 1.00 + 1.00 = 2.00.
 Financing: 0.50.
 Net result: 95.00 − 2.00 − 0.50 = 92.50.
+
 </Claim>
 
 The price rose from 100.00 to 101.00, a move of 1.00 per unit, or 100.00 on 100 units. The actual net result was 92.50. The difference is the costs and the slippage. In this example the costs are small, but they never disappear. On shorter holding periods and smaller moves, they can be most of the result.
 
 <Claim type="calculation">
+
 Break-even price move for a long position, ignoring financing and taking the spread and commission into account: the trade must rise above entry by the round-trip cost. With a spread of 0.10 and commissions of 2.00 on 100 units (0.02 per unit), the price must rise at least 0.12 per unit before the trade breaks even.
+
 </Claim>
 
 ## Slippage is uncontrolled and asymmetric
 
 <Claim type="mechanic">
+
 Slippage depends on how much liquidity is available when your order is filled. A small order in a deep market may have none. A large order in a thin market, or a stop order during a fast move, can fill well away from the trigger. Slippage can be adverse: a stop or a market order often executes while the price is moving away from the level you expected.
+
 </Claim>
 
 <Claim type="mechanic">
+
 Some venues and brokers report slippage, and some allow a maximum slippage tolerance on market orders. These are features of particular platforms. They do not remove slippage.
+
 </Claim>
 
 ## Why costs decide many results

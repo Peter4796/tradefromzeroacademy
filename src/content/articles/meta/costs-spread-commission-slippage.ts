@@ -20,5 +20,5 @@ export const meta: ArticleMeta = {
   revisedAt: null,
   revisions: [{ date: "2026-12-22", note: "First publication. Derivation article: arithmetic and definitions re-checked independently; sourced claims removed; no external sources." }],
   sources: [],
-  reviewedBy: "Calculations independently re-computed; no external sources",
+  reviewedBy: "Figures and arithmetic re-computed independently. No external source is cited. Not reviewed by a named editor.",
 };

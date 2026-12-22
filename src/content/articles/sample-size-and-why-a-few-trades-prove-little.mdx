@@ -2,12 +2,13 @@ import { meta } from "@/content/articles/meta/sample-size-and-why-a-few-trades-p
 
 export { meta };
 
-# Why a few trades prove little: sample size and luck
 
 A trader who wins 12 of their first 20 trades may feel that the method works. Before drawing that conclusion, ask how often a method with no edge at all would produce the same result. This article uses a simple, explicit model to answer that question. The model is a teaching tool, not a claim about how real markets behave.
 
 <Claim type="definition">
+
 The **win rate** is the number of winning trades divided by the total number of trades. With 12 wins out of 20 trades, the observed win rate is 60%. A **sample** is the set of trades you observe. The win rate measured in a sample is an estimate, and the estimate varies from sample to sample.
+
 </Claim>
 
 ## A model with no edge
@@ -15,12 +16,14 @@ The **win rate** is the number of winning trades divided by the total number of 
 To test whether a result could be luck, assume a model in which each trade wins with the same probability p, independently of the others. The **fair-coin model** sets p = 0.5. Under this model, the method has no edge: each trade is as likely to win as to lose.
 
 <Claim type="calculation">
+
 Under the fair-coin model, the number of wins in 20 trades follows a binomial distribution. The probability of at least 12 wins is the sum of the probabilities of 12, 13, … 20 wins, divided by 2²⁰.
 
 - Probability of at least 12 wins in 20 trades: **25.2%**
 - Probability of at least 60 wins in 100 trades: **2.8%**
 
 A method with no edge produces a win rate of 60% or better over 20 trades about one time in four. Over 100 trades, the same result occurs about one time in thirty-five. The longer sample is far less likely to be a fluke.
+
 </Claim>
 
 The first figure is the important one. Twenty trades is a very small sample. A good-looking record over a small sample is common even when there is nothing to find.
@@ -30,6 +33,7 @@ The first figure is the important one. Twenty trades is a very small sample. A g
 The standard error of a measured win rate shows how much it can move by chance. For a true win rate p and n trades, it is √(p(1 − p) ÷ n).
 
 <Claim type="calculation">
+
 At p = 0.5, the standard error is:
 
 | Trades (n) | Standard error | Approximate 95% range around 50% |
@@ -39,17 +43,20 @@ At p = 0.5, the standard error is:
 | 400 | 2.5 points | roughly 45% to 55% |
 
 The 95% range is about ±1.96 standard errors. It is an approximation: for small samples, the normal curve used here is rough, so the true range may differ somewhat.
+
 </Claim>
 
 Read the table as a warning. With 20 trades, a result anywhere from about 28% to 72% is compatible with a true rate of 50%. A 60% record over 20 trades cannot distinguish a method with an edge from one without.
 
 <Claim type="calculation">
+
 **Worked example (hypothetical).** A method wins 12 of 20 trades, a win rate of 60%.
 
 - Standard error: √(0.60 × 0.40 ÷ 20) = √0.012 = 10.95 points
 - Approximate 95% range: 60% ± 1.96 × 10.95 points = roughly 38.5% to 81.5%
 
 The range includes 50%, the fair-coin value. The sample does not show that the method beats a coin.
+
 </Claim>
 
 ## What a sample can and cannot show
@@ -59,7 +66,9 @@ The range includes 50%, the fair-coin value. The sample does not show that the m
 - **Outcomes depend on sequence and conditions.** Even a large sample only describes the conditions in which it was collected. Changes in the market can change the result.
 
 <Claim type="theory">
+
 Judging a method after a handful of trades, and then changing it, means the next sample is also small and can look better or worse by chance. One way to reduce this problem is to define the rules and the sample size before testing, and to judge the method only after the full sample has been recorded. This reduces one source of error; it does not guarantee that a method works.
+
 </Claim>
 
 ## Exercises

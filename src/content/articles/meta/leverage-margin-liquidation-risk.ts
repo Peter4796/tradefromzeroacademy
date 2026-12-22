@@ -34,5 +34,5 @@ export const meta: ArticleMeta = {
       verification: "Read in full on the release page (dated 1 June 2018). The limits were a temporary measure. Renewals followed in 2018 and 2019 (ESMA renewal press releases). Before publication, check the current ESMA position, because the regime may have changed; state the date of the figures in the article.",
     },
   ],
-  reviewedBy: "Editorial fact-check of sources and calculations",
+  reviewedBy: "External source checked against its official page. Figures re-computed. Not reviewed by a named editor.",
 };

@@ -2,12 +2,13 @@ import { meta } from "@/content/articles/meta/multiple-testing-and-overfitting";
 
 export { meta };
 
-# Multiple testing and overfitting: why the best backtest is often luck
 
 A common way to develop a strategy is to try many versions and keep the best one. The trouble is that the best version of many is selected partly for luck. This article quantifies that effect with a simple calculation, and shows why a result measured on the same data used to choose it is not a fair test. All figures are hypothetical.
 
 <Claim type="definition">
+
 A **false positive** is a result that looks significant when the true effect is zero. The **significance level** α is the probability of a false positive for one test. A common choice is α = 0.05, which means a 5% chance of a false positive when there is no effect.
+
 </Claim>
 
 ## The chance of at least one false positive
@@ -17,6 +18,7 @@ Suppose N independent tests are run, each at α = 0.05, and no version has a rea
 **P(at least one false positive) = 1 − 0.95^N**
 
 <Claim type="calculation">
+
 | Number of tests N | Chance of at least one false positive |
 |---|---|
 | 1 | 5.0% |
@@ -26,6 +28,7 @@ Suppose N independent tests are run, each at α = 0.05, and no version has a rea
 | 100 | 99.4% |
 
 With 20 variants and no real edge in any of them, the chance that at least one passes the 5% test is about 64%. Testing more variants makes a false pass nearly certain.
+
 </Claim>
 
 ## Overfitting
@@ -33,7 +36,9 @@ With 20 variants and no real edge in any of them, the chance that at least one p
 Overfitting is the process of adjusting a strategy until it describes the data it was built on, including the noise in that data. An overfitted version looks strong in the sample used to build it, and weak on new data. Testing many versions on one sample is one way to overfit, even when each version is simple.
 
 <Claim type="mechanic">
+
 The best of several versions on the same sample is selected for its sample result. Part of that result is noise that will not recur, so the selected version's sample result overstates its future result. The more versions are tried, the larger this selection effect tends to be.
+
 </Claim>
 
 ## A simple correction
@@ -41,7 +46,9 @@ The best of several versions on the same sample is selected for its sample resul
 The **Bonferroni correction** divides the significance level by the number of tests, so each test is judged at α ÷ N. For 20 tests at a 5% level, each test must reach 0.05 ÷ 20 = 0.0025.
 
 <Claim type="calculation">
+
 With the correction, the probability of at least one false positive across the 20 tests is at most 20 × 0.0025 = 0.05, or 5%. This bound holds whatever the tests' results, but it is conservative. It requires a stronger result for each variant, which makes real effects harder to detect.
+
 </Claim>
 
 The correction assumes the tests are valid and that the stated significance level is correct for each test. It does not fix biased data, poorly specified tests or results that were selected in other ways.
@@ -49,7 +56,9 @@ The correction assumes the tests are valid and that the stated significance leve
 ## Why a held-out sample is the cleaner test
 
 <Claim type="theory">
+
 One way to avoid selection on the same data is to split the record. Choose and refine the version on the first part, then test that one version once on the held-out part. The held-out result is not affected by the selection, because it was not used to make the selection. The approach works only if the held-out data is not reused for further selection, and only if the market conditions in it resemble the conditions the strategy will face.
+
 </Claim>
 
 ## Exercises

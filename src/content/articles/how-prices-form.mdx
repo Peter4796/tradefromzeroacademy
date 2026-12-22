@@ -2,7 +2,6 @@ import { meta } from "@/content/articles/meta/how-prices-form";
 
 export { meta };
 
-# How are prices formed in financial markets?
 
 A price is not a measurement of value that the market reads off. It is the price at which a buyer and a seller agreed to trade. Everything else follows from that. This article explains how buying and selling interest becomes a trade price, and what happens to the price when interest is used up.
 
@@ -11,7 +10,9 @@ A price is not a measurement of value that the market reads off. It is the price
 Many exchange-traded markets use a continuous auction, in which orders are matched as they arrive. Participants submit orders: a **bid** to buy at or below a stated price, and an **offer** (or ask) to sell at or above a stated price. The highest bid and the lowest offer are the **best bid** and **best ask**.
 
 <Claim type="mechanic">
+
 A trade happens when someone is willing to accept the other side's price. A buyer who submits a bid at or above the best ask trades immediately. A seller who submits an offer at or below the best bid trades immediately. If the best bid is below the best ask, nobody has agreed to trade yet, and no trade occurs.
+
 </Claim>
 
 Here is a simple example with illustrative prices. Bids: 20 units at 99.00 and 15 units at 98.50. Offers: 10 units at 100.00 and 12 units at 100.50. The best bid is 99.00 and the best offer is 100.00. No trade has occurred, because no buyer is willing to pay 100.00 and no seller is willing to accept 99.00. The gap between them is the spread, covered in the next article.
@@ -21,25 +22,33 @@ Here is a simple example with illustrative prices. Bids: 20 units at 99.00 and 1
 If a buyer submits an order to buy 14 units at the market, it takes the best offer first: 10 units at 100.00. The remaining 4 units take the next level: 4 units at 100.50. The last trade price is now 100.50, and the best offer is 100.50 with 8 units left.
 
 <Claim type="calculation">
+
 The average price paid for 14 units is (10 × 100.00 + 4 × 100.50) ÷ 14 = (1000.00 + 402.00) ÷ 14 = 1402.00 ÷ 14 = 100.14, rounded to two places. The buyer paid more than the best offer at the time of the order, because the best offer had only 10 units.
+
 </Claim>
 
 This is the mechanism behind price impact. A small order at a deep level has almost no effect. A large order that uses up several levels moves the price, and the move can be sudden if the book is thin. If the best offer had only 2 units instead of 10, the same buy would need more price levels, and its average price would be higher. The [order book simulator](/tools/order-book-simulator) lets you test this.
 
 <Claim type="mechanic">
+
 Prices move for many reasons: new information, changes in the willingness of participants to trade, forced selling, and orders that are cancelled or reduced. The order book shows only the interest that is currently visible, and some of it can disappear before it is used.
+
 </Claim>
 
 ## Price discovery
 
 <Claim type="definition">
+
 **Price discovery** is the process by which the trading of many participants with different information and constraints produces a price that reflects their combined views at that moment.
+
 </Claim>
 
 The idea is useful, but it has limits. The price reflects the interest that was present and the constraints of the people who traded: their capital, their mandates, their costs and their time. It does not show what anything is "really" worth. Two markets for the same asset can show different prices at the same moment when there are barriers to moving capital between them.
 
 <Claim type="hypothesis">
+
 The idea that prices gravitate to round numbers, or that large orders sit at particular levels for hidden reasons, is a hypothesis, not an established mechanism. Test it against data before relying on it.
+
 </Claim>
 
 ## Common misconceptions

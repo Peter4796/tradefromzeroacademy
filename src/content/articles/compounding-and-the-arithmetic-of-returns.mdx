@@ -2,17 +2,19 @@ import { meta } from "@/content/articles/meta/compounding-and-the-arithmetic-of-
 
 export { meta };
 
-# Compounding and the arithmetic of returns
 
 Returns are not simply added together. When a gain or loss is applied to a balance that has already changed, the effects multiply. That single fact explains several results that surprise beginners: why an average return can be misleading, and why small monthly returns can add up to large annual figures. This article shows the arithmetic with hypothetical numbers.
 
 <Claim type="definition">
+
 A **growth factor** is 1 plus the return, written as a decimal. A return of +10% has a growth factor of 1.10. A return of −10% has a factor of 0.90. Over several periods, the total growth factor is the product of the period factors.
+
 </Claim>
 
 ## Multiplying, not adding
 
 <Claim type="calculation">
+
 Start with 10,000 and apply returns of +10% and then −10%.
 
 - Growth factors: 1.10 and 0.90
@@ -20,6 +22,7 @@ Start with 10,000 and apply returns of +10% and then −10%.
 - Final balance: 10,000 × 0.99 = 9,900
 
 The total return is −1%. Adding the percentages would give 0%, which is wrong. This is the same result that [drawdowns and recovery](/learn/articles/drawdowns-and-recovery) describes.
+
 </Claim>
 
 ## Average return and compound return
@@ -27,12 +30,14 @@ The total return is −1%. Adding the percentages would give 0%, which is wrong.
 The arithmetic average of a set of returns is not the rate at which the balance actually grew. The compound rate is the geometric mean of the growth factors, minus one.
 
 <Claim type="calculation">
+
 For the same two returns, +10% and −10%:
 
 - Arithmetic average: (10% + (−10%)) ÷ 2 = 0%
 - Geometric mean of the factors: √(1.10 × 0.90) − 1 = √0.99 − 1 = −0.50% per period
 
 The balance fell by about 0.50% per period on average, even though the arithmetic average was zero. For any set of returns that are not all equal, the geometric mean is lower than the arithmetic average. The gap widens as the returns vary more.
+
 </Claim>
 
 ## Small periodic returns over a year
@@ -40,12 +45,14 @@ The balance fell by about 0.50% per period on average, even though the arithmeti
 A monthly return and an annual return can look similar but differ once compounding is included.
 
 <Claim type="calculation">
+
 Suppose a hypothetical account earns 1% every month for 12 months.
 
 - Simple total: 12 × 1% = 12%
 - Compound total: 1.01¹² − 1 = 12.68%
 
 The compounded figure is higher because each month's gain is earned on a larger balance. The same logic works in reverse for losses: a loss of 1% each month compounds to 1 − 0.99¹² = 11.36% lost over the year, which is less than the simple 12% would suggest.
+
 </Claim>
 
 | Monthly return | Simple 12-month total | Compound 12-month total |
@@ -60,12 +67,14 @@ The compounded figure is higher because each month's gain is earned on a larger 
 Compounding becomes very noticeable over long periods.
 
 <Claim type="calculation">
+
 **Worked example (hypothetical).** A balance of 10,000 earns a constant 10% a year for 10 years.
 
 - Growth factor after 10 years: 1.10¹⁰ = 2.5937
 - Final balance: 10,000 × 2.5937 = 25,937.42
 
 The balance more than doubled, but only because the return was assumed to be constant for ten years. No real account is known to earn a constant return of this kind, and the figure is an illustration of the arithmetic only.
+
 </Claim>
 
 ## Why this matters for judging results
@@ -75,7 +84,9 @@ The balance more than doubled, but only because the return was assumed to be con
 - **Losses are harder to compound back.** The loss-and-recovery arithmetic in [drawdowns and recovery](/learn/articles/drawdowns-and-recovery) follows from the same multiplication.
 
 <Claim type="theory">
+
 An average return on its own does not show how an account would have developed. Without the compounded result, the sequence of returns and the size of the worst drawdown, the average can point in the wrong direction. The full picture is needed before drawing conclusions.
+
 </Claim>
 
 ## Exercises

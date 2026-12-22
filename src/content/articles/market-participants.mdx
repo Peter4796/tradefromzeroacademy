@@ -2,12 +2,13 @@ import { meta } from "@/content/articles/meta/market-participants";
 
 export { meta };
 
-# Market participants: who takes the other side of a trade
 
 Every trade has a buyer and a seller. Behind each side may be a different kind of participant with different goals, obligations and constraints. Knowing the roles explains why prices and fills look as they do. This article describes the main roles by their function, without assuming any share of volume or any particular behaviour.
 
 <Claim type="definition">
+
 A **participant** is any person or organisation that enters a trade or provides a service in the process of trading. The **role** describes the function a participant performs, which may differ from its legal form or its purpose.
+
 </Claim>
 
 ## The venue and the clearing house
@@ -15,7 +16,9 @@ A **participant** is any person or organisation that enters a trade or provides 
 An **exchange** or other trading venue sets the rules for trading: which instruments can be traded, how orders are matched, when trading takes place and how prices are reported. A **clearing house**, where used, stands between the parties to a contract and guarantees the trade, so each party's exposure is to the clearing house rather than to the other party. The clearing house manages margin, which is collateral posted against open positions.
 
 <Claim type="mechanic">
+
 A venue's rules determine how an order is matched. A clearing house's rules determine who is exposed to whom when a contract is settled. Both affect the price and the risk of a trade, even though neither takes a view on the price.
+
 </Claim>
 
 ## Brokers
@@ -27,12 +30,14 @@ A **broker** acts on behalf of a client. It accepts orders, passes them to a ven
 A **dealer** or **market maker** quotes a bid and an ask and stands ready to trade at those prices. It earns the spread when it buys at the bid and sells at the ask, and it carries the risk of the position it accumulates while doing so.
 
 <Claim type="calculation">
+
 Hypothetical market maker: buys 100 units at the bid of 99.90 and sells them at the ask of 100.00 to two different customers.
 
 - Income from the spread: 100 × (100.00 − 99.90) = 10.00
 - Inventory risk: if the price falls by 1.00 before the units are sold, the position loses 100 × 1.00 = 100.00, which exceeds the spread income.
 
 The spread compensates the dealer for the service and the risk. It does not remove the risk.
+
 </Claim>
 
 ## Investors, traders and hedgers
@@ -50,7 +55,9 @@ The same individual can play more than one role. A person who invests for the lo
 - **Your broker's role determines how your orders are handled.** Check whether your broker acts as agent or as the counterparty to your trades.
 
 <Claim type="theory">
+
 The other side of a particular trade is not visible from its price alone. The venue's rules and your broker's execution records show the route an order took, and this article makes no claim about who was on the other side of any trade.
+
 </Claim>
 
 ## Exercises

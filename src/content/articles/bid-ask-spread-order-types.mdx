@@ -2,12 +2,13 @@ import { meta } from "@/content/articles/meta/bid-ask-spread-order-types";
 
 export { meta };
 
-# Understanding bid, ask, spread and order types
 
 Two prices are quoted for almost every instrument. The **bid** is the highest price a buyer is currently offering. The **ask**, also called the offer, is the lowest price a seller is currently accepting. The difference is the **spread**. The **mid-price** is halfway between them.
 
 <Claim type="definition">
+
 Spread = ask − bid. Mid-price = (ask + bid) ÷ 2. The spread is the most direct, observable cost of trading a liquid instrument, because you buy at the ask and sell at the bid.
+
 </Claim>
 
 <BidAskLadder bid="99.90" ask="100.00" />
@@ -21,7 +22,9 @@ If the bid is 99.90 and the ask is 100.00, the spread is 0.10. Buy 100 units at 
 - Immediate loss: 10,000.00 − 9,990.00 = 10.00
 
 <Claim type="calculation">
+
 The round-trip cost of a spread is spread × quantity. Here, 0.10 × 100 = 10.00. This loss occurs before any price movement, and it is paid whenever you enter and leave a position.
+
 </Claim>
 
 Spreads differ by instrument, time of day and market conditions. Quoted spreads can widen when liquidity is thin or during news, and a fill is then more likely to differ from the quote.
@@ -29,19 +32,27 @@ Spreads differ by instrument, time of day and market conditions. Quoted spreads 
 ## Order types
 
 <Claim type="definition">
+
 A **market order** asks to trade immediately at the best available price. It fills quickly, but the price can differ from the quote you saw, particularly for large sizes or in fast markets.
+
 </Claim>
 
 <Claim type="definition">
+
 A **limit order** sets a price. A buy limit fills at that price or lower. A sell limit fills at that price or higher. It can fail to fill at all if the price never reaches the limit.
+
 </Claim>
 
 <Claim type="definition">
+
 A **stop order** becomes a market order once the price trades through a stop level. A buy stop sits above the market, and a sell stop sits below it. A stop-loss is a sell stop placed below a long position.
+
 </Claim>
 
 <Claim type="definition">
+
 A **stop-limit order** becomes a limit order once the stop level is reached. It avoids a poor fill, but it may not fill at all if the price moves past the limit quickly.
+
 </Claim>
 
 ## Why a stop does not guarantee your exit price
@@ -49,7 +60,9 @@ A **stop-limit order** becomes a limit order once the stop level is reached. It 
 Suppose you hold a long position at 100.00 with a sell stop at 95.00. If the price trades down to 95.00, the stop becomes a market order. The fill is then the best available price at that moment. In a fast market, or if the price gaps below 95.00 overnight, the fill could be 92.00. The loss per unit is then 8.00, not 5.00.
 
 <Claim type="mechanic">
+
 Some brokers offer a guaranteed stop, which fills at the stated level for an additional charge, under stated conditions. Such guarantees are a product feature with terms that differ between brokers. They are not a property of stop orders in general.
+
 </Claim>
 
 ## Time in force
