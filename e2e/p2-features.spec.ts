@@ -5,55 +5,54 @@ import { expect, test } from "@playwright/test";
  * journal timezone choice. Run against the production server (no review preview enabled).
  */
 
-const DRAFT_SLUGS = [
+/** Articles that must be public. Every article in the registry is published. */
+const PUBLISHED_SLUGS = [
   "what-is-trading",
   "how-prices-form",
   "bid-ask-spread-order-types",
   "position-size-risk-management",
   "trading-journal-why-keep-one",
   "costs-spread-commission-slippage",
-];
-const DRAFT_TITLES = [
-  "What is trading, and how do financial markets work?",
-  "How are prices formed in financial markets?",
-  "Understanding bid, ask, spread and order types",
-  "How to calculate position size and manage trading risk",
-  "Why every trader should maintain a trading journal",
-  "Costs: spread, commission, financing and slippage",
+  "leverage-margin-liquidation-risk",
+  "expectancy-and-the-trading-plan",
 ];
 
-test.describe("draft content is invisible on the production build", () => {
-  for (const slug of DRAFT_SLUGS) {
-    test(`/learn/articles/${slug} returns 404`, async ({ request }) => {
-      expect((await request.get(`/learn/articles/${slug}`)).status()).toBe(404);
+test.describe("published articles and review routes", () => {
+  test("an unknown article returns 404", async ({ request }) => {
+    expect((await request.get("/learn/articles/no-such-article-here")).status()).toBe(404);
+  });
+
+  for (const slug of PUBLISHED_SLUGS) {
+    test(`/learn/articles/${slug} is public and states its review`, async ({ request }) => {
+      const res = await request.get(`/learn/articles/${slug}`);
+      expect(res.status()).toBe(200);
+      expect(await res.text()).toContain("Reviewed by:");
     });
   }
 
   test("the review preview is disabled unless the server enables it", async ({ request }) => {
     expect((await request.get("/review/articles")).status()).toBe(404);
-    expect((await request.get(`/review/articles/${DRAFT_SLUGS[0]}`)).status()).toBe(404);
+    expect((await request.get(`/review/articles/${PUBLISHED_SLUGS[0]}`)).status()).toBe(404);
   });
 
-  test("no public surface shows a draft title, link or the articles path", async ({ request }) => {
-    const pages = ["/learn", "/learn/pathways", "/learn/pathways/foundations", "/learn/pathways/execution", "/learn/category/trading-fundamentals", "/sitemap.xml"];
+  test("public pages show no editorial-review wording and no review links", async ({ request }) => {
+    const pages = ["/learn", "/learn/pathways", "/learn/pathways/foundations", "/learn/category/trading-fundamentals", "/"];
     for (const path of pages) {
       const html = await (await request.get(path)).text();
-      for (const title of DRAFT_TITLES) expect(html, `${path} must not show "${title}"`).not.toContain(title);
-      for (const slug of DRAFT_SLUGS) expect(html, `${path} must not link to draft ${slug}`).not.toContain(`/learn/articles/${slug}`);
+      expect(html, `${path} must not show editorial-review wording`).not.toMatch(/awaiting editorial|editorial review in progress|No approved articles/i);
       expect(html, `${path} must not link to the review preview`).not.toContain("/review/");
     }
   });
 
-  test("pathway steps say they await review instead of naming draft articles", async ({ page }) => {
+  test("pathway steps are published links, not placeholders", async ({ page }) => {
     await page.goto("/learn/pathways/foundations");
-    await expect(page.getByText("not yet published").first()).toBeVisible();
-    for (const title of DRAFT_TITLES) await expect(page.getByText(title, { exact: true })).toHaveCount(0);
+    await expect(page.getByText("not yet published")).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "What is trading, and how do financial markets work?" }).first()).toBeVisible();
   });
 
-  test("the Free Academy lists the published leverage article and no draft", async ({ page }) => {
+  test("the Free Academy lists the published leverage article", async ({ page }) => {
     await page.goto("/learn");
     await expect(page.getByRole("link", { name: "Understanding leverage, margin and liquidation risk" }).first()).toBeVisible();
-    for (const title of DRAFT_TITLES) await expect(page.getByText(title, { exact: true })).toHaveCount(0);
   });
 });
 
@@ -169,11 +168,11 @@ test.describe("SEO: canonical, Open Graph and indexing", () => {
     expect(res.status()).toBe(404);
   });
 
-  test("sitemap contains canonical URLs only, with no drafts or review routes", async ({ request }) => {
+  test("sitemap contains canonical URLs for published articles, with no review routes", async ({ request }) => {
     const xml = await (await request.get("/sitemap.xml")).text();
     expect(xml).toContain("<loc>https://tradefromzeroacademy.com/journal</loc>");
     expect(xml).not.toContain("/review");
-    for (const slug of DRAFT_SLUGS) expect(xml).not.toContain(`/learn/articles/${slug}`);
+    for (const slug of PUBLISHED_SLUGS) expect(xml).toContain(`<loc>https://tradefromzeroacademy.com/learn/articles/${slug}</loc>`);
     expect(xml).toContain("<loc>https://tradefromzeroacademy.com/learn/articles/leverage-margin-liquidation-risk</loc>");
     expect(xml).not.toContain("localhost");
   });
