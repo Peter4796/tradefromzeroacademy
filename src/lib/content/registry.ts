@@ -18,6 +18,10 @@ import * as leverage from "@/content/articles/leverage-margin-liquidation-risk.m
 import * as positionSize from "@/content/articles/position-size-risk-management.mdx";
 import * as journal from "@/content/articles/trading-journal-why-keep-one.mdx";
 import * as costs from "@/content/articles/costs-spread-commission-slippage.mdx";
+import * as expectancy from "@/content/articles/expectancy-and-the-trading-plan.mdx";
+import * as drawdowns from "@/content/articles/drawdowns-and-recovery.mdx";
+import * as compounding from "@/content/articles/compounding-and-the-arithmetic-of-returns.mdx";
+import * as sampleSize from "@/content/articles/sample-size-and-why-a-few-trades-prove-little.mdx";
 
 interface Module {
   meta: ArticleMeta;
@@ -33,6 +37,10 @@ const MODULES: { file: string; mod: Module }[] = [
   { file: "position-size-risk-management", mod: positionSize as Module },
   { file: "trading-journal-why-keep-one", mod: journal as Module },
   { file: "costs-spread-commission-slippage", mod: costs as Module },
+  { file: "expectancy-and-the-trading-plan", mod: expectancy as Module },
+  { file: "drawdowns-and-recovery", mod: drawdowns as Module },
+  { file: "compounding-and-the-arithmetic-of-returns", mod: compounding as Module },
+  { file: "sample-size-and-why-a-few-trades-prove-little", mod: sampleSize as Module },
 ];
 
 export interface ArticleEntry {

@@ -14,6 +14,10 @@ import { meta as leverage } from "@/content/articles/meta/leverage-margin-liquid
 import { meta as positionSize } from "@/content/articles/meta/position-size-risk-management";
 import { meta as journal } from "@/content/articles/meta/trading-journal-why-keep-one";
 import { meta as costs } from "@/content/articles/meta/costs-spread-commission-slippage";
+import { meta as expectancy } from "@/content/articles/meta/expectancy-and-the-trading-plan";
+import { meta as drawdowns } from "@/content/articles/meta/drawdowns-and-recovery";
+import { meta as compounding } from "@/content/articles/meta/compounding-and-the-arithmetic-of-returns";
+import { meta as sampleSize } from "@/content/articles/meta/sample-size-and-why-a-few-trades-prove-little";
 
 const ALL: { file: string; meta: ArticleMeta }[] = [
   { file: "what-is-trading", meta: whatIsTrading },
@@ -23,6 +27,10 @@ const ALL: { file: string; meta: ArticleMeta }[] = [
   { file: "position-size-risk-management", meta: positionSize },
   { file: "trading-journal-why-keep-one", meta: journal },
   { file: "costs-spread-commission-slippage", meta: costs },
+  { file: "expectancy-and-the-trading-plan", meta: expectancy },
+  { file: "drawdowns-and-recovery", meta: drawdowns },
+  { file: "compounding-and-the-arithmetic-of-returns", meta: compounding },
+  { file: "sample-size-and-why-a-few-trades-prove-little", meta: sampleSize },
 ];
 
 const ctx: ValidationContext = {

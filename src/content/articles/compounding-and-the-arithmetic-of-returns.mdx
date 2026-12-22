@@ -1,0 +1,89 @@
+import { meta } from "@/content/articles/meta/compounding-and-the-arithmetic-of-returns";
+
+export { meta };
+
+# Compounding and the arithmetic of returns
+
+Returns are not simply added together. When a gain or loss is applied to a balance that has already changed, the effects multiply. That single fact explains several results that surprise beginners: why an average return can be misleading, and why small monthly returns can add up to large annual figures. This article shows the arithmetic with hypothetical numbers.
+
+<Claim type="definition">
+A **growth factor** is 1 plus the return, written as a decimal. A return of +10% has a growth factor of 1.10. A return of −10% has a factor of 0.90. Over several periods, the total growth factor is the product of the period factors.
+</Claim>
+
+## Multiplying, not adding
+
+<Claim type="calculation">
+Start with 10,000 and apply returns of +10% and then −10%.
+
+- Growth factors: 1.10 and 0.90
+- Total factor: 1.10 × 0.90 = 0.99
+- Final balance: 10,000 × 0.99 = 9,900
+
+The total return is −1%. Adding the percentages would give 0%, which is wrong. This is the same result that [drawdowns and recovery](/learn/articles/drawdowns-and-recovery) describes.
+</Claim>
+
+## Average return and compound return
+
+The arithmetic average of a set of returns is not the rate at which the balance actually grew. The compound rate is the geometric mean of the growth factors, minus one.
+
+<Claim type="calculation">
+For the same two returns, +10% and −10%:
+
+- Arithmetic average: (10% + (−10%)) ÷ 2 = 0%
+- Geometric mean of the factors: √(1.10 × 0.90) − 1 = √0.99 − 1 = −0.50% per period
+
+The balance fell by about 0.50% per period on average, even though the arithmetic average was zero. For any set of returns that are not all equal, the geometric mean is lower than the arithmetic average. The gap widens as the returns vary more.
+</Claim>
+
+## Small periodic returns over a year
+
+A monthly return and an annual return can look similar but differ once compounding is included.
+
+<Claim type="calculation">
+Suppose a hypothetical account earns 1% every month for 12 months.
+
+- Simple total: 12 × 1% = 12%
+- Compound total: 1.01¹² − 1 = 12.68%
+
+The compounded figure is higher because each month's gain is earned on a larger balance. The same logic works in reverse for losses: a loss of 1% each month compounds to 1 − 0.99¹² = 11.36% lost over the year, which is less than the simple 12% would suggest.
+</Claim>
+
+| Monthly return | Simple 12-month total | Compound 12-month total |
+|---|---|---|
+| +1% | 12.00% | 12.68% |
+| +2% | 24.00% | 26.82% |
+| −1% | −12.00% | −11.36% |
+| −2% | −24.00% | −21.54% |
+
+## Long periods
+
+Compounding becomes very noticeable over long periods.
+
+<Claim type="calculation">
+**Worked example (hypothetical).** A balance of 10,000 earns a constant 10% a year for 10 years.
+
+- Growth factor after 10 years: 1.10¹⁰ = 2.5937
+- Final balance: 10,000 × 2.5937 = 25,937.42
+
+The balance more than doubled, but only because the return was assumed to be constant for ten years. No real account is known to earn a constant return of this kind, and the figure is an illustration of the arithmetic only.
+</Claim>
+
+## Why this matters for judging results
+
+- **A single average can mislead.** Two accounts with the same average monthly return can end at very different balances, depending on how the returns were ordered and how large the losses were.
+- **Compound figures need the full sequence.** To compare results fairly, look at the balance over time, not only at the average percentage.
+- **Losses are harder to compound back.** The loss-and-recovery arithmetic in [drawdowns and recovery](/learn/articles/drawdowns-and-recovery) follows from the same multiplication.
+
+<Claim type="theory">
+An average return on its own does not show how an account would have developed. Without the compounded result, the sequence of returns and the size of the worst drawdown, the average can point in the wrong direction. The full picture is needed before drawing conclusions.
+</Claim>
+
+## Exercises
+
+1. An account gains 25% and then loses 20%. What is the total return? *Answer: 1.25 × 0.80 = 1.00, so 0%.*
+2. Three periods return +5%, +5% and −5%. What is the total? *Answer: 1.05 × 1.05 × 0.95 = 1.047375, so +4.74%.*
+3. What constant annual return, compounded over 5 years, doubles a balance? *Answer: 2^(1/5) − 1 = 14.87% a year.*
+
+## Risk disclosure
+
+Returns can be negative, and compounding works against an account in a losing period as much as it works for one in a winning period. The examples in this article are hypothetical and do not describe any real result or any achievable rate of return.

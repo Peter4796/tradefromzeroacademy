@@ -1,0 +1,94 @@
+import { meta } from "@/content/articles/meta/drawdowns-and-recovery";
+
+export { meta };
+
+# Drawdowns and recovery: why a large loss is harder to undo than it looks
+
+A **drawdown** is the fall in an account's value from its highest point, expressed as a percentage of that highest point. It is one of the most important numbers in trading, because it shows how deep the damage became before any recovery began. This article shows the arithmetic of recovery. All the figures are hypothetical.
+
+<Claim type="definition">
+If an account peaks at a value and later falls to a lower value, the **drawdown** is (peak − current value) ÷ peak. An account that falls from 10,000 to 8,500 is in a drawdown of 1,500 ÷ 10,000 = 15%.
+</Claim>
+
+## The gain needed to recover
+
+A percentage loss and the percentage gain that reverses it are not equal. A gain is calculated on a smaller balance, so it must be larger.
+
+<Claim type="calculation">
+Let the drawdown be d, written as a fraction (15% is 0.15). After the fall, the balance is the starting balance × (1 − d). To get back to the starting balance, the balance must be multiplied by x, where (1 − d) × x = 1. So
+
+**Gain needed = x − 1 = 1 ÷ (1 − d) − 1**
+
+Worked example. From 10,000, a fall of 50% leaves 5,000. Recovering requires 10,000 ÷ 5,000 = 2, which is a gain of 100%.
+</Claim>
+
+| Drawdown | Balance after the fall (from 10,000) | Gain needed to recover |
+|---|---|---|
+| 5% | 9,500 | 5.26% |
+| 10% | 9,000 | 11.11% |
+| 20% | 8,000 | 25.00% |
+| 30% | 7,000 | 42.86% |
+| 50% | 5,000 | 100.00% |
+| 75% | 2,500 | 300.00% |
+
+The gain needed grows faster than the loss. Each extra point of drawdown requires more than an extra point of recovery, and at deep drawdowns the required gain becomes very large.
+
+## Losses and gains do not cancel
+
+Consider two sequences that look like they should cancel out.
+
+<Claim type="calculation">
+**Sequence A (hypothetical).** Start with 10,000. Lose 10%, then gain 10%.
+
+- After the loss: 10,000 × 0.90 = 9,000
+- After the gain: 9,000 × 1.10 = 9,900
+
+The account is down 1%, not level. The average of +10% and −10% is zero, but the compounded result is −1%.
+
+**Sequence B (hypothetical).** Start with 10,000. Gain 50%, then lose 50%.
+
+- After the gain: 10,000 × 1.50 = 15,000
+- After the loss: 15,000 × 0.50 = 7,500
+
+The account is down 25%, even though the two percentages are the same size.
+</Claim>
+
+The rule that follows is simple: the order of gains and losses matters, and a small loss followed by a small gain does not return you to where you started.
+
+## Time to recover
+
+A recovery at a steady rate takes time. The number of periods n needed to grow by a factor of F at a rate r per period satisfies (1 + r)^n = F, so n = ln(F) ÷ ln(1 + r).
+
+<Claim type="calculation">
+To recover a 50% drawdown, F = 2.
+
+- At 1% per period: n = ln 2 ÷ ln 1.01 ≈ 69.7 periods
+- At 2% per period: n = ln 2 ÷ ln 1.02 ≈ 35.0 periods
+
+These figures assume a steady return that is not a real market property. Real returns are uneven, and a steady rate of this kind should not be assumed in any plan.
+</Claim>
+
+## What the numbers mean for a plan
+
+A plan is limited by the drawdowns it can survive, not only by the average return it earns. Two habits follow from the arithmetic:
+
+1. **Decide the maximum drawdown before trading.** A limit that you could not recover from within your situation is a limit that is too large. Choosing it in advance is far easier than choosing it during a loss.
+2. **Keep each loss small enough that the required recovery stays reachable.** A 10% loss needs an 11.1% gain. A 50% loss needs a 100% gain. Many traders underestimate how much the deepest losses cost them.
+
+<Claim type="theory">
+One argument is that a large loss is a normal part of a strategy and will be recovered by later winners. The arithmetic above shows what such recovery requires. Whether a strategy can produce it is a separate question, and no calculation answers it.
+</Claim>
+
+## Exercises
+
+1. An account falls 20%. What gain is needed to recover? *Answer: 1 ÷ 0.80 − 1 = 25%.*
+2. An account gains 20% and then loses 20%. What is the result? *Answer: 1.20 × 0.80 = 0.96, a loss of 4%.*
+3. From 10,000, the account drops to 6,000. What is the drawdown, and what gain is needed? *Answer: drawdown 40%; gain needed 1 ÷ 0.60 − 1 = 66.7%.*
+
+## Related reading
+
+Leverage can magnify drawdowns, because a percentage move in the market produces a larger percentage move in the account. See [leverage, margin and liquidation risk](/learn/articles/leverage-margin-liquidation-risk) before using borrowed funds. The effect of costs on repeated trades is covered in [expectancy and the trading plan](/learn/articles/expectancy-and-the-trading-plan).
+
+## Risk disclosure
+
+Trading involves a real risk of loss, and an account can lose all or most of its value. The examples here are hypothetical. They do not describe any product, broker or result.
