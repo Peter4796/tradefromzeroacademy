@@ -1,0 +1,64 @@
+import { meta } from "@/content/articles/meta/transaction-costs-in-a-backtest";
+
+export { meta };
+
+# Transaction costs in a backtest: how a gross edge becomes a net one
+
+A backtest reports what a rule would have produced on past data. The most common way for such a report to mislead is to leave out the cost of each trade. A rule with a small gross edge can be profitable on paper and unprofitable in practice. This article shows the arithmetic, using hypothetical figures expressed in R.
+
+<Claim type="definition">
+**Gross expectancy** is the average result per trade before costs, in R. **Net expectancy** is the average result after a fixed cost per trade, also in R. A backtest is **cost-free** when it reports the gross figure.
+</Claim>
+
+## The net expectancy
+
+If the cost per trade is c (in R), the net expectancy is the gross expectancy minus c.
+
+<Claim type="calculation">
+Hypothetical rule with gross expectancy 0.15R per trade.
+
+| Cost per trade (R) | Net expectancy (R) |
+|---|---|
+| 0.00 | +0.15 |
+| 0.05 | +0.10 |
+| 0.10 | +0.05 |
+| 0.15 | 0.00 |
+
+A cost of 0.15R eliminates the gross edge entirely. Any higher cost makes the net expectancy negative.
+</Claim>
+
+The cost that makes the net expectancy zero equals the gross expectancy. That is a direct consequence of subtracting a fixed cost from an average result.
+
+## Scaling with the number of trades
+
+The total result is the net expectancy multiplied by the number of trades. Costs therefore accumulate in proportion to activity, and a rule that trades often needs a larger gross edge to remain profitable.
+
+<Claim type="calculation">
+Over 500 trades with the rule above:
+
+- Gross total: 500 × 0.15R = **75R**
+- Net total at 0.10R per trade: 500 × 0.05R = **25R**
+- Costs in total: 500 × 0.10R = **50R**
+
+The costs are two-thirds of the gross result. The same rule with 50 trades would have a gross total of 7.5R and a net total of 2.5R, so the proportion is the same but the absolute figure is smaller.
+</Claim>
+
+## Why a cost-free backtest overstates the result
+
+- **Costs are real and recurring.** Each trade pays spread, commission and any financing. A backtest that omits them reports a result that the trader would not receive.
+- **Costs are not fixed.** Spreads change with liquidity, and slippage changes with the size and timing of the order ([costs, slippage and fills](/learn/articles/costs-spread-commission-slippage)). A fixed-cost figure is an assumption that should be stated and tested.
+- **The gross figure can be selected.** If many rules are tested and only the cost-free results are compared, the selection effect described in [multiple testing and overfitting](/learn/articles/multiple-testing-and-overfitting) adds to the problem.
+
+<Claim type="mechanic">
+A backtest should report the gross result, the cost assumptions, the net result, and the break-even cost. The break-even cost is the gross expectancy, and it shows how sensitive the rule is to costs that may be underestimated.
+</Claim>
+
+## Exercises
+
+1. A rule has gross expectancy 0.22R. What is its net expectancy at a cost of 0.08R? *Answer: 0.14R.*
+2. The same rule is tested over 300 trades. What is the net total at 0.08R per trade? *Answer: 300 × 0.14 = 42R.*
+3. A rule has gross expectancy 0.04R. What is its break-even cost? *Answer: 0.04R. Any cost above that makes the net result negative.*
+
+## Risk disclosure
+
+A backtest is a model of past results under stated assumptions, and a net result is only as reliable as its cost assumptions. Trading involves a real risk of loss. The figures in this article are hypothetical.

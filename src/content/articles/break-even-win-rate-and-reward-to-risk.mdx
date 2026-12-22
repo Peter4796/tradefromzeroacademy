@@ -1,0 +1,76 @@
+import { meta } from "@/content/articles/meta/break-even-win-rate-and-reward-to-risk";
+
+export { meta };
+
+# Break-even win rates and reward-to-risk: how much you must win
+
+Two plans can have very different win rates and still break even. What links them is the **reward-to-risk ratio**: the size of a typical win compared with a typical loss. This article derives the break-even win rate for any ratio, so you can see how much a plan must win before it is worth more than it costs. All figures are hypothetical.
+
+<Claim type="definition">
+**Reward-to-risk (R:R)** is the average win divided by the average loss, both measured in the same currency. If the planned loss on a trade is 1,000 and the planned gain is 2,000, the reward-to-risk ratio is 2,000 ÷ 1,000 = 2. In the R units used in the [expectancy article](/learn/articles/expectancy-and-the-trading-plan), a loss is −1R and a win is +2R.
+</Claim>
+
+## Deriving the break-even win rate
+
+Let the win rate be p, the reward-to-risk ratio be R, and the average loss be 1 unit. The expected result per trade is p × R − (1 − p) × 1. Setting it to zero:
+
+p × R = 1 − p, so p × R + p = 1, so p (R + 1) = 1, and **p = 1 ÷ (R + 1)**.
+
+<Claim type="calculation">
+Break-even win rate = 1 ÷ (1 + R), before costs.
+
+| Reward-to-risk (R) | Break-even win rate |
+|---|---|
+| 0.5 | 66.7% |
+| 1 | 50.0% |
+| 1.5 | 40.0% |
+| 2 | 33.3% |
+| 3 | 25.0% |
+| 4 | 20.0% |
+
+Read the table as a trade-off. A plan that wins more often needs a smaller reward relative to its losses to break even. A plan with small wins must win more often.
+</Claim>
+
+## Adding a cost
+
+A cost of c units per trade, paid on every trade, changes the equation. The result per trade becomes p × R − (1 − p) − c. Setting it to zero gives p (R + 1) = 1 + c, so **p = (1 + c) ÷ (R + 1)**.
+
+<Claim type="calculation">
+With R = 2 and a cost of 0.10R per trade: p = (1 + 0.10) ÷ (2 + 1) = 1.10 ÷ 3 = 36.7%. The cost raised the break-even win rate from 33.3% to 36.7%.
+
+With R = 1 and the same cost: p = 1.10 ÷ 2 = 55%. The cost matters more when the ratio is smaller, because the cost is a larger share of each expected result.
+</Claim>
+
+## A worked example
+
+Consider a hypothetical plan that risks 500 per trade and aims for 1,000 per winning trade, so R = 2. Its break-even win rate before costs is 33.3%. If the plan wins 40% of trades and pays 50 per trade in costs, its expectancy per trade is:
+
+- Wins: 0.40 × 1,000 = 400
+- Losses: 0.60 × 500 = 300 (subtracted)
+- Costs: 50 (subtracted)
+- Expectancy: 400 − 300 − 50 = +50 per trade
+
+The plan clears its break-even point, but only by the margin that the win rate exceeds the cost-adjusted break-even of 36.7%. The margin is 3.3 points of win rate.
+
+## Why the ratio is not a forecast
+
+<Claim type="theory">
+A reward-to-risk ratio is a plan's design, not a measured result. A stop and a target do not guarantee the average win or the average loss, because trades that reach the target can be closed early, and losses can exceed the stop through slippage. Compute the average win and loss from your records before using the ratio in a calculation.
+</Claim>
+
+## Exercises
+
+1. A plan has R = 3. What win rate breaks even before costs? *Answer: 1 ÷ 4 = 25%.*
+2. The plan in exercise 1 pays 0.20R per trade. What is the cost-adjusted break-even win rate? *Answer: 1.20 ÷ 4 = 30%.*
+3. A plan wins 45% of trades with R = 1 and no costs. Is it profitable in this model? *Answer: no. Its break-even is 50%. The expected result is 0.45 × 1 − 0.55 × 1 = −0.10R per trade.*
+
+The [risk-to-reward calculator](/tools/risk-reward) computes the ratio and break-even win rate for one planned trade.
+
+## Limits
+
+- The model assumes every winning trade has the same size and every losing trade has the same size. Real results vary, and the average may not match the plan.
+- The break-even win rate says nothing about whether a win rate is achievable. That question needs evidence from records, and a small record is weak evidence ([why a few trades prove little](/learn/articles/sample-size-and-why-a-few-trades-prove-little)).
+
+## Risk disclosure
+
+Trading involves a real risk of loss. The examples are hypothetical arithmetic. They do not describe any plan or result that is achievable.

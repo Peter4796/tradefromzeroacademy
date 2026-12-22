@@ -1,0 +1,64 @@
+import { meta } from "@/content/articles/meta/liquidity-and-market-depth";
+
+export { meta };
+
+# Liquidity and market depth: how much you can trade without moving the price
+
+Liquidity is the ability to buy or sell a size without moving the price much. It is not a property of the instrument alone. It depends on how many orders are waiting at each price, and how far they stretch from the best price. This article works through a hypothetical order book to show how depth determines the cost of a larger order.
+
+<Claim type="definition">
+**Market depth** is the quantity of orders available at each price level on each side of the market. **Liquidity** describes how readily a size can be traded at a price close to the quoted best price. A market with deep books can absorb a large order with little price movement.
+</Claim>
+
+## A hypothetical order book
+
+Offers (to sell): 10 units at 100.00, 15 units at 100.50 and 20 units at 101.00. Bids (to buy): 12 units at 99.50 and 18 units at 99.00.
+
+- Best ask: 100.00. Best bid: 99.50.
+- Spread: 100.00 − 99.50 = 0.50.
+- Mid-price: (100.00 + 99.50) ÷ 2 = 99.75.
+
+No trade has occurred, because the best bid is below the best ask.
+
+## Filling a market buy
+
+A market buy for 25 units takes the best offers first. It consumes all 10 units at 100.00, then 15 units at 100.50.
+
+<Claim type="calculation">
+- Cost of 10 units at 100.00: 1,000.00
+- Cost of 15 units at 100.50: 1,507.50
+- Total cost: 2,507.50
+- Average price: 2,507.50 ÷ 25 = **100.30**
+
+Relative to the best ask of 100.00, the average fill is 0.30 higher, or 0.30% of the price. The last unit was filled at 100.50, which is 0.50 above the best ask.
+</Claim>
+
+A buy for 10 units, using only the best level, would fill at 100.00 with no extra cost. The extra cost of the larger order comes from consuming depth at worse prices.
+
+## Spread cost and depth cost
+
+The spread is the cost of entering and leaving at the best prices. Depth adds a second cost when the order is larger than the best level. The two combine differently with size:
+
+- For a small order that fits in the best level, the cost is the spread. Buying at the ask costs 0.25 above the mid-price, and selling at the bid costs another 0.25 below it, a total of 0.50 per unit on a round trip.
+- For a large order, the cost rises with the size consumed at worse levels, as the calculation above shows.
+
+<Claim type="mechanic">
+The price impact of a market order depends on the depth of the opposite side of the book. A thin book with the same best prices produces a larger average fill for the same size, because the order reaches worse levels sooner.
+</Claim>
+
+## Liquidity is not constant
+
+The depth shown in an order book is the interest visible at one moment. Orders can be cancelled or reduced, and the book changes as trades occur. The depth of a market can therefore be different at the time of a news release or at the close of a session. A quoted depth is an observation, not a promise. For a live market, the order book at the moment of trading is the relevant information.
+
+<Claim type="theory">
+Liquidity can be measured in several ways, and no single measure is a reliable forecast of fills. Test any measure against the actual fills in your records, rather than assuming it from the quoted book.
+</Claim>
+
+## Exercises
+
+1. Using the book above, what is the average fill for a market buy of 20 units? *Answer: 10 at 100.00 and 10 at 100.50 gives 1,000.00 + 1,005.00 = 2,005.00; average 100.25.*
+2. What is the mid-price if the best bid is 99.80 and the best ask is 100.20? *Answer: 100.00.*
+
+## Risk disclosure
+
+Liquidity can fall sharply in fast markets, and a fill can differ much more from the quoted price than the spread suggests. The figures are hypothetical and illustrate the arithmetic of depth only.

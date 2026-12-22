@@ -22,6 +22,25 @@ import * as expectancy from "@/content/articles/expectancy-and-the-trading-plan.
 import * as drawdowns from "@/content/articles/drawdowns-and-recovery.mdx";
 import * as compounding from "@/content/articles/compounding-and-the-arithmetic-of-returns.mdx";
 import * as sampleSize from "@/content/articles/sample-size-and-why-a-few-trades-prove-little.mdx";
+import * as breakEvenWinRateAndRewardToRisk from "@/content/articles/break-even-win-rate-and-reward-to-risk.mdx";
+import * as riskOfRuinModel from "@/content/articles/risk-of-ruin-model.mdx";
+import * as losingStreaksUnderAFairCoinModel from "@/content/articles/losing-streaks-under-a-fair-coin-model.mdx";
+import * as presentValueAndInterestRates from "@/content/articles/present-value-and-interest-rates.mdx";
+import * as realReturnAndInflation from "@/content/articles/real-return-and-inflation.mdx";
+import * as tickSizeAndProfitLoss from "@/content/articles/tick-size-and-profit-loss.mdx";
+import * as readingAFeeSchedule from "@/content/articles/reading-a-fee-schedule.mdx";
+import * as multipleTestingAndOverfitting from "@/content/articles/multiple-testing-and-overfitting.mdx";
+import * as guaranteedReturnsArithmetic from "@/content/articles/guaranteed-returns-arithmetic.mdx";
+import * as costOfCarryAndFuturesPrices from "@/content/articles/cost-of-carry-and-futures-prices.mdx";
+import * as forwardsFuturesAndCfds from "@/content/articles/forwards-futures-and-cfds.mdx";
+import * as optionsPayoffAtExpiry from "@/content/articles/options-payoff-at-expiry.mdx";
+import * as candlestickAnatomy from "@/content/articles/candlestick-anatomy.mdx";
+import * as liquidityAndMarketDepth from "@/content/articles/liquidity-and-market-depth.mdx";
+import * as marketParticipants from "@/content/articles/market-participants.mdx";
+import * as goldUnitsAndConversions from "@/content/articles/gold-units-and-conversions.mdx";
+import * as fromIdeaToTestableRule from "@/content/articles/from-idea-to-testable-rule.mdx";
+import * as transactionCostsInABacktest from "@/content/articles/transaction-costs-in-a-backtest.mdx";
+import * as varianceOfTradeResults from "@/content/articles/variance-of-trade-results.mdx";
 
 interface Module {
   meta: ArticleMeta;
@@ -41,6 +60,25 @@ const MODULES: { file: string; mod: Module }[] = [
   { file: "drawdowns-and-recovery", mod: drawdowns as Module },
   { file: "compounding-and-the-arithmetic-of-returns", mod: compounding as Module },
   { file: "sample-size-and-why-a-few-trades-prove-little", mod: sampleSize as Module },
+  { file: "break-even-win-rate-and-reward-to-risk", mod: breakEvenWinRateAndRewardToRisk as Module },
+  { file: "risk-of-ruin-model", mod: riskOfRuinModel as Module },
+  { file: "losing-streaks-under-a-fair-coin-model", mod: losingStreaksUnderAFairCoinModel as Module },
+  { file: "present-value-and-interest-rates", mod: presentValueAndInterestRates as Module },
+  { file: "real-return-and-inflation", mod: realReturnAndInflation as Module },
+  { file: "tick-size-and-profit-loss", mod: tickSizeAndProfitLoss as Module },
+  { file: "reading-a-fee-schedule", mod: readingAFeeSchedule as Module },
+  { file: "multiple-testing-and-overfitting", mod: multipleTestingAndOverfitting as Module },
+  { file: "guaranteed-returns-arithmetic", mod: guaranteedReturnsArithmetic as Module },
+  { file: "cost-of-carry-and-futures-prices", mod: costOfCarryAndFuturesPrices as Module },
+  { file: "forwards-futures-and-cfds", mod: forwardsFuturesAndCfds as Module },
+  { file: "options-payoff-at-expiry", mod: optionsPayoffAtExpiry as Module },
+  { file: "candlestick-anatomy", mod: candlestickAnatomy as Module },
+  { file: "liquidity-and-market-depth", mod: liquidityAndMarketDepth as Module },
+  { file: "market-participants", mod: marketParticipants as Module },
+  { file: "gold-units-and-conversions", mod: goldUnitsAndConversions as Module },
+  { file: "from-idea-to-testable-rule", mod: fromIdeaToTestableRule as Module },
+  { file: "transaction-costs-in-a-backtest", mod: transactionCostsInABacktest as Module },
+  { file: "variance-of-trade-results", mod: varianceOfTradeResults as Module },
 ];
 
 export interface ArticleEntry {

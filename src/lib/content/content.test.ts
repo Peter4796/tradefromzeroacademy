@@ -18,6 +18,25 @@ import { meta as expectancy } from "@/content/articles/meta/expectancy-and-the-t
 import { meta as drawdowns } from "@/content/articles/meta/drawdowns-and-recovery";
 import { meta as compounding } from "@/content/articles/meta/compounding-and-the-arithmetic-of-returns";
 import { meta as sampleSize } from "@/content/articles/meta/sample-size-and-why-a-few-trades-prove-little";
+import { meta as breakEvenWinRateAndRewardToRisk } from "@/content/articles/meta/break-even-win-rate-and-reward-to-risk";
+import { meta as riskOfRuinModel } from "@/content/articles/meta/risk-of-ruin-model";
+import { meta as losingStreaksUnderAFairCoinModel } from "@/content/articles/meta/losing-streaks-under-a-fair-coin-model";
+import { meta as presentValueAndInterestRates } from "@/content/articles/meta/present-value-and-interest-rates";
+import { meta as realReturnAndInflation } from "@/content/articles/meta/real-return-and-inflation";
+import { meta as tickSizeAndProfitLoss } from "@/content/articles/meta/tick-size-and-profit-loss";
+import { meta as readingAFeeSchedule } from "@/content/articles/meta/reading-a-fee-schedule";
+import { meta as multipleTestingAndOverfitting } from "@/content/articles/meta/multiple-testing-and-overfitting";
+import { meta as guaranteedReturnsArithmetic } from "@/content/articles/meta/guaranteed-returns-arithmetic";
+import { meta as costOfCarryAndFuturesPrices } from "@/content/articles/meta/cost-of-carry-and-futures-prices";
+import { meta as forwardsFuturesAndCfds } from "@/content/articles/meta/forwards-futures-and-cfds";
+import { meta as optionsPayoffAtExpiry } from "@/content/articles/meta/options-payoff-at-expiry";
+import { meta as candlestickAnatomy } from "@/content/articles/meta/candlestick-anatomy";
+import { meta as liquidityAndMarketDepth } from "@/content/articles/meta/liquidity-and-market-depth";
+import { meta as marketParticipants } from "@/content/articles/meta/market-participants";
+import { meta as goldUnitsAndConversions } from "@/content/articles/meta/gold-units-and-conversions";
+import { meta as fromIdeaToTestableRule } from "@/content/articles/meta/from-idea-to-testable-rule";
+import { meta as transactionCostsInABacktest } from "@/content/articles/meta/transaction-costs-in-a-backtest";
+import { meta as varianceOfTradeResults } from "@/content/articles/meta/variance-of-trade-results";
 
 const ALL: { file: string; meta: ArticleMeta }[] = [
   { file: "what-is-trading", meta: whatIsTrading },
@@ -31,6 +50,25 @@ const ALL: { file: string; meta: ArticleMeta }[] = [
   { file: "drawdowns-and-recovery", meta: drawdowns },
   { file: "compounding-and-the-arithmetic-of-returns", meta: compounding },
   { file: "sample-size-and-why-a-few-trades-prove-little", meta: sampleSize },
+  { file: "break-even-win-rate-and-reward-to-risk", meta: breakEvenWinRateAndRewardToRisk },
+  { file: "risk-of-ruin-model", meta: riskOfRuinModel },
+  { file: "losing-streaks-under-a-fair-coin-model", meta: losingStreaksUnderAFairCoinModel },
+  { file: "present-value-and-interest-rates", meta: presentValueAndInterestRates },
+  { file: "real-return-and-inflation", meta: realReturnAndInflation },
+  { file: "tick-size-and-profit-loss", meta: tickSizeAndProfitLoss },
+  { file: "reading-a-fee-schedule", meta: readingAFeeSchedule },
+  { file: "multiple-testing-and-overfitting", meta: multipleTestingAndOverfitting },
+  { file: "guaranteed-returns-arithmetic", meta: guaranteedReturnsArithmetic },
+  { file: "cost-of-carry-and-futures-prices", meta: costOfCarryAndFuturesPrices },
+  { file: "forwards-futures-and-cfds", meta: forwardsFuturesAndCfds },
+  { file: "options-payoff-at-expiry", meta: optionsPayoffAtExpiry },
+  { file: "candlestick-anatomy", meta: candlestickAnatomy },
+  { file: "liquidity-and-market-depth", meta: liquidityAndMarketDepth },
+  { file: "market-participants", meta: marketParticipants },
+  { file: "gold-units-and-conversions", meta: goldUnitsAndConversions },
+  { file: "from-idea-to-testable-rule", meta: fromIdeaToTestableRule },
+  { file: "transaction-costs-in-a-backtest", meta: transactionCostsInABacktest },
+  { file: "variance-of-trade-results", meta: varianceOfTradeResults },
 ];
 
 const ctx: ValidationContext = {

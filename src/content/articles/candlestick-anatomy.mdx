@@ -1,0 +1,62 @@
+import { meta } from "@/content/articles/meta/candlestick-anatomy";
+
+export { meta };
+
+# Candlestick anatomy: what the four prices of a bar show
+
+A chart with a thousand bars can look like a complicated pattern. Each bar is simpler than it looks: it records four prices for one time period. A **candlestick** is a way of drawing those four prices so that the open-to-close movement and the full range are both visible. This article defines each part and derives the measurements from the prices. All figures are hypothetical.
+
+<Claim type="definition">
+For a chosen time period, the **open** is the first traded price in the period, the **close** is the last, the **high** is the highest traded price, and the **low** is the lowest. A candlestick draws the open and close as a rectangle called the **body**, and the high and low as thin lines called **wicks** or shadows.
+</Claim>
+
+## Deriving the measurements
+
+Given the open O, high H, low L and close C, with H ≥ max(O, C) and L ≤ min(O, C):
+
+- **Body** = |C − O|, the size of the open-to-close move, regardless of direction.
+- **Upper wick** = H − max(O, C), the part of the range above the body.
+- **Lower wick** = min(O, C) − L, the part of the range below the body.
+- **Range** = H − L, the whole distance traded in the period.
+
+<Claim type="calculation">
+Worked example, with open 100, high 104, low 98 and close 102:
+
+- Body: |102 − 100| = 2
+- Upper wick: 104 − max(100, 102) = 104 − 102 = 2
+- Lower wick: min(100, 102) − 98 = 100 − 98 = 2
+- Range: 104 − 98 = 6
+
+Check: body + upper wick + lower wick = 2 + 2 + 2 = 6, which equals the range. The body and the wicks always add up to the range.
+</Claim>
+
+## Direction and colour
+
+When the close is above the open, the body is drawn as rising. When the close is below the open, it is drawn as falling. The colours used for the two directions vary between charting platforms, so read the legend of the chart you use. The colour conveys only the direction of the period's move, and nothing more.
+
+<Claim type="mechanic">
+The colour scheme is a display choice of the charting software. A rising body means the close was above the open within that period. The colour does not indicate strength or future direction.
+</Claim>
+
+## What a candle does not show
+
+- **The order of trades within the period.** A candle with a long upper wick may have touched the high early and fallen, or risen later. The bar records the extremes, not the sequence.
+- **The volume.** Two candles with the same prices can reflect very different amounts traded. Volume is a separate measurement.
+- **What happens next.** A candle describes a past period. Candle patterns are sometimes presented as predictive. This article does not treat any candle pattern as predictive, and such claims are a hypothesis to be tested on data, not an established result.
+
+<Claim type="hypothesis">
+Some traders believe that certain shapes of consecutive candles indicate what the price will do next. The claim is testable, and no candle pattern in this article is presented as established. Test any pattern on data that was not used to find it, and record the results before drawing conclusions.
+</Claim>
+
+## Time period
+
+The same market can be drawn with bars covering one minute, one hour or one day. Each timeframe gives a different set of four prices and therefore a different candle. A longer timeframe shows fewer bars and a larger range per bar. Choose the timeframe for the question you are asking, and state it when you compare charts.
+
+## Exercises
+
+1. A bar opens at 50, reaches a high of 53, falls to a low of 49 and closes at 49.50. What are the body, the upper wick and the lower wick? *Answer: body |49.50 − 50| = 0.50; upper wick 53 − 50 = 3; lower wick 49.50 − 49 = 0.50. The body is falling.*
+2. Using the same bar, what is the range? *Answer: 53 − 49 = 4, and 0.50 + 3 + 0.50 = 4.*
+
+## Risk disclosure
+
+A chart shows past prices. Reading a candle is an arithmetic step, not a method for deciding trades. Trading involves a real risk of loss, and no chart reading removes it.

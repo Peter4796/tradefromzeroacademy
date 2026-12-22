@@ -1,0 +1,61 @@
+import { meta } from "@/content/articles/meta/cost-of-carry-and-futures-prices";
+
+export { meta };
+
+# Cost of carry: how a futures price relates to the spot price
+
+A futures price is set today for delivery later. Its link to the price today, the spot price, is not arbitrary. If the asset can be bought now and held until delivery, the cost of holding it, minus any income it earns, determines the agreed price. This article derives the simplest version of that relationship. All figures are hypothetical.
+
+<Claim type="definition">
+The **spot price** S is the price for immediate exchange. The **forward or futures price** F is the price agreed today for delivery at a set future date. The **cost of carry** is the net cost of holding the asset until that date, typically the financing cost less any income the asset pays and any storage cost.
+</Claim>
+
+## The no-arbitrage argument
+
+Consider two ways to own the asset at time T, t years from now.
+
+1. **Buy the asset now** at S. Financing costs at the rate r per year, so the cost at time T is S × (1 + r)^t, if the financing is compounded annually. The asset is held and delivered.
+2. **Enter a forward or futures contract** at F, for delivery at T, and hold cash today equal to the present value of F, which is F ÷ (1 + r)^t.
+
+Both positions deliver the asset at T. If the two costs differ, a trader can buy the cheaper and sell the dearer, lock in the difference, and make a profit with no risk. Under the no-arbitrage assumption that such opportunities do not persist, the cost of the two positions must match.
+
+Setting the cost of the first route equal to the present value of the second: S = F ÷ (1 + r)^t, so **F = S × (1 + r)^t**.
+
+<Claim type="calculation">
+Hypothetical asset with spot price 100, financing rate 5% a year, and delivery in half a year (t = 0.5):
+
+- F = 100 × 1.05^0.5 = 100 × 1.024695 = **102.47**
+- For delivery in one year: F = 100 × 1.05 = **105.00**
+- For delivery in two years: F = 100 × 1.05² = **110.25**
+
+The forward price rises with time, at the financing rate, because holding the asset costs that much.
+</Claim>
+
+## Adding income and storage
+
+The formula assumes the asset pays no income and has no storage cost. Those terms change the result.
+
+<Claim type="mechanic">
+If the asset pays income at an annual yield y, the income offsets part of the financing cost. For small rates, the forward price is approximately S × (1 + r − y)^t. If the asset costs to store, storage is added to the carry, and the forward price rises. A dividend paid during the holding period lowers the forward price in the same way as a yield.
+</Claim>
+
+A short example: with an income yield of 2% and financing at 5% on the same spot price of 100 for one year, F = 100 × 1.03 = 103.00 under the simple form.
+
+## Why the formula is a benchmark, not a forecast
+
+<Claim type="theory">
+The formula describes what the futures price should be if the no-arbitrage assumption holds and the cost of holding the asset is known. It does not predict where the spot price will go. A futures price that differs from the formula implies a trading opportunity under the assumptions, and in real markets the differences are constrained by transaction costs, limits on borrowing and delivery rules.
+</Claim>
+
+## Exercises
+
+1. Spot 200, financing 4% a year, delivery in 3 months (t = 0.25). What is the forward price under the simple formula? *Answer: 200 × 1.04^0.25 = 200 × 1.009853 = 201.97.*
+2. Spot 200, financing 4%, income yield 1%, delivery in 1 year. What is the forward price under the simple yield-adjusted form? *Answer: 200 × 1.03 = 206.00.*
+
+## Limits
+
+The formula is a simplified textbook relationship. It omits transaction costs, borrowing limits, tax, the choice of delivery date, and the many features of real futures contracts. Check the contract specification and the margin rules before reasoning from any price.
+
+## Risk disclosure
+
+Futures and forward contracts carry a risk of loss, and leverage can increase it. The examples here are hypothetical and do not describe any contract or market.

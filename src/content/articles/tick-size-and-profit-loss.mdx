@@ -1,0 +1,74 @@
+import { meta } from "@/content/articles/meta/tick-size-and-profit-loss";
+
+export { meta };
+
+# Tick size and tick value: calculating profit and loss in points
+
+A price quote is useful only if you can turn a price move into money. Many instruments are quoted in **ticks**, the smallest allowed price step, and each tick is worth a fixed amount for each contract. This article shows the conversion step by step, using a hypothetical contract. Real contract specifications differ, and the figures must be taken from the specification of the instrument you trade.
+
+<Claim type="definition">
+A **tick size** is the smallest allowed change in price. A **tick value** is the money gained or lost when the price moves by one tick on one contract. The tick value equals the tick size multiplied by the contract multiplier, which is the number of units in one contract.
+</Claim>
+
+## The specification
+
+<Claim type="calculation">
+Hypothetical contract, for illustration only:
+
+- Tick size: 0.25 index points
+- Contract multiplier: 50 currency units per index point
+- Tick value: 0.25 × 50 = **12.50 per contract**
+- Ticks per point: 1 ÷ 0.25 = 4
+- Value per point: 4 × 12.50 = **50.00 per contract**
+</Claim>
+
+## Converting a price move
+
+<Claim type="calculation">
+**Long position, one contract.** Entry at 4,000.00 and exit at 4,010.00.
+
+- Price move: 4,010.00 − 4,000.00 = 10.00 points
+- In ticks: 10.00 × 4 = 40 ticks
+- Gross profit: 40 × 12.50 = **500.00**
+
+**Short position, one contract.** Entry at 4,000.00 and exit at 3,996.00.
+
+- The short profits when the price falls. Price move: 4,000.00 − 3,996.00 = 4.00 points
+- In ticks: 4.00 × 4 = 16 ticks
+- Gross profit: 16 × 12.50 = **200.00**
+
+**Long position, losing.** Entry at 4,000.00 and exit at 3,996.00.
+
+- Price move: −4.00 points, which is −16 ticks
+- Gross result: −16 × 12.50 = **−200.00**
+</Claim>
+
+The same move gives the same money loss or gain, with the sign set by the direction. A position profits from a move that favours it and loses on a move against it.
+
+## Adding costs
+
+Suppose the broker charges 4.00 per contract in commission for the round trip. The long position that gained 500.00 has a net result of 500.00 − 4.00 = **496.00**. The cost is a fixed amount per contract, so it matters most on small moves.
+
+<Claim type="calculation">
+Break-even move for one contract, with 4.00 round-trip cost: 4.00 ÷ 12.50 = 0.32 ticks, which is 0.08 points. Any move smaller than this leaves the position at a loss after costs, even when the price moved in the chosen direction.
+</Claim>
+
+## Checking the result
+
+- **Use the specification.** The tick size, multiplier and currency come from the contract specification. A figure derived from memory is often wrong.
+- **Check the units.** A move of 10 points is not 10 ticks. Here 10 points is 40 ticks, because each point contains four ticks.
+- **Multiply once.** Convert to ticks, then multiply by the tick value. Doing both steps on the price directly is an easy source of error.
+
+<Claim type="mechanic">
+A position's profit or loss depends on the number of contracts as well as the price move. Two contracts make the same move worth twice as much, which is why size must be set from the planned loss, as in [position size and risk management](/learn/articles/position-size-risk-management).
+</Claim>
+
+## Exercises
+
+1. A long position of 3 contracts rises 6.00 points. What is the gross profit? *Answer: 6.00 × 4 = 24 ticks; 24 × 12.50 × 3 = 900.00.*
+2. A short position of 2 contracts rises 1.50 points against it. What is the gross loss? *Answer: 1.50 × 4 = 6 ticks; 6 × 12.50 × 2 = 150.00 loss.*
+3. A long position of 1 contract, costing 4.00 round trip, closes 0.20 points higher. What is the net result? *Answer: 0.20 × 4 = 0.8 ticks; 0.8 × 12.50 = 10.00; minus 4.00 gives +6.00.*
+
+## Risk disclosure
+
+Leveraged contracts can lose more than a planned amount when a stop does not fill at its price. The figures here are hypothetical and do not describe any instrument. Check the specification of your own contract before any calculation.

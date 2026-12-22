@@ -1,0 +1,65 @@
+import { meta } from "@/content/articles/meta/reading-a-fee-schedule";
+
+export { meta };
+
+# Reading a broker's fee schedule: the costs of one round trip
+
+A broker's fee schedule is a list of prices for a service, and each line is easy to read alone. The total cost of a trade is harder to see, because the charges are paid in different ways and at different times. This article adds them up for one hypothetical trade. The rates are invented for illustration, and no broker is described.
+
+<Claim type="definition">
+A **round trip** is one entry and one exit. Its cost is the sum of every charge incurred between the two, including the spread crossed on entry and exit, any commission on each side, and any financing for the time held.
+</Claim>
+
+## The illustrative schedule
+
+<Claim type="calculation">
+Hypothetical schedule, for this example only:
+
+| Item | Charge |
+|---|---|
+| Quoted spread | bid 49.98, ask 50.02 (spread 0.04 per unit) |
+| Commission | 0.01 per unit, per side |
+| Financing on borrowed funds | 6% a year on the borrowed amount, charged per day |
+| Other fees | none in this example |
+
+The trade buys 100 units at 50.02 (the ask), holds them for 10 days with half the position value borrowed, and sells at 49.98 (the bid), so the price is unchanged.
+</Claim>
+
+## Adding up the cost
+
+<Claim type="calculation">
+- Position value at entry: 100 × 50.02 = 5,000.20, about 5,000 in this calculation
+- Spread cost: entry at the ask and exit at the bid give a loss of 0.04 × 100 = **4.00**
+- Commission: 0.01 × 100 × 2 sides = **2.00**
+- Borrowed amount: half of 5,000 = 2,500
+- Financing: 2,500 × 6% × 10 ÷ 365 = **4.11**
+- Total round-trip cost: 4.00 + 2.00 + 4.11 = **10.11**
+
+As a share of the position value of 5,000: 10.11 ÷ 5,000 = **0.20%**.
+</Claim>
+
+Even with the price unchanged, the trade loses 10.11. The price must rise by about this amount before the position breaks even.
+
+## The same charge, a different base
+
+A cost looks different depending on what it is compared with. A commission of 2.00 on a position of 5,000 is 0.04%. On a position of 200 it is 1%. A fee that is trivial for a large trade can be large for a small one, and a schedule that lists only the percentage charge can hide the fixed part.
+
+<Claim type="mechanic">
+Fixed charges per trade are a larger share of small positions, and financing grows with the time held. A trader who holds positions for a long time pays financing more often, while a trader with many short holds pays spreads and commissions more often.
+</Claim>
+
+## What to check in a real schedule
+
+- **Every charge that applies to your account type.** Some schedules list charges that appear only in certain circumstances, such as inactivity, currency conversion or data.
+- **How the spread is quoted.** Some brokers quote a spread and add a commission, and others include the commission in the price. Compare the total, not one line.
+- **The financing basis and rate.** Check the reference rate, any markup, and whether charges and credits differ by direction.
+- **How fills are recorded.** The price you see and the price you receive can differ ([costs, slippage and fills](/learn/articles/costs-spread-commission-slippage)).
+
+## Exercises
+
+1. A trade of 200 units has a spread of 0.06 and a commission of 0.02 per unit per side. What is the round-trip spread and commission? *Answer: 0.06 × 200 = 12.00 spread; 0.02 × 200 × 2 = 8.00 commission; total 20.00.*
+2. The same trade has a position value of 10,000. What is the total cost as a percentage of value? *Answer: 20.00 ÷ 10,000 = 0.20%.*
+
+## Risk disclosure
+
+Costs reduce every trade's result and can make a plan unprofitable even when its price movements are as expected. The figures in this article are an invented schedule. Read the schedule your broker publishes, and measure your own costs from your records.

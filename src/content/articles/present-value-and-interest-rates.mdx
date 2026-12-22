@@ -1,0 +1,59 @@
+import { meta } from "@/content/articles/meta/present-value-and-interest-rates";
+
+export { meta };
+
+# Present value and interest rates: why a future payment is worth less today
+
+Interest rates are the thread that links most financial prices. Their most basic use is to value money at different dates. This article derives the **present value** formula from compounding, applies it to a bond, and shows why a change in interest rates moves the prices of fixed payments. All figures are hypothetical.
+
+<Claim type="definition">
+The **present value** of a payment is the amount that, invested today at the discount rate, would grow to that payment by the payment date. If the discount rate is r per year and the payment is in t years, the present value PV of a payment FV is **PV = FV ÷ (1 + r)^t**.
+</Claim>
+
+The formula follows from compounding. If 1,000 today grows at r per year to FV after t years, then FV = PV × (1 + r)^t. Rearranging gives the formula above.
+
+## Worked examples
+
+<Claim type="calculation">
+- A payment of 1,000 in 2 years, at a discount rate of 5%: PV = 1,000 ÷ 1.05² = 1,000 ÷ 1.1025 = **907.03**.
+- A payment of 1,000 in 5 years, at 3%: PV = 1,000 ÷ 1.03⁵ = 1,000 ÷ 1.1593 = **862.61**.
+
+The second payment is further away and the rate is lower, but the value is still below 1,000. Any delay means the payment is worth less than its face amount when the discount rate is positive.
+</Claim>
+
+## Pricing a bond
+
+A bond pays a **coupon** (interest) at fixed intervals and repays its **face value** at maturity. Its price is the present value of all its payments, at the discount rate the market requires.
+
+<Claim type="calculation">
+Hypothetical bond: face value 1,000, annual coupon 50 (5%), two years to maturity.
+
+Payments: 50 at the end of year 1, and 50 + 1,000 = 1,050 at the end of year 2.
+
+- At a discount rate of 5%: 50 ÷ 1.05 + 1,050 ÷ 1.05² = 47.62 + 952.38 = **1,000.00**
+- At 6%: 50 ÷ 1.06 + 1,050 ÷ 1.06² = 47.17 + 934.50 = **981.67**
+- At 4%: 50 ÷ 1.04 + 1,050 ÷ 1.04² = 48.08 + 970.78 = **1,018.86**
+
+When the discount rate equals the coupon rate, the price equals face value. When the discount rate rises, the price falls, and when it falls, the price rises.
+</Claim>
+
+## Why rising rates lower prices
+
+The fixed payments of the bond do not change, but the rate used to value them does. A higher rate reduces the present value of every later payment, and the effect is larger the further away the payment is. A bond with a longer time to maturity therefore has more of its value in distant payments, and its price moves more for the same change in rates. Measuring that sensitivity precisely is a topic for a later article.
+
+<Claim type="mechanic">
+The price of a fixed-payment asset moves in the opposite direction to the discount rate applied to it. The same reasoning applies to any series of known future payments, whatever the instrument.
+</Claim>
+
+## Exercises
+
+1. What is the present value of 500 paid in 3 years at 4%? *Answer: 500 ÷ 1.04³ = 500 ÷ 1.124864 = 444.50.*
+2. A bond with face value 1,000 and an annual coupon of 40 has one year to maturity. At a discount rate of 4%, what is its price? *Answer: 1,040 ÷ 1.04 = 1,000.00.*
+
+## Limits
+
+The model assumes a single known discount rate for the whole period, and that payments arrive on schedule. Real bonds can default, be called early, or trade at prices that differ from the model for reasons beyond this calculation. The model explains the arithmetic of discounting, not the price of any particular bond.
+
+## Risk disclosure
+
+Prices of fixed-income instruments can fall when rates rise, and a loss can occur even when the issuer pays in full. The examples are hypothetical and are not a description of any bond.

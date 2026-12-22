@@ -1,0 +1,62 @@
+import { meta } from "@/content/articles/meta/from-idea-to-testable-rule";
+
+export { meta };
+
+# From an idea to a testable rule: writing a trading hypothesis you can falsify
+
+Many trading ideas are stated as observations: "the market is strong when it breaks out," or "the price tends to return after a sharp move." Such statements sound clear, but they cannot be tested as they stand, because nearly any outcome can be described as consistent with them. This article shows how to turn an informal idea into a rule that could be shown wrong, and how to set the test before running it. The example is hypothetical.
+
+<Claim type="definition">
+A **testable hypothesis** is a statement that specifies its inputs, its conditions and its outcome measure precisely enough that a set of observations could contradict it. A statement that no outcome could contradict is not testable, however useful it feels.
+</Claim>
+
+## Step one: state the idea in observable terms
+
+Start with the informal idea: "a sharp rise in price is often followed by a pullback." Each word needs a definition that can be checked against data.
+
+- **Sharp rise:** a one-period price change larger than a stated threshold, for example a close more than 2% above the previous close.
+- **Pullback:** a later close below a stated level within a stated number of periods.
+- **Often:** a stated proportion, measured against a stated baseline.
+
+<Claim type="theory">
+The idea has become a hypothesis only when each term can be measured. The statement "often" is not testable until it is replaced by a number and a comparison, such as "the proportion of pullbacks after sharp rises is higher than the proportion after ordinary moves."
+</Claim>
+
+## Step two: define the rule and the measure
+
+A rule has an entry condition, an exit condition and a measure of its outcome. In the example:
+
+- **Entry:** after a close more than 2% above the previous close, the rule takes a short position at the next open.
+- **Exit:** the position is closed after five periods, or earlier at a stated stop.
+- **Measure:** the result in R, where 1R is the planned loss, before and after costs.
+
+<Claim type="calculation">
+Suppose the rule is tested on 200 signals and produces a mean result of −0.05R per signal before costs, with a standard deviation of 1.0R. The standard error of the mean is 1.0 ÷ √200 = 0.071R. The 95% range is roughly −0.05 ± 0.14R, which includes zero. The test does not show that the rule has any edge in either direction.
+</Claim>
+
+## Step three: define the success criterion before the test
+
+Before looking at the results, state the criterion that will count as success, the sample to be used and the rule for deciding. An example is: "The rule is accepted only if the mean result after costs is above zero, the sample is at least 300 signals, and the result holds in a separate later sample."
+
+This reduces the problem described in [multiple testing and overfitting](/learn/articles/multiple-testing-and-overfitting). If the criterion is chosen after the results, any result can be made to look like a success.
+
+## Step four: record the outcome, including failures
+
+A test that is not recorded cannot be reviewed. Record every rule tested, the data used, the sample size and the result, including the failures. A record of failures shows how many attempts were made, which is necessary to interpret a single success.
+
+<Claim type="mechanic">
+A rule that was adjusted after seeing its results is a different rule from the one tested. The adjustment should be recorded as a new hypothesis, tested on new data, rather than presented as a refinement of the original.
+</Claim>
+
+## What a passed test does and does not show
+
+A rule that passes a pre-defined test on data it was not built on has survived one test. It has not been shown to work in the future, under changed conditions, or after costs that were not included. Repeated testing across many rules increases the chance of a false pass ([multiple testing and overfitting](/learn/articles/multiple-testing-and-overfitting)).
+
+## Exercises
+
+1. Rewrite the statement "the market is strong when it breaks out" as a testable hypothesis, with an entry, an exit and a measure. *Example answer: after a close above the highest close of the previous 20 periods, the rule takes a long position at the next open and closes it after 10 periods; the measure is the result in R after costs, compared against zero.*
+2. A rule has a mean result of 0.10R with a standard deviation of 1.2R over 144 signals. What is the standard error, and does the 95% range exclude zero? *Answer: 1.2 ÷ 12 = 0.10R; the range is 0.10 ± 0.196, from −0.096 to 0.296, which includes zero.*
+
+## Risk disclosure
+
+Testing a rule on historical data does not establish that it will produce similar results in future. Trading involves a real risk of loss. This article describes a method for stating and testing ideas, and it does not identify any rule that works.

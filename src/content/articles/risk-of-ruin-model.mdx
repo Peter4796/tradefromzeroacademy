@@ -1,0 +1,64 @@
+import { meta } from "@/content/articles/meta/risk-of-ruin-model";
+
+export { meta };
+
+# Risk of ruin: a gambler's ruin model for trading capital
+
+**Risk of ruin** is the probability that an account falls to zero. Its size depends on three things: how often the trades win, how much each trade risks, and how much capital is available. A classic probability model, gambler's ruin, makes these links exact. Its assumptions are strict, and the model is useful only for understanding how the parts interact. All figures are hypothetical.
+
+## The model
+
+<Claim type="definition">
+Assume that each trade risks exactly one **unit**, and that the account holds N units. A trade wins one unit with probability p, or loses one unit with probability 1 − p. Trades are independent, and the probability p is the same every time. Ruin is the event that the account reaches zero units, and the horizon is unlimited.
+</Claim>
+
+In this model N is the capital divided by the risk per trade. If each trade risks 10% of capital, then N = 10. If each trade risks 1%, then N = 100. The unit is the size of the planned loss.
+
+## The ruin formula
+
+<Claim type="calculation">
+Let q = 1 − p.
+
+- If p ≤ 0.5 (no positive edge), ruin is certain: the probability is 1, whatever N is.
+- If p > 0.5, the probability of ruin is **(q ÷ p)^N**.
+
+The formula shows that ruin falls quickly as N grows, and that it depends heavily on p.
+</Claim>
+
+## Worked examples
+
+Take p = 0.55, a hypothetical win probability of 55% with equal wins and losses.
+
+| Risk per trade | N (units) | Ruin probability |
+|---|---|---|
+| 10% | 10 | 13.44% |
+| 2% | 50 | about 0.004% |
+| 1% | 100 | about 0.0000002% |
+
+Calculation for N = 10: q ÷ p = 0.45 ÷ 0.55 = 0.8182, and 0.8182¹⁰ = 0.1344, so 13.44%.
+
+Now hold the risk at 10% and change the edge. With p = 0.52 and N = 10, the ratio is 0.48 ÷ 0.52 = 0.9231, and 0.9231¹⁰ = 0.4490, so about 45%. A small change in the win probability changes the answer a great deal.
+
+<Claim type="theory">
+The table shows that the same edge can carry very different ruin risks depending on how much is risked per trade. Reducing the risk per trade is one way to lower ruin risk within this model. The model does not say what risk per trade is appropriate for any person or plan.
+</Claim>
+
+## Why the model needs care
+
+- **The edge is not known.** The formula treats p as given. In practice p must be estimated, and the estimate is uncertain. A small sample gives a wide range ([why a few trades prove little](/learn/articles/sample-size-and-why-a-few-trades-prove-little)). Using the best estimate and ignoring its uncertainty understates the risk.
+- **Trades are assumed independent and identical.** Real trades can cluster, and their sizes can vary. Both change the result, often in the direction of more ruin.
+- **Ruin is defined as zero.** An account can become unusable long before it reaches zero, because a deep drawdown is hard to recover from ([drawdowns and recovery](/learn/articles/drawdowns-and-recovery)).
+- **The horizon is unlimited.** A trader with a fixed time horizon may not reach ruin even when the formula gives a high probability, and may never reach it at all.
+
+<Claim type="hypothesis">
+Whether a particular trading plan has a positive edge is an open question for that plan. The model can say what follows if the edge is p. It cannot say whether p is above 0.5 for any method.
+</Claim>
+
+## Exercises
+
+1. With p = 0.6 and N = 20, what is the ruin probability? *Answer: (0.4 ÷ 0.6)^20 = 0.6667^20 ≈ 0.0003, about 0.03%.*
+2. With p = 0.5 and N = 1,000, what is the ruin probability under the model? *Answer: 1, because there is no positive edge.*
+
+## Risk disclosure
+
+Trading involves a real risk of total loss. This model is a mathematical illustration. It is not a measure of the risk in any real account, and it does not show that any strategy has an edge.

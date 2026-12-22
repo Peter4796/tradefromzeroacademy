@@ -1,0 +1,67 @@
+import { meta } from "@/content/articles/meta/real-return-and-inflation";
+
+export { meta };
+
+# Real return and inflation: what your money can actually buy
+
+A balance that grows is not necessarily a balance that buys more. **Inflation** is a rise in the general level of prices, so the same money buys fewer goods over time. The **real return** adjusts a nominal return for that change, and it is the measure that matters for purchasing power. This article derives the calculation and shows when a shortcut is accurate enough. All figures are hypothetical.
+
+<Claim type="definition">
+A **nominal return** is the percentage change in the amount of money. A **real return** is the percentage change in what that money can buy, after the general price level has changed.
+</Claim>
+
+## Deriving the real return
+
+Let the nominal return be n and the inflation rate be i, both per year. An amount of money M grows to M × (1 + n). The general price level grows to (1 + i) times its start, so the same money buys a fraction (1 + n) ÷ (1 + i) of what it bought before. The real return is that fraction minus one:
+
+**Real return = (1 + n) ÷ (1 + i) − 1**
+
+<Claim type="calculation">
+Worked example. Nominal return 5%, inflation 3%.
+
+- Exact real return: 1.05 ÷ 1.03 − 1 = 1.019417 − 1 = **1.94%**
+- Simple subtraction: 5% − 3% = **2%**
+
+The subtraction is close but not exact. The gap is small here, and it grows as the rates get larger.
+</Claim>
+
+## Testing the shortcut
+
+<Claim type="calculation">
+| Nominal return | Inflation | Exact real return | Simple difference |
+|---|---|---|---|
+| 5% | 3% | 1.94% | 2.00% |
+| 10% | 8% | 1.85% | 2.00% |
+| 20% | 15% | 4.35% | 5.00% |
+| 2% | 0% | 2.00% | 2.00% |
+| 2% | 4% | −1.92% | −2.00% |
+
+When inflation is zero, the two methods agree. When both rates are large, the simple difference overstates the real return. The table also shows that a positive nominal return can produce a negative real return when inflation is higher.
+</Claim>
+
+Check the 20% and 15% row: 1.20 ÷ 1.15 = 1.04348, so the exact real return is 4.35%.
+
+## A worked example of purchasing power
+
+<Claim type="calculation">
+A hypothetical basket of goods costs 100 today. Inflation of 3% over a year raises its cost to 103. An account of 100 that earns 2% grows to 102, which buys 102 ÷ 103 = 99.03% of the basket. The account has lost about 0.97% of its purchasing power, even though its balance rose by 2%. This matches the real return formula: 1.02 ÷ 1.03 − 1 = −0.97%.
+</Claim>
+
+## Why this matters for any return
+
+- **Compare returns in real terms when the horizon is long.** Inflation compounds in the same way as returns do ([compounding and the arithmetic of returns](/learn/articles/compounding-and-the-arithmetic-of-returns)).
+- **A nominal gain is not automatically a real gain.** An account that rises by 3% in a year with 4% inflation has lost purchasing power.
+- **Measured inflation is an estimate.** The rate that matters is the price change of the goods you buy, which can differ from any published index.
+
+<Claim type="theory">
+A goal can be stated as a nominal return or as a real return. The two differ by the inflation rate, and the calculation shows how much. Whether any return is an appropriate goal depends on the person's circumstances, which this article does not assess.
+</Claim>
+
+## Exercises
+
+1. Nominal return 8%, inflation 5%. What is the exact real return? *Answer: 1.08 ÷ 1.05 − 1 = 2.86%.*
+2. Nominal return 3%, inflation 6%. What is the real return? *Answer: 1.03 ÷ 1.06 − 1 = −2.83%.*
+
+## Risk disclosure
+
+The examples are hypothetical. Real returns vary over time and can be negative, and measured inflation can differ from the costs a particular person faces. Nothing here is a forecast of inflation or of any return.

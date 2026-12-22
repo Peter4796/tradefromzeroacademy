@@ -1,0 +1,55 @@
+import { meta } from "@/content/articles/meta/gold-units-and-conversions";
+
+export { meta };
+
+# Gold units and conversions: ounces, grams and fine content
+
+Gold is measured in units that are unfamiliar outside the precious-metals trade. Before comparing a price, a weight or a contract, you need to convert between them. This article sets out the units, performs the conversions with a hypothetical bar, and shows how fineness changes the amount of gold a bar contains. All figures are hypothetical.
+
+<Claim type="definition">
+A **troy ounce** is a unit of mass used for precious metals. One troy ounce is 31.1035 grams. It is not the same as an avoirdupois ounce used for most other goods, which is 28.3495 grams. Check which unit a quote uses before comparing figures.
+</Claim>
+
+## Converting prices
+
+If the price of gold is quoted per troy ounce, the price per gram is the price divided by 31.1035. The reverse uses multiplication.
+
+<Claim type="calculation">
+- At 2,400 per troy ounce: 2,400 ÷ 31.1035 = **77.16 per gram**
+- At 77.16 per gram: 77.16 × 31.1035 = **2,399.94 per troy ounce**, which is the original price within rounding
+
+Round only at the end of a calculation. Rounding the per-gram price first and then converting back introduces a small error, as the second line shows.
+</Claim>
+
+## Fineness and fine gold content
+
+Bars are described by **fineness**, the proportion of pure gold by weight. A fineness of 0.995 means that 99.5% of the bar's weight is gold, and the rest is other metal. The **fine gold content** is the bar's weight multiplied by its fineness.
+
+<Claim type="calculation">
+Hypothetical bar: 100 grams, fineness 0.995.
+
+- Fine gold content: 100 × 0.995 = **99.5 grams**
+- In troy ounces: 99.5 ÷ 31.1035 = **3.199 troy ounces**
+- Value at 2,400 per troy ounce: 3.199 × 2,400 = **7,677.60**
+
+The value depends on the fine content, not on the gross weight. A bar of the same weight with lower fineness contains less gold and is worth less at the same price.
+</Claim>
+
+## Why the units matter for comparisons
+
+- **Contract sizes are stated in one unit.** A contract of 100 troy ounces is not the same as a contract of 100 grams. Convert before comparing position sizes.
+- **Quoted prices are per unit.** A price per gram and a price per troy ounce for the same metal differ by the factor 31.1035, so comparing the two without converting is wrong by that factor.
+- **Gross weight is not the metal.** The fineness and any other metal in the bar determine the amount of gold, so check the specification of any product you buy or trade.
+
+<Claim type="mechanic">
+A position's value is the quantity in the contract's unit multiplied by the price in the same unit. Mixing units, such as grams with a price per ounce, produces a result that is off by the conversion factor. Use the [tick-size and profit-loss](/learn/articles/tick-size-and-profit-loss) method, and state the unit at every step.
+</Claim>
+
+## Exercises
+
+1. A bar weighs 50 grams and has fineness 0.999. What is its fine gold content? *Answer: 50 × 0.999 = 49.95 grams.*
+2. The same bar is valued at 2,000 per troy ounce. What is its value? *Answer: 49.95 ÷ 31.1035 = 1.6059 troy ounces; 1.6059 × 2,000 = 3,211.86.*
+
+## Risk disclosure
+
+Gold prices can fall as well as rise, and a position in a leveraged gold contract can lose more than the margin deposited. The examples are arithmetic illustrations with hypothetical prices and are not a view on the price of gold.
